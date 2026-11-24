@@ -31,7 +31,7 @@ Example for the meal form task once the build is authorized, using a clean clone
 ```powershell
 git switch main
 git pull --ff-only
-git switch -c eram/meal-form
+git switch -c karthika/meal-form
 # Work in your Codex session, then check the changes.
 git status --short
 git diff
@@ -48,7 +48,7 @@ Then open the repository in GitHub, choose **Compare & pull request** for the pu
 | Person | Owns | First checkpoint |
 |---|---|---|
 | Ajinkya | Integration, shared data shapes, scoring and swap logic | A two-item/manual path and the test for ฿60 → ฿66.00 versus ฿66.01 |
-| Eram | Meal entry and confirmation UI, or hands-on QA if building solo is a stretch | One editable draft on the branch, or a short repeatable QA report |
+| Karthika | Meal entry and confirmation UI, or hands-on QA if building solo is a stretch | One editable draft on the branch, or a short repeatable QA report |
 | Sankalpa | Food catalogue, Thai names, source ledger and same-portion prices | Two usable demo swap pairs with a source for every number |
 | Pratik | Clock, acceptance checks, organizer questions and submission | A QA checklist and an independent clone that the team can use for smoke tests |
 | Sadhana | Deck, demo script, backup recording and Codex evidence | A timed demo outline plus one actual prompt, change and test result |
@@ -68,7 +68,7 @@ Handoff commands for a teammate with a clean checkout who does not yet have the 
 
 ```powershell
 git fetch origin
-git switch --track origin/eram/meal-form
+git switch --track origin/karthika/meal-form
 ```
 
 If you already have that branch locally, switch to it by name and run `git pull --ff-only`. In the new Codex session, include the last commit or pull request link, the key files, and the next step.
