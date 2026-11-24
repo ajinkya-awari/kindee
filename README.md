@@ -31,7 +31,7 @@ Example for the meal form task once the build is authorized, using a clean clone
 ```powershell
 git switch main
 git pull --ff-only
-git switch -c karthika/meal-form
+git switch -c feature/meal-form
 # Work in your Codex session, then check the changes.
 git status --short
 git diff
@@ -43,24 +43,16 @@ git push -u origin HEAD
 
 Then open the repository in GitHub, choose **Compare & pull request** for the pushed branch, and verify the base is `main`. GitHub Desktop offers the same workflow through **Fetch/Pull origin**, **Branch → New branch**, **Commit**, **Publish branch**, and **Create Pull Request**. If someone else already changed the same lines, ask the integrator to coordinate the conflict and rerun the checks.
 
-## Who owns which part
+## Build checkpoints
 
-| Person | Owns | First checkpoint |
-|---|---|---|
-| Ajinkya | Integration, shared data shapes, scoring and swap logic | A two-item/manual path and the test for ฿60 → ฿66.00 versus ฿66.01 |
-| Karthika | Meal entry and confirmation UI, or hands-on QA if building solo is a stretch | One editable draft on the branch, or a short repeatable QA report |
-| Sankalpa | Food catalogue, Thai names, source ledger and same-portion prices | Two usable demo swap pairs with a source for every number |
-| Pratik | Clock, acceptance checks, organizer questions and submission | A QA checklist and an independent clone that the team can use for smoke tests |
-| Sadhana | Deck, demo script, backup recording and Codex evidence | A timed demo outline plus one actual prompt, change and test result |
-
-Agree on the meal draft and food record shapes together before parallel work. Let the UI use one agreed sample draft while the agent route is being built. Keep catalogue changes with the data owner and slide edits with the pitch owner. A teammate working in a shared slide deck can put a link in a PR or issue when the team needs a record of it.
+Agree on the meal draft and food record shapes together before parallel work. Let the UI use one agreed sample draft while the agent route is being built. Add a shared slide deck link to a pull request or issue when the team needs a record of it.
 
 Run the day around three checkpoints. In the first 30 minutes after the allowed start, get a common scaffold running and publish the first usable branch. By lunch, merge the manual log, score and one swap. At 15:30 London time, freeze features and run a clean-checkout smoke test on a second laptop. Aim to submit at 17:10, ahead of the 17:30 deadline. Check the organizer’s schedule and rules on the day. [Organizer schedule](https://tsin-openai-hackathon.vercel.app/#schedule)
 
 ## Codex usage and handoffs
 
 - Separate personal accounts use their own plan allowances. A managed workspace may have a shared credit pool or admin limits. Cloning the same GitHub repo does not pool or transfer Codex usage. Local and cloud work can count toward the same plan allowance, and opening a new chat does not reset it. Check each account’s actual access and reset time before the event. [OpenAI usage guide](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) · [Pricing and usage](https://learn.chatgpt.com/docs/pricing)
-- Each person gives Codex one deliverable at a time, with the relevant files and a concrete check. Example: “On my meal form branch, add an editable portion field. Use the agreed draft shape, leave scoring to its owner, and run the form checks. Summarize the diff and open questions.” Keep broad integration and difficult debugging with the lead. The team can use a lighter available model for routine changes and ordinary Git commands for sync.
+- Each person gives Codex one deliverable at a time, with the relevant files and a concrete check. For example, “On the meal form branch, add an editable portion field using the agreed draft shape. Run the form checks and summarize the diff and open questions.” The team can use a lighter available model for routine changes and ordinary Git commands for sync.
 - **If somebody runs out of Codex usage**, use Git directly to commit and push what is on disk. Post the branch link with four lines: goal, current state, checks or error, and the next smallest step. Choose a teammate with working access who can take ownership. They fetch the branch, open their own Codex in their own clone, and continue from those files. Assign one person to edit the branch at a time.
 - **If the prototype’s OpenAI API is unavailable**, use the manual demo path. The team’s app API access is configured separately from the Codex sessions used to build it. Verify when any event credit becomes usable before counting on it. Keep project keys in local environment files or the deployment host’s secrets settings.
 
@@ -68,7 +60,7 @@ Handoff commands for a teammate with a clean checkout who does not yet have the 
 
 ```powershell
 git fetch origin
-git switch --track origin/karthika/meal-form
+git switch --track origin/feature/meal-form
 ```
 
 If you already have that branch locally, switch to it by name and run `git pull --ff-only`. In the new Codex session, include the last commit or pull request link, the key files, and the next step.
