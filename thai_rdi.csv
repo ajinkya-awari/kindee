@@ -1,0 +1,11 @@
+﻿nutrient,thai_rdi_adults_6,unit,use_in_score,source
+Energy,2000,kcal,reference,Thai FDA (Notification 182) via Siam Development / Vistra
+Total Fat,65,g,limit,Thai FDA RDI
+Saturated Fat,20,g,limit,Thai FDA RDI
+Cholesterol,300,mg,limit,Thai FDA RDI
+Protein,50,g,target,Thai FDA RDI
+Total Carbohydrate,300,g,reference,Thai FDA RDI
+Dietary Fibre,25,g,target,Thai FDA RDI
+Sodium,2000,mg,limit,"Thai FDA GDA label uses 2,000 mg (older RDI 2,400 mg) – confirm"
+Total Sugar,65,g,limit,Thai GDA label reference; WHO free sugar <50 g (ideal <25 g)
+Potassium,3500,mg,target,Thai FDA RDI
