@@ -1,0 +1,62 @@
+.card {
+  min-width: 0;
+  margin: 14px 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--line, #d8d8c7);
+  border-radius: 20px;
+  background: var(--card, #fffdf6);
+  color: var(--ink, #20372d);
+}
+.card h2 { font-size: clamp(1.3rem, 3.8vw, 1.65rem); }
+.card small, .card p { color: var(--muted, #526157); }
+.waterLine { display: flex; gap: 12px; align-items: center; min-height: 94px; }
+.waterLine > svg { flex: 0 0 auto; }
+.waterLine p { font-size: .88rem; }
+.metric { color: var(--ink, #20372d); font-size: 1.65rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.metric small { font-weight: 550; font-size: .85rem; }
+.waterButtons { display: flex; gap: 6px; margin-left: auto; }
+.waterButtons button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 1.35rem; }
+.waterButtons button:disabled { color: #8a9188; background: #f2f2e9; }
+.waterButtons .add { background: #2e5b49; color: #fff; border-color: transparent; }
+.goal { display: grid; gap: 3px; margin: 0 0 10px; }
+.goal progress { width: 100%; height: 6px; accent-color: #43867d; }
+.goal small { font-size: .78rem; }
+.settings { border-top: 1px solid var(--line, #d8d8c7); }
+.settings summary { padding: 10px 0 2px; cursor: pointer; font-size: .9rem; font-weight: 650; }
+.waterForm, .shareControls { display: grid; align-items: end; gap: 12px; margin-top: 12px; }
+.waterForm label, .shareControls label { min-width: 0; font-size: .84rem; }
+.waterForm input, .shareControls select { display: block; margin-top: 4px; }
+.waterForm button { justify-self: start; }
+.garden { display: grid; gap: 14px; }
+.landscape { width: 100%; overflow: hidden; border-radius: 15px; background: #e8edda; }
+.landscape > svg { display: block; width: 100%; height: auto; max-height: 205px; }
+.hearts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.hearts > div + div { border-left: 1px solid var(--line, #d8d8c7); padding-left: 14px; }
+.hearts strong { display: block; font-size: .86rem; }
+.hearts p { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; font-weight: 650; color: var(--ink, #20372d); }
+.hearts p span { color: var(--muted, #526157); font-size: .76rem; font-weight: 400; }
+.hearts svg { width: 21px; height: 25px; }
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line, #d8d8c7); padding: 7px 0; font-size: .9rem; }
+.checklist li small { font-size: .76rem; }
+.checklist [data-done='true'] { font-weight: 650; color: #347153; }
+.checklist li button { font-size: .78rem; }
+.settings .checklist { margin-top: 12px; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 6px 0; list-style: none; background: #f3f2e8; border-radius: 12px; }
+.week li { display: grid; justify-items: center; gap: 3px; padding: 3px 0; font-size: .7rem; color: var(--muted, #526157); }
+.week [data-current='true'] { color: var(--ink, #20372d); font-weight: 750; }
+.week svg { width: min(25px, 100%); }
+.milestone { font-size: .9rem; }
+.share { min-width: 0; }
+.shareTrigger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 650; }
+.shareEditor { display: grid; gap: 14px; margin: 12px 0; padding: 16px; background: var(--card, #fffdf6); border: 1px solid var(--line, #d8d8c7); border-radius: 16px; color: var(--ink, #20372d); }
+.shareEditor small:empty { display: none; }
+.shareControls { margin: 0; }
+.shareControls .checkbox { display: flex; align-items: center; gap: 9px; font-weight: 500; }
+.checkbox input { flex: 0 0 auto; width: 19px; height: 19px; min-height: 0; accent-color: #2e5b49; }
+.sharePreview { display: grid; place-items: center; overflow: hidden; padding: 12px; border-radius: 12px; background: #e7e8db; }
+.sharePreview > svg { display: block; width: auto; height: auto; max-width: 100%; max-height: 390px; border-radius: 4px; box-shadow: 0 6px 14px #223a2c1a; }
+.shareActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.shareActions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; background: var(--accent, #a74024); color: #fff; border-radius: 12px; text-decoration: none; font-weight: 650; }
+@media (min-width: 560px) { .waterForm { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 340px) { .waterLine { gap: 5px; } .waterLine > svg { width: 45px; } }
