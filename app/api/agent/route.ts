@@ -13,6 +13,10 @@ const body = z.object({
   history: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(800) })).max(12).default([]),
   today: totals.default(null),
   context: z.array(item).max(20).default([]),
+  profile: z.object({
+    conditions: z.array(z.enum(["diabetes", "hypertension", "high_cholesterol"])).max(3),
+    dailyBudgetThb: z.number().min(0).max(100000).optional(),
+  }).nullable().default(null),
 });
 
 // Simple per-instance limiter (Sankalpa's approach): 60 requests per IP per minute (one shared venue IP).

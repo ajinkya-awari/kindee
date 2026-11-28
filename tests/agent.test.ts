@@ -41,3 +41,13 @@ describe("runAgent tool loop", () => {
     await expect(runAgent(input, "k", fake)).rejects.toThrow();
   });
 });
+
+it("recommend_foods returns in-budget items ranked by their own score, per mode", () => {
+  const input = { message: "", mode: "meal" as const, language: "en" as const, history: [], today: null, context: [] };
+  const out = runTool("recommend_foods", { maxPriceThb: 60, focus: "sugar", category: "any" }, input, () => {}) as { results: { id: string; priceThb: number; itemScore: number }[] };
+  expect(out.results.length).toBeGreaterThan(0);
+  expect(out.results.every((r) => r.priceThb <= 60 && !r.id.startsWith("SP"))).toBe(true);
+  expect(out.results[0].itemScore).toBeGreaterThanOrEqual(out.results.at(-1)!.itemScore);
+  const g = runTool("recommend_foods", { maxPriceThb: 0, focus: "sugar", category: "Beverages" }, { ...input, mode: "grocery" }, () => {}) as { results: { id: string }[] };
+  expect(g.results.every((r) => r.id.startsWith("SP"))).toBe(true);
+});

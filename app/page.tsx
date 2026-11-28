@@ -97,7 +97,7 @@ function Dashboard({ persona }: { persona: StagePersona | null }) {
   }
 
   return <main className="dashboard" data-theme={appearance.theme} data-mode={appearance.mode}>
-    <DashboardHeader identity={persona === "diabetes" ? labels.demoIdentity : profile && !profile.demo ? profile.name : undefined} view={view} appearance={appearance} onChange={setAppearance} />
+    <DashboardHeader identity={persona === "diabetes" ? labels.demoIdentity : profile && !profile.demo ? profile.name : profile?.demo === "new" || persona === "new" ? labels.profileNew : undefined} view={view} appearance={appearance} onChange={setAppearance} />
     {view === "home" && <>
       <section className="welcome-banner">
         <div><h1>{labels.welcome}</h1><p>{labels.guide}</p></div><Elephant />
