@@ -11,6 +11,8 @@ import { DashboardHeader, classicGarden, readDashboardView, storedAppearance, su
 import { HealthCalendar } from "../components/health-calendar";
 import { LoggingProgress, ScoreCard, NutritionFocus, ScoreHistory, ConfirmedMeals } from "../components/score-home";
 import { HydrationCard, GardenCards, ShareScore } from "../components/pratik-wellness";
+import { DemoControls, DemoNotice, useStage } from "../components/demo-stage";
+import { stageEntries, type StagePersona } from "../lib/demo-stage";
 import { sampleDiary } from "../data/sample-diary";
 import { todaysIntake } from "../lib/diary-chat";
 import { score } from "../lib/scoring";
@@ -44,6 +46,12 @@ function ReviewDialog({ review, onClose, onConfirm }: {
 }
 
 export default function Home() {
+  const stage = useStage();
+  if (stage.key === "error" || stage.key === "loading") return <DemoNotice failed={stage.key === "error"} />;
+  return <Dashboard key={stage.key} persona={stage.persona} />;
+}
+
+function Dashboard({ persona }: { persona: StagePersona | null }) {
   const { labels, language } = useLanguage();
   const previousHomeScoreRef = useRef<number | null>(null);
   const [saved, setSaved] = useState<DiaryEntry[]>();
@@ -54,7 +62,7 @@ export default function Home() {
   const today = useSyncExternalStore(subscribeBangkokDay, bangkokDate, () => "");
   const view = useSyncExternalStore(subscribeDashboard, readDashboardView, () => "home" as const);
   const appearance = appearanceChoice ?? (today ? storedAppearance() : classicGarden);
-  const entries = saved ?? (today ? browserDiary() : []);
+  const entries = stageEntries(saved ?? (today ? browserDiary() : []), persona);
   const intake = todaysIntake(entries, today);
   const selected = selectedDate || today;
   const selectedLabel = selected ? new Intl.DateTimeFormat(language === "th" ? "th-TH" : "en-GB", {
@@ -65,7 +73,7 @@ export default function Home() {
     const day = bangkokDate();
     const updated = recordSwapPreview(window.localStorage, entryId, source, day);
     setSaved(updated);
-    if (updated.some((entry) => entry.id === entryId && entry.date === day && !entry.sample && entry.mode !== "grocery"
+    if (stageEntries(updated, persona).some((entry) => entry.id === entryId && entry.date === day && !entry.sample && entry.mode !== "grocery"
       && entry.items.some((item) => item.foodId === source.foodId && item.servings === source.servings))) {
       recordGardenAction(day, "swap");
     }
@@ -84,7 +92,7 @@ export default function Home() {
   }
 
   return <main className="dashboard" data-theme={appearance.theme} data-mode={appearance.mode}>
-    <DashboardHeader view={view} appearance={appearance} onChange={setAppearance} />
+    <DashboardHeader identity={persona === "healthy" ? labels.demoIdentity : undefined} view={view} appearance={appearance} onChange={setAppearance} />
     {view === "home" && <>
       <section className="welcome-banner">
         <div><h1>{labels.welcome}</h1><p>{labels.guide}</p></div><Elephant />
@@ -94,7 +102,7 @@ export default function Home() {
       </section>
       <div className="home-summary">
         <ScoreCard entries={entries} day={today} title={labels.today} home previousHomeScoreRef={previousHomeScoreRef} />
-        <ScoreHistory entries={[...(today ? sampleDiary(today) : []), ...entries]} day={today} />
+        <ScoreHistory entries={[...(today && !persona ? sampleDiary(today) : []), ...entries]} day={today} />
         {today && <HydrationCard day={today} live />}
       </div>
       <div className="dashboard-columns">
@@ -128,5 +136,6 @@ export default function Home() {
       <section className="card"><h2>{labels.diaryTitle}</h2><LoggingProgress entries={entries} today={today} /></section>
     </>}
     <Link className="card pilot-link" href="/pilot?source=app">{labels.pilotHeading}<span aria-hidden="true">→</span></Link>
+    <DemoControls />
   </main>;
 }

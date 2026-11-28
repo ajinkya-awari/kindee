@@ -230,3 +230,9 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Request.** Restore the missing nutrient details from Pratik’s dashboard in both languages. Compare matching catalogue IDs and equivalent serving sizes before using a teammate estimate.
 
 **Result.** Home and Health show protein beside sodium and total sugar, and expand to 12 nutrients. Twenty-seven of 31 foods match Pratik’s serving records exactly. Unknown values remain unavailable. The standard demo lunch shows an estimated 32 g protein and 112 g carbohydrate; its Sodium & Sugar Score remains 75/100. Playwright verified both mobile views in English and Thai. [Upstream design and catalogue](https://github.com/ajinkya-awari/kindee/commit/dc7c3b3e4341e91229247af6b2326718173ef9de)
+
+## Role A · Two stage personas
+
+**Request.** Add a fresh browser demo and a deterministic, labelled 30-day sample diary for Mali. Keep the two stage links local to the browser and consume the query parameter after setup.
+
+**Result.** Open `/?demo=new` or `/?demo=healthy`. Mali has 29 meal-logging days in a 30-day period. A day without confirmed meals makes the current streak exactly 21 days. All generated meals retain their sample flags in storage. The demo switch replaces this browser’s KinDee data. It makes no pilot submission.
