@@ -28,3 +28,17 @@
 #status:not(:empty) {margin:8px 4px 0;font-size:.9rem}
 .catalogue summary {cursor:pointer;font-weight:650}
 @media(max-width:520px){.chat.card{padding:0}.chat-head,#thread{padding:14px}.chat-foot{padding:8px}.turn{max-width:94%}}
+
+.msg-badge {
+  display: inline-block;
+  margin-inline-start: .45rem;
+  padding: .1rem .45rem;
+  border: 1px solid #bf995f;
+  border-radius: .45rem;
+  background: #fff0cc;
+  color: #62420a;
+  font-size: .78rem;
+  font-weight: 650;
+  vertical-align: middle;
+}
+.msg-notice { margin: .4rem 0; font-size: .88rem; }

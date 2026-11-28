@@ -4,6 +4,8 @@ This is the working source of truth for prototype decisions. Decisions agreed he
 
 ## Agreed behaviour
 
+- Show an automatic bilingual MSG notice on items with `msg_flag=true` in either supplied catalogue. An explicit MSG ingredient listing qualifies. Preserve the record’s estimate status and source. A hidden notice means the catalogue has no positive listing. Keep the flag informational for scoring. The manufacturer lists MSG at 32% by weight for retail RosDee Pork seasoning powder. [Retail formula](https://www.ajinomoto.co.th/en/our-product/retail-product/rosdee-1/rosdee-pork-flavor/)
+
 - The text agent can search the catalogue, request deterministic swap comparisons, read today’s aggregate nutrient intake and prepare a meal or grocery draft. Follow-up questions use recent conversation context. All diary writes still require confirmation in the review form.
 
 - The live demo includes Thai and English typed messages, Thai and English speech-to-text input, manual catalogue search and camera barcode scanning. Dictation produces an editable transcript that enters the same LLM text flow as a typed message. The agent replies in text. Each route uses the same catalogue and confirmation rules.

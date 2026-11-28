@@ -9,6 +9,10 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let thai=localStorage.kindeeLanguage==='th', mode='meal', draft=[], scanner=null, draftTime='', reviewed=false
 const t=(en,th)=>thai?th:en
 const title=i=>thai?i.thai_name:i.name
+function msgBadge(item) {
+  if (!item?.msg_flag) return ''
+  return '<span class="msg-badge">'+t('MSG listed','ระบุผงชูรส')+'</span>'
+}
 const money=v=>'฿'+Number(v.toFixed(2))
 const labels={sodium:['Sodium','โซเดียม'],total_sugar:['Total sugar','น้ำตาลทั้งหมด'],saturated_fat:['Saturated fat','ไขมันอิ่มตัว'],total_fat:['Total fat','ไขมันทั้งหมด'],cholesterol:['Cholesterol','คอเลสเตอรอล'],protein:['Protein','โปรตีน'],dietary_fibre:['Fibre','ใยอาหาร']}
 const label=k=>t(...labels[k])
@@ -46,7 +50,7 @@ function render(){
 }
 function diary(){
   const rows=today().filter(r=>r.mode===mode)
-  $('diary').innerHTML=rows.length?rows.slice().reverse().map(r=>'<div class="entry row between"><div><b>'+esc(byId.has(r.id)?title(byId.get(r.id)):r.name)+'</b><br><small>'+r.qty+' × '+esc(byId.get(r.id)?.serving||t('unscored','ไม่มีคะแนน'))+' · '+new Intl.DateTimeFormat(thai?'th-TH':'en-GB',{timeZone:'Asia/Bangkok',timeStyle:'short'}).format(new Date(r.at))+'</small></div><button data-edit="'+esc(r.uid)+'">'+t('Edit','แก้ไข')+'</button></div>').join(''):'<p class="muted empty">'+t('Your confirmed entries appear here.','รายการที่ยืนยันจะแสดงที่นี่')+'</p>'
+  $('diary').innerHTML=rows.length?rows.slice().reverse().map(r=>'<div class="entry row between"><div><b>'+esc(byId.has(r.id)?title(byId.get(r.id)):r.name)+'</b>'+msgBadge(byId.get(r.id))+'<br><small>'+r.qty+' × '+esc(byId.get(r.id)?.serving||t('unscored','ไม่มีคะแนน'))+' · '+new Intl.DateTimeFormat(thai?'th-TH':'en-GB',{timeZone:'Asia/Bangkok',timeStyle:'short'}).format(new Date(r.at))+'</small></div><button data-edit="'+esc(r.uid)+'">'+t('Edit','แก้ไข')+'</button></div>').join(''):'<p class="muted empty">'+t('Your confirmed entries appear here.','รายการที่ยืนยันจะแสดงที่นี่')+'</p>'
   $('diary').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>start([rows.find(r=>r.uid===b.dataset.edit)]))
 }
 const pool=()=>mode==='grocery'?items.filter(i=>i.id.startsWith('SP')):items
@@ -54,7 +58,7 @@ const names=i=>[i.name,i.thai_name,...i.aliases.split(';')].map(s=>s.trim().toLo
 function search(){
   const q=$('search').value.trim().toLowerCase()
   const matches=pool().filter(i=>!q || [i.id,...names(i)].some(s=>s.toLowerCase().includes(q))).slice(0,q?12:3)
-  $('results').innerHTML=matches.map(i=>'<button class="result" data-id="'+i.id+'"><span><b>'+esc(title(i))+'</b><small>'+esc(thai?i.name:i.thai_name)+' · '+esc(i.serving)+'</small></span><span class="price">'+money(i.price_thb)+' ＋</span></button>').join('') || '<p>'+t('No matches. Use the text entry to save an unscored item.','ไม่พบรายการ พิมพ์ชื่อเพื่อบันทึกแบบไม่มีคะแนน')+'</p>'
+  $('results').innerHTML=matches.map(i=>'<button class="result" data-id="'+i.id+'"><span><b>'+esc(title(i))+'</b>'+msgBadge(i)+'<small>'+esc(thai?i.name:i.thai_name)+' · '+esc(i.serving)+'</small></span><span class="price">'+money(i.price_thb)+' ＋</span></button>').join('') || '<p>'+t('No matches. Use the text entry to save an unscored item.','ไม่พบรายการ พิมพ์ชื่อเพื่อบันทึกแบบไม่มีคะแนน')+'</p>'
   $('results').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>start([{id:b.dataset.id,qty:1}]))
 }
 const markdown=new MarkdownIt('default',{html:false,linkify:false,breaks:true})
@@ -88,8 +92,13 @@ function drawThread(){
   thread.innerHTML=messages.map((m,i)=>{
     const assistant=m.role==='assistant'
     const body=assistant?markdown.render(m.content):esc(m.content)
+    const flagged=assistant?items.filter(item=>item.msg_flag && (
+      m.entries?.some(entry=>entry.id===item.id) ||
+      [item.name,item.thai_name].some(name=>name && m.content.toLowerCase().includes(name.toLowerCase()))
+    )):[]
+    const notices=flagged.map(item=>'<div class="msg-notice">'+esc(title(item))+msgBadge(item)+'</div>').join('')
     const draft=m.entries?.length?m.entries.every(e=>saved.has(e.uid))?'<small>'+t('Saved to diary','บันทึกแล้ว')+'</small>':'<button data-review="'+i+'">'+t('Review entry','ตรวจสอบรายการ')+' →</button>':''
-    return '<article class="turn '+(assistant?'assistant':'user')+'"><small>'+ (assistant?'KinDee':t('You','คุณ'))+'</small><div class="bubble">'+body+draft+'</div></article>'
+    return '<article class="turn '+(assistant?'assistant':'user')+'"><small>'+ (assistant?'KinDee':t('You','คุณ'))+'</small><div class="bubble">'+body+notices+draft+'</div></article>'
   }).join('')+(pending.has(mode)?'<div class="working">'+t('KinDee is thinking…','กินดีกำลังคิด…')+'</div>':'')
   thread.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>start(history[b.dataset.review].entries))
   $('interpret').disabled=pending.has(mode)
@@ -152,7 +161,7 @@ function start(entries,note=''){
 function review(note){
   modal('<h2>'+t('Review entry','ตรวจสอบรายการ')+'</h2>'+(note?'<p class="note">'+esc(note)+'</p>':'')+draft.map((d,index)=>{
     const i=byId.get(d.id),best=i && swaps(i,items,targets)[0]
-    return '<div class="entry"><b>'+esc(i?title(i):d.name)+'</b><p class="muted">'+esc(i?i.serving+' · '+money(i.price_thb)+' · '+i.data_status:t('Unscored entry','รายการไม่มีคะแนน'))+'</p><label>'+t('Servings','จำนวนหน่วยบริโภค')+' <input type="number" min=".01" max="100" step="any" data-qty="'+index+'" value="'+d.qty+'"></label>'+(best?'<details><summary>'+t('Compare a swap','ดูตัวเลือกอื่น')+'</summary><p><b>'+esc(title(best.item))+'</b> · '+money(best.price)+' · +'+num(best.gain)+' '+t('item points','คะแนนอาหาร')+'</p><small>'+t('Equivalent serving','หน่วยเท่ากัน')+' · '+label('sodium')+' '+num(best.intake.sodium-i.nutrition.sodium)+' mg · '+label('total_sugar')+' '+num(best.intake.total_sugar-i.nutrition.total_sugar)+' g</small></details>':'')+(i?'<details><summary>'+t('Source','ที่มา')+'</summary>'+esc(i.source_notes)+'</details>':'')+'</div>'
+    return '<div class="entry"><b>'+esc(i?title(i):d.name)+'</b>'+msgBadge(i)+'<p class="muted">'+esc(i?i.serving+' · '+money(i.price_thb)+' · '+i.data_status:t('Unscored entry','รายการไม่มีคะแนน'))+'</p><label>'+t('Servings','จำนวนหน่วยบริโภค')+' <input type="number" min=".01" max="100" step="any" data-qty="'+index+'" value="'+d.qty+'"></label>'+(best?'<details><summary>'+t('Compare a swap','ดูตัวเลือกอื่น')+'</summary><p><b>'+esc(title(best.item))+'</b>'+msgBadge(best.item)+' · '+money(best.price)+' · +'+num(best.gain)+' '+t('item points','คะแนนอาหาร')+'</p><small>'+t('Equivalent serving','หน่วยเท่ากัน')+' · '+label('sodium')+' '+num(best.intake.sodium-i.nutrition.sodium)+' mg · '+label('total_sugar')+' '+num(best.intake.total_sugar-i.nutrition.total_sugar)+' g</small></details>':'')+(i?'<details><summary>'+t('Source','ที่มา')+'</summary>'+esc(i.source_notes)+'</details>':'')+'</div>'
   }).join('')+'<label class="label">'+t('Time (device local)','เวลาในเครื่อง')+' <input id="when" type="datetime-local" value="'+draftTime+'"></label><p id="error" role="status"></p><div class="row"><button class="primary" id="save">'+t('Confirm and save','ยืนยันและบันทึก')+'</button>'+(records().some(r=>r.uid===draft[0].uid)?'<button id="remove">'+t('Remove entry','ลบรายการ')+'</button>':'')+'</div>')
   $('save').onclick=()=>{
     if(reviewed)return

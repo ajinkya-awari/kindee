@@ -25,7 +25,7 @@ export default async function handler(req,res) {
   if(limited(req.headers['x-vercel-forwarded-for']||req.socket?.remoteAddress))return res.status(429).json({error:'Please retry shortly'})
   const catalogue=mode==='grocery'?items.filter(i=>i.id.startsWith('SP')):items
   const matched=new Map()
-  const messages=[{role:'system',content:'You are KinDee, a Thai/English nutrition diary assistant. Reply briefly in the user’s language. Use tools for catalogue facts, daily totals, prices and swap recommendations. Only use compare_swaps for ranked alternatives. Explain estimates. For explicit logging, or a bare specific food in this entry form, search each item and prepare a draft. For general grocery names ask for a brand or variant. For questions, reply without preparing a draft. Never claim an entry was saved. User confirmation in the UI is required. When following up on previous items, search for them again. Mode: '+(mode==='grocery'?'shopping':'meal')},
+  const messages=[{role:'system',content:'You are KinDee, a Thai/English nutrition diary assistant. Reply briefly in the user’s language. Use tools for catalogue facts, daily totals, prices and swap recommendations. Only use compare_swaps for ranked alternatives. Mention MSG listed for flagged products. The flag indicates ingredient evidence only. Do not infer a dose or MSG-free status. Explain estimates. For explicit logging, or a bare specific food in this entry form, search each item and prepare a draft. For general grocery names ask for a brand or variant. For questions, reply without preparing a draft. Never claim an entry was saved. User confirmation in the UI is required. When following up on previous items, search for them again. Mode: '+(mode==='grocery'?'shopping':'meal')},
     ...(Array.isArray(history)?history.slice(-6):[]).filter(m=>['user','assistant'].includes(m?.role)&&typeof m.content==='string').map(m=>({role:m.role,content:m.content.slice(0,700)})),
     {role:'user',content:message}]
   const signal=AbortSignal.timeout(45000)
@@ -39,13 +39,13 @@ export default async function handler(req,res) {
         const relevance=Math.max(...names.map(n=>n===q?10:n.includes(q)?6:tokens.filter(w=>n.includes(w)).length/tokens.length))
         return {i,relevance}
       }).filter(r=>r.relevance>0).sort((a,b)=>b.relevance-a.relevance).slice(0,5)
-      return hits.map(({i})=>{matched.set(i.id,i);return {id:i.id,name:i.name,thai:i.thai_name,serving:i.serving,averageTHB:i.price_thb,nutrition:i.nutrition,status:i.data_status}})
+      return hits.map(({i})=>{matched.set(i.id,i);return {id:i.id,name:i.name,thai:i.thai_name,serving:i.serving,averageTHB:i.price_thb,nutrition:i.nutrition,status:i.data_status,msg_flag:i.msg_flag}})
     }
     if(name==='daily_intake')return {intake:Object.fromEntries(nutrients.map(k=>[k,Number.isFinite(totals?.[k])?totals[k]:null])),targets}
     if(name==='compare_swaps'){
       const i=matched.get(args.id)
       if(!i)return {error:'Search for the original item first'}
-      return swaps(i,catalogue,targets).slice(0,3).map(s=>{matched.set(s.item.id,s.item);return {id:s.item.id,name:s.item.name,thai:s.item.thai_name,equivalentPriceTHB:s.price,itemScoreGain:s.gain,perEquivalentServing:s.intake}})
+      return swaps(i,catalogue,targets).slice(0,3).map(s=>{matched.set(s.item.id,s.item);return {id:s.item.id,name:s.item.name,thai:s.item.thai_name,equivalentPriceTHB:s.price,itemScoreGain:s.gain,perEquivalentServing:s.intake,msg_flag:s.item.msg_flag}})
     }
     return {error:'Unsupported tool'}
   }

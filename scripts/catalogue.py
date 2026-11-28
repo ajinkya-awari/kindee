@@ -20,5 +20,6 @@ for filename in ("foods.csv", "products.csv"):
             item["size"] = float(row["serving_weight_g_ml"])
             item["aliases"] = row.get("romanized_aliases_english", "")
             item["barcode"] = row.get("barcode", "")
+            item["msg_flag"] = {"true": True, "false": False}[row["msg_flag"]]
             items.append(item)
 (root / "src/catalogue.json").write_text(json.dumps({"items": items, "targets": load_rdi(root / "thai_rdi.csv")}, ensure_ascii=False))
