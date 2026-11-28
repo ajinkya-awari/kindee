@@ -108,3 +108,16 @@ dialog .card { clear: both; margin-bottom: 0; }
 .msg-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; vertical-align: middle; background: #fbe9d7; color: #8a3d12; border: 1px solid #f0c9a6; }
 .ai-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 10px; background: #e5f0e8; color: #1c2a21; }
 .proactive-swap { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line, #d9d2c3); }
+
+/* Profile switcher */
+.profile-menu { position: relative; }
+.profile-menu summary { cursor: pointer; list-style: none; }
+.profile-menu summary::-webkit-details-marker { display: none; }
+.profile-menu ul { position: absolute; right: 0; z-index: 20; display: grid; gap: 4px; min-width: 220px; max-width: calc(100vw - 32px); margin: 6px 0 0; padding: 8px; list-style: none; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px #13291e33; }
+.profile-menu li button { width: 100%; text-align: left; }
+.profile-menu li button[aria-pressed="true"] { font-weight: 700; }
+.profile-dialog form { display: grid; gap: 12px; clear: both; }
+.profile-dialog label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.profile-dialog fieldset { display: grid; gap: 4px; }
+.profile-actions { display: flex; gap: 8px; }
+.profile-error { font-size: 0.85rem; }

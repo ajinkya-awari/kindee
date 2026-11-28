@@ -19,11 +19,12 @@ function browserStore() {
   };
 }
 
-test.each(["2026-11-28", "2028-03-01"])('healthy demo materialises exactly 21 consecutive meal dates ending on %s', (day) => {
+test.each(["2026-11-28", "2028-03-01"])('diabetes demo materialises exactly 21 consecutive meal dates ending on %s', (day) => {
   const storage = browserStore();
-  installDemoPersona(storage, "healthy", day);
+  installDemoPersona(storage, "diabetes", day);
   const entries = readDiary(storage);
-  expect(readDemoPersona(storage)).toBe("healthy");
+  expect(readDemoPersona(storage)).toBe("diabetes");
+  expect(JSON.parse(storage.getItem("kindee.profile.v1")!)).toMatchObject({ id: "demo-diabetes", conditions: ["diabetes"], demo: "diabetes" });
   expect(entries.every(isHealthyDemoEntry)).toBe(true);
   expect(new Set(entries.map(e => e.id)).size).toBe(entries.length);
   expect(entries.every(e => e.items.every(item => foodById.has(item.foodId)))).toBe(true);
@@ -62,14 +63,16 @@ test("repeated installs are deterministic and new clears only KinDee data", () =
   const storage = browserStore();
   storage.setItem("other.app", "keep");
   storage.setItem("kindee.legacy", "previous");
-  installDemoPersona(storage, "healthy", "2026-11-28");
+  installDemoPersona(storage, "diabetes", "2026-11-28");
   const once = new Map(storage.records);
-  installDemoPersona(storage, "healthy", "2026-11-28");
+  installDemoPersona(storage, "diabetes", "2026-11-28");
   expect(storage.records).toEqual(once);
   installDemoPersona(storage, "new", "2026-11-28");
   expect(readDiary(storage)).toEqual([]);
   expect(readWater(storage, "2026-11-28").count).toBe(0);
-  expect(storage.records).toEqual(new Map([["other.app", "keep"], ["kindee.demo.profile", "new"]]));
+  expect([...storage.records.keys()].sort()).toEqual(["kindee.demo.profile", "kindee.profile.v1", "other.app"]);
+  expect(storage.getItem("kindee.demo.profile")).toBe("new");
+  expect(storage.getItem("other.app")).toBe("keep");
 });
 
 test("failed installation restores existing values including real diary data", () => {
@@ -82,6 +85,6 @@ test("failed installation restores existing values including real diary data", (
     if (key === "kindee.water.v1.2026-11-23") throw new Error("quota");
     write(key, value);
   };
-  expect(() => installDemoPersona(storage, "healthy", "2026-11-28")).toThrow();
+  expect(() => installDemoPersona(storage, "diabetes", "2026-11-28")).toThrow();
   expect(storage.records).toEqual(before);
 });
