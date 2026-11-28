@@ -102,3 +102,11 @@ observed the count rise from zero to one. Removing only the synthetic record
 restored zero. Hosted storage provisioning was pending at verification time.
 
 [Implementation commit](https://github.com/ajinkya-awari/kindee/commit/de946d9fc40df3342d25e90ef650c2e55f550869)
+
+**Venue follow-up** — Raised the rolling limit to 40 unique registrations per
+IP per hour. The updated boundary test failed against the previous limit and
+passed with 40 accepted, the 41st blocked and capacity restored after one hour.
+All 56 tests, typecheck, lint and build passed. Using the real Upstash preview
+namespace with npm run dev, Playwright at 375 px submitted test@example.com on
+/pilot (HTTP 200). The count went from 0 to 1. Removing only the synthetic
+record and its limiter member restored the GET response to `{"count":0}`.
