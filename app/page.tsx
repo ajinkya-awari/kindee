@@ -17,7 +17,8 @@ import { useProfile } from "../lib/profiles";
 import { sampleDiary } from "../data/sample-diary";
 import { todaysIntake } from "../lib/diary-chat";
 import { score } from "../lib/scoring";
-import { bangkokDate, confirmDraft, readDiary, recordSwapPreview } from "../lib/diary";
+import { bangkokDate, confirmDraft, consumedEntries, readDiary, recordSwapPreview, removeEntryItem } from "../lib/diary";
+import { ConditionScore } from "../components/condition-score";
 import { subscribeBangkokDay } from "../lib/dashboard-date";
 import { recordGardenAction } from "../lib/pratik-wellness";
 import type { DiaryEntry, MealDraft, MealItem } from "../lib/types";
@@ -71,6 +72,8 @@ function Dashboard({ persona }: { persona: StagePersona | null }) {
     dateStyle: "full", timeZone: "UTC",
   }).format(new Date(selected + "T00:00:00Z")) : "";
 
+  const dayItems = (day: string) => consumedEntries(entries).filter((entry) => entry.date === day && !entry.sample).flatMap((entry) => entry.items);
+
   function preview(entryId: string, source: MealItem) {
     const day = bangkokDate();
     const updated = recordSwapPreview(window.localStorage, entryId, source, day);
@@ -104,6 +107,7 @@ function Dashboard({ persona }: { persona: StagePersona | null }) {
       </section>
       <div className="home-summary">
         <ScoreCard entries={entries} day={today} title={labels.today} home previousHomeScoreRef={previousHomeScoreRef} />
+        {profile && profile.conditions.length > 0 && <ConditionScore items={dayItems(today)} conditions={profile.conditions} age={profile.age} />}
         <ScoreHistory entries={[...(today && !persona ? sampleDiary(today) : []), ...entries]} day={today} />
         {today && <HydrationCard day={today} live />}
       </div>
@@ -119,7 +123,9 @@ function Dashboard({ persona }: { persona: StagePersona | null }) {
       </div>
     </>}
     <Activity mode={view === "food" ? "visible" : "hidden"}>
-      <FoodDiary entries={entries} today={today} onPreview={preview} onReview={setReview} />
+      <FoodDiary entries={entries} today={today} onPreview={preview} onReview={setReview}
+        onRemove={(id, index) => setSaved(removeEntryItem(window.localStorage, id, index))}
+        maxPriceSatang={profile?.dailyBudgetThb ? profile.dailyBudgetThb * 100 : undefined} />
       {review && <ReviewDialog key={review.id} review={review} onClose={() => setReview(undefined)} onConfirm={save} />}
     </Activity>
     {view === "health" && <div>
@@ -127,6 +133,7 @@ function Dashboard({ persona }: { persona: StagePersona | null }) {
       <HealthCalendar entries={entries} day={today} selected={selected} onSelect={setSelectedDate} />
       <h2 className="day-heading"><time dateTime={selected}>{selectedLabel}</time></h2>
       <div className="dashboard-columns"><div><ScoreCard entries={entries} day={selected} title={selectedLabel} />
+        {profile && profile.conditions.length > 0 && <ConditionScore items={dayItems(selected)} conditions={profile.conditions} age={profile.age} />}
         <NutritionFocus key={selected} entries={entries} day={selected} onReview={() => { if (selected === today) reviewNutrition(); }} />
       </div><div><ConfirmedMeals entries={entries} day={selected} />
         {selected && <HydrationCard day={selected} />}

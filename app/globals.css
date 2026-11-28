@@ -133,3 +133,4 @@ dialog .card { clear: both; margin-bottom: 0; }
 .profile-dialog fieldset { display: grid; gap: 4px; }
 .profile-actions { display: flex; gap: 8px; }
 .profile-error { font-size: 0.85rem; }
+.profile-menu summary { white-space: nowrap; }
