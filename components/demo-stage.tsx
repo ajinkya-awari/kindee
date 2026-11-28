@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { useSyncExternalStore, type MouseEvent } from "react";
 import { bangkokDate } from "../lib/diary";
-import { installDemoPersona, readDemoPersona } from "../lib/demo-personas";
+import { readDemoPersona } from "../lib/demo-personas";
+import { openDemoProfile, profileEvent } from "../lib/profiles";
+import { wellnessEvent } from "../lib/pratik-wellness";
 import { consumeDemoURL, demoRequest, type StagePersona } from "../lib/demo-stage";
 import { useLanguage } from "./language";
 
@@ -12,14 +14,20 @@ let failedURL = "";
 function applyRequest() {
   try {
     const installed = consumeDemoURL(new URL(location.href),
-      (persona) => installDemoPersona(localStorage, persona, bangkokDate()),
+      (persona) => openDemoProfile(localStorage, persona, bangkokDate()),
       (path) => history.replaceState(history.state, "", path));
     if (!installed) return;
     failedURL = "";
-    generation++;
-    window.dispatchEvent(new Event("kindee.lang"));
+    refreshStage();
+    return;
   } catch { failedURL = location.href; }
   window.dispatchEvent(new Event(eventName));
+}
+
+/** Remount the dashboard and notify every store after the KinDee data on this device changed. */
+export function refreshStage() {
+  generation++;
+  for (const name of ["kindee.lang", wellnessEvent, profileEvent, eventName]) window.dispatchEvent(new Event(name));
 }
 
 function subscribe(listener: () => void) {
@@ -43,7 +51,7 @@ function snapshot() {
 export function useStage() {
   const key = useSyncExternalStore(subscribe, snapshot, () => "ordinary:0");
   const name = key.split(":")[0];
-  const persona: StagePersona | null = name === "healthy" || name === "new" ? name : null;
+  const persona: StagePersona | null = name === "diabetes" || name === "new" ? name : null;
   return { key, persona };
 }
 
@@ -66,8 +74,8 @@ export function DemoControls() {
   }
   return <footer className="demo-controls" aria-label={labels.demoProfiles}>
     <strong>{labels.demoProfiles}</strong>
-    <Link prefetch={false} href="/?demo=new" onClick={(event) => select(event, "new")}>{labels.demoNew}</Link>
-    <Link prefetch={false} href="/?demo=healthy" onClick={(event) => select(event, "healthy")}>{labels.demoHealthy}</Link>
+    <Link prefetch={false} href="/?demo=new" onClick={(event) => select(event, "new")}>{labels.profileNew}</Link>
+    <Link prefetch={false} href="/?demo=diabetes" onClick={(event) => select(event, "diabetes")}>{labels.profileDiabetes}</Link>
     <small>{labels.demoReplace}</small>
   </footer>;
 }

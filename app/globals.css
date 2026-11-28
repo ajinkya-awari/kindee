@@ -121,3 +121,15 @@ dialog .card { clear: both; margin-bottom: 0; }
 .condition-focus { list-style: none; padding: 0; margin: 6px 0; }
 .condition-focus li { display: grid; grid-template-columns: 1.4fr 1.4fr .7fr 1fr; gap: 6px; padding: 4px 0; border-top: 1px solid var(--line); font-size: .88rem; }
 .condition-focus-deducted span:last-child { color: #8a3d12; font-weight: 600; }
+/* Profile switcher */
+.profile-menu { position: relative; }
+.profile-menu summary { cursor: pointer; list-style: none; }
+.profile-menu summary::-webkit-details-marker { display: none; }
+.profile-menu ul { position: absolute; right: 0; z-index: 20; display: grid; gap: 4px; min-width: 220px; max-width: calc(100vw - 32px); margin: 6px 0 0; padding: 8px; list-style: none; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px #13291e33; }
+.profile-menu li button { width: 100%; text-align: left; }
+.profile-menu li button[aria-pressed="true"] { font-weight: 700; }
+.profile-dialog form { display: grid; gap: 12px; clear: both; }
+.profile-dialog label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.profile-dialog fieldset { display: grid; gap: 4px; }
+.profile-actions { display: flex; gap: 8px; }
+.profile-error { font-size: 0.85rem; }

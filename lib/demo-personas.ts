@@ -2,8 +2,15 @@ import { dateOffset, diaryStorageKey } from "./diary";
 import { changeWater, configureWater, saveGardenAction } from "./pratik-wellness";
 import type { DiaryEntry } from "./types";
 
-export type DemoPersona = "new" | "healthy";
+export type DemoPersona = "new" | "diabetes";
 const marker = "kindee.demo.profile";
+export const profileStorageKey = "kindee.profile.v1";
+// Language is a device preference, so it survives persona and profile switches.
+export const globalKeys = new Set(["kindee.lang"]);
+export const demoProfileRecords = {
+  new: { id: "demo-new", name: "New user", conditions: [], dietaryPreferences: [], allergies: [], demo: "new" },
+  diabetes: { id: "demo-diabetes", name: "Mali (demo)", age: 58, conditions: ["diabetes"], dietaryPreferences: [], allergies: [], demo: "diabetes" },
+} as const;
 const idPrefix = "demo-healthy-";
 type LocalStorage = Pick<Storage, "key" | "length" | "getItem" | "setItem" | "removeItem">;
 
@@ -21,9 +28,11 @@ const menus = [
 
 export function readDemoPersona(storage: Pick<Storage, "getItem">): DemoPersona | null {
   const persona = storage.getItem(marker);
-  return persona === "new" || persona === "healthy" ? persona : null;
+  if (persona === "healthy") return "diabetes"; // Data installed before the rename.
+  return persona === "new" || persona === "diabetes" ? persona : null;
 }
 
+// Stored entries keep the original "healthy" provenance marker that the diary schema accepts.
 export function isHealthyDemoEntry(entry: DiaryEntry) {
   return entry.sample === true && entry.demoProfile === "healthy" && entry.id.startsWith(idPrefix);
 }
@@ -31,8 +40,9 @@ export function isHealthyDemoEntry(entry: DiaryEntry) {
 // Build the entire replacement in memory, using the same water and garden formats as the app.
 export function generateDemoPersona(persona: DemoPersona, today: string) {
   const data = new Map<string, string>();
-  if (persona !== "new" && persona !== "healthy") throw new Error("Unknown demo persona");
+  if (persona !== "new" && persona !== "diabetes") throw new Error("Unknown demo persona");
   data.set(marker, persona);
+  data.set(profileStorageKey, JSON.stringify(demoProfileRecords[persona]));
   if (persona === "new") return data;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today) || dateOffset(today, 0) !== today) throw new Error("Invalid Bangkok date");
 
@@ -63,11 +73,28 @@ export function generateDemoPersona(persona: DemoPersona, today: string) {
 }
 
 export function installDemoPersona(storage: LocalStorage, persona: DemoPersona, today: string) {
-  const next = generateDemoPersona(persona, today);
+  replaceKindeeData(storage, generateDemoPersona(persona, today));
+}
+
+/** Every per-profile KinDee key currently on the device (device-wide keys excluded). */
+export function readKindeeData(storage: LocalStorage) {
+  const data = new Map<string, string>();
+  for (let i = 0; i < storage.length; i++) {
+    const key = storage.key(i);
+    if (key?.startsWith("kindee.") && !globalKeys.has(key)) {
+      const value = storage.getItem(key);
+      if (value !== null) data.set(key, value);
+    }
+  }
+  return data;
+}
+
+// Replace all per-profile KinDee keys with `next`, restoring the original values on failure.
+export function replaceKindeeData(storage: LocalStorage, next: Map<string, string>) {
   const previous = new Map<string, string>();
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);
-    if (key?.startsWith("kindee.")) {
+    if (key?.startsWith("kindee.") && !globalKeys.has(key)) {
       const value = storage.getItem(key);
       if (value !== null) previous.set(key, value);
     }

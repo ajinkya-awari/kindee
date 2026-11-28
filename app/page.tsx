@@ -13,6 +13,7 @@ import { LoggingProgress, ScoreCard, NutritionFocus, ScoreHistory, ConfirmedMeal
 import { HydrationCard, GardenCards, ShareScore } from "../components/pratik-wellness";
 import { DemoControls, DemoNotice, useStage } from "../components/demo-stage";
 import { stageEntries, type StagePersona } from "../lib/demo-stage";
+import { useProfile } from "../lib/profiles";
 import { sampleDiary } from "../data/sample-diary";
 import { todaysIntake } from "../lib/diary-chat";
 import { score } from "../lib/scoring";
@@ -53,6 +54,7 @@ export default function Home() {
 
 function Dashboard({ persona }: { persona: StagePersona | null }) {
   const { labels, language } = useLanguage();
+  const profile = useProfile();
   const previousHomeScoreRef = useRef<number | null>(null);
   const [saved, setSaved] = useState<DiaryEntry[]>();
   const [review, setReview] = useState<Review>();
@@ -92,7 +94,7 @@ function Dashboard({ persona }: { persona: StagePersona | null }) {
   }
 
   return <main className="dashboard" data-theme={appearance.theme} data-mode={appearance.mode}>
-    <DashboardHeader identity={persona === "healthy" ? labels.demoIdentity : undefined} view={view} appearance={appearance} onChange={setAppearance} />
+    <DashboardHeader identity={persona === "diabetes" ? labels.demoIdentity : profile && !profile.demo ? profile.name : undefined} view={view} appearance={appearance} onChange={setAppearance} />
     {view === "home" && <>
       <section className="welcome-banner">
         <div><h1>{labels.welcome}</h1><p>{labels.guide}</p></div><Elephant />

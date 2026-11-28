@@ -3,8 +3,19 @@ import type { Food, Nutrients } from "./types";
 export type Language = "th" | "en";
 
 const en = {
-  demoProfiles: "Demo profiles", demoNew: "New", demoHealthy: "Healthy",
-  demoIdentity: "Mali · Demo profile", demoReplace: "Switching replaces the KinDee data on this device.",
+  demoProfiles: "Demo profiles",
+  demoIdentity: "Mali · Demo data · Diabetes",
+  profile: "Profile", profileNew: "New user", profileDiabetes: "Returning user — Diabetes",
+  profileCreate: "Create new profile", profileManage: "Manage current profile",
+  profileConditions: "Health conditions", conditionNone: "No health conditions", conditionDiabetes: "Diabetes",
+  conditionHypertension: "High blood pressure", conditionCholesterol: "High blood cholesterol",
+  profileDiet: "Dietary preferences", profileAllergies: "Food allergies", profileBudget: "Daily food budget (THB)",
+  profileName: "Name", profileAge: "Age", profileSave: "Save", profileCancel: "Cancel", optionNone: "None",
+  dietVegetarian: "Vegetarian", dietNoPork: "No pork", dietNoBeef: "No beef", dietHalal: "Halal",
+  allergyPeanuts: "Peanuts", allergyShellfish: "Shellfish", allergyMilk: "Milk", allergyEgg: "Egg",
+  allergyGluten: "Gluten", allergySoy: "Soy",
+  profileStoredOnly: "Saved on this device only. Allergies are not yet used to filter food.",
+  profileSwitchFailed: "Couldn’t switch profiles. Check browser storage and try again.", demoReplace: "Switching replaces the KinDee data on this device.",
   demoLoading: "Opening demo profile…", demoFailed: "Couldn’t switch profiles. Check browser storage and try again.", demoRetry: "Try again",
   bouquetLog: "Log a meal to grow your bouquet.",
   bouquetMeaning: "Each 20 points grows one Thai flower.",
@@ -174,8 +185,19 @@ const en = {
 export type Labels = typeof en;
 
 const th: Labels = {
-  demoProfiles: "โปรไฟล์สาธิต", demoNew: "ผู้ใช้ใหม่", demoHealthy: "สุขภาพดี",
-  demoIdentity: "มะลิ · โปรไฟล์สาธิต", demoReplace: "การสลับโปรไฟล์จะแทนที่ข้อมูลกินดีบนอุปกรณ์นี้",
+  demoProfiles: "โปรไฟล์สาธิต",
+  demoIdentity: "มะลิ · ข้อมูลสาธิต · เบาหวาน",
+  profile: "โปรไฟล์", profileNew: "ผู้ใช้ใหม่", profileDiabetes: "ผู้ใช้ประจำ — เบาหวาน",
+  profileCreate: "สร้างโปรไฟล์ใหม่", profileManage: "จัดการโปรไฟล์",
+  profileConditions: "โรคประจำตัว", conditionNone: "ไม่มีโรคประจำตัว", conditionDiabetes: "เบาหวาน",
+  conditionHypertension: "ความดันโลหิตสูง", conditionCholesterol: "ไขมันในเลือดสูง",
+  profileDiet: "อาหารที่เลือกทาน", profileAllergies: "อาการแพ้อาหาร", profileBudget: "งบประมาณอาหารต่อวัน (บาท)",
+  profileName: "ชื่อ", profileAge: "อายุ", profileSave: "บันทึก", profileCancel: "ยกเลิก", optionNone: "ไม่มี",
+  dietVegetarian: "มังสวิรัติ", dietNoPork: "ไม่ทานหมู", dietNoBeef: "ไม่ทานเนื้อวัว", dietHalal: "ฮาลาล",
+  allergyPeanuts: "ถั่วลิสง", allergyShellfish: "อาหารทะเลมีเปลือก", allergyMilk: "นม", allergyEgg: "ไข่",
+  allergyGluten: "กลูเตน", allergySoy: "ถั่วเหลือง",
+  profileStoredOnly: "บันทึกไว้บนอุปกรณ์นี้เท่านั้น ยังไม่ได้ใช้ข้อมูลการแพ้อาหารในการกรองอาหาร",
+  profileSwitchFailed: "สลับโปรไฟล์ไม่ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์แล้วลองอีกครั้ง", demoReplace: "การสลับโปรไฟล์จะแทนที่ข้อมูลกินดีบนอุปกรณ์นี้",
   demoLoading: "กำลังเปิดโปรไฟล์สาธิต…", demoFailed: "สลับโปรไฟล์ไม่ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์แล้วลองอีกครั้ง", demoRetry: "ลองอีกครั้ง",
   bouquetLog: "บันทึกมื้ออาหารเพื่อให้ช่อดอกไม้เติบโต",
   bouquetMeaning: "ทุก 20 คะแนนจะทำให้ดอกไม้ไทยบานหนึ่งดอก",
