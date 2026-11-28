@@ -22,3 +22,21 @@ test("projects score gain without changing the original totals", () => {
   expect(rankSwaps(original, 1, totals, [alternative])[0]).toMatchObject({ gain: 10, percent: 10 });
   expect(totals.sodiumMg).toBe(2600);
 });
+
+test("four catalogue families offer an eligible same-serving swap", () => {
+  const families = new Set(foods.filter((item) =>
+    foods.some((other) => eligible(item, other))).map((item) => item.family));
+  expect(families.size).toBeGreaterThanOrEqual(4);
+});
+
+test.each([["SP002", "SP001", 55], ["SP094", "SP095", 380]] as const)(
+  "offers %s → %s at an equal price for the same %i g or ml serving",
+  (originalId, alternativeId, size) => {
+    const from = foods.find((food) => food.id === originalId)!;
+    const to = foods.find((food) => food.id === alternativeId)!;
+    expect(from.servingSize).toBe(size);
+    expect(to.servingSize).toBe(size);
+    expect(to.priceSatang).toBe(from.priceSatang);
+    expect(rankSwaps(from, 1, from, foods).map((swap) => swap.food.id)).toContain(to.id);
+  },
+);
