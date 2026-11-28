@@ -114,3 +114,10 @@ dialog .card { clear: both; margin-bottom: 0; }
 .entry-remove { flex: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 0.85rem; cursor: pointer; }
 .entry-remove:hover, .entry-remove:focus-visible { color: inherit; border-color: currentColor; }
 .swap-group .swap-original { margin: 0; font-size: 1rem; }
+/* Sadhna's condition-aware personal score */
+.condition-score-main strong { font-size: 2rem; }
+.condition-score-stats { display: flex; gap: 16px; margin: 6px 0; }
+.condition-score-stats dt { font-size: .8rem; color: var(--muted); }
+.condition-focus { list-style: none; padding: 0; margin: 6px 0; }
+.condition-focus li { display: grid; grid-template-columns: 1.4fr 1.4fr .7fr 1fr; gap: 6px; padding: 4px 0; border-top: 1px solid var(--line); font-size: .88rem; }
+.condition-focus-deducted span:last-child { color: #8a3d12; font-weight: 600; }
