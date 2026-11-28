@@ -1,0 +1,103 @@
+/* The dashboard carries Pratik’s Lotus Garden palette, art and responsive shell. */
+.dashboard {
+  --cream: #f8f3e7;
+  --card: #fffdf7;
+  --ink: #20372d;
+  --line: #ced8cb;
+  --soft: #e5efdf;
+  --lotus: #327550;
+  color: var(--ink);
+  font-family: "Noto Sans Thai", "Leelawadee UI", Thonburi, system-ui, sans-serif;
+  width: min(calc(100% - 32px), 1100px);
+  overflow-wrap: anywhere;
+}
+body:has(.dashboard) { background: #f8f3e7; }
+.dashboard[data-theme="market"] { --soft: #dbeee7; --line: #bcd4c8; --card: #fffaf0; }
+body:has(.dashboard[data-theme="market"]) { background: #f7efdf; }
+.dashboard :is(h1, h2, h3) { font-family: inherit; font-weight: 750; line-height: 1.22; letter-spacing: -.04em; }
+.dashboard h1 { font-size: clamp(1.85rem, 4.3vw, 3rem); }
+.dashboard h2 { font-size: clamp(1.15rem, 2.2vw, 1.55rem); }
+.dashboard .card { border-color: var(--line); box-shadow: 0 8px 26px #26392b0a; }
+.dashboard .brand { padding-block: 14px; }
+.dashboard .wordmark { font: 800 clamp(1.65rem, 4vw, 1.9rem)/1.1 system-ui,sans-serif; letter-spacing: -.065em; white-space: nowrap; }
+.dashboard .wordmark i { color: var(--lotus); font-style: normal; }
+.dashboard .wordmark span { font-size: .72em; letter-spacing: -.04em; }
+.brand-actions { display: flex; align-items: center; gap: .4rem; }
+.dashboard .brand-actions button { padding-inline: clamp(.4rem, 1.9vw, .9rem); }
+.site-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; padding-block: .55rem; }
+.site-nav a, .log-meal, .text-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 99px; font-weight: 700; color: #285e41; text-decoration: none; }
+.site-nav a[aria-current], .appearance-dialog button[aria-pressed="true"] { background: var(--soft); }
+.welcome-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(76px, 30%);
+  align-items: center;
+  gap: .75rem;
+  min-height: 13rem;
+  padding: clamp(1rem, 4vw, 2.4rem);
+  border-radius: 1.4rem;
+  background-color: var(--soft);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 7Q42 29 65 36Q42 42 36 65Q29 42 7 36Q29 29 36 7Z' fill='none' stroke='%23739a7f' opacity='.22'/%3E%3C/svg%3E");
+}
+.welcome-banner h1 { max-width: 18ch; }
+.welcome-banner p { margin-block: .7rem; max-width: 40ch; }
+.welcome-banner > svg { width: 100%; max-width: 14rem; justify-self: center; }
+.welcome-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.welcome-actions > div:has(button[aria-expanded="true"]) { flex: 1 1 100%; }
+.log-meal { background: var(--lotus); color: white; padding: .55rem .95rem; }
+.dashboard[data-mode="playful"] .welcome-banner { background-color: #f3e5e8; grid-template-columns: minmax(0, 1fr) minmax(90px, 38%); }
+.dashboard[data-mode="playful"][data-theme="market"] .welcome-banner { background-color: #d6eae0; }
+.dashboard[data-mode="playful"] .elephant { max-width: 19rem; }
+.dashboard-columns { display: grid; gap: 0 1rem; align-items: start; }
+.dashboard-columns > div { min-width: 0; }
+.dashboard-score { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 10rem; }
+.dashboard-score h2 { margin: .2rem 0 .6rem; }
+.score-ring { display: grid; place-items: center; width: clamp(5.1rem, 13vw, 8rem); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--lotus) var(--score), var(--soft) 0); }
+.score-ring > span { width: 84%; height: 84%; display: grid; place-content: center; text-align: center; border-radius: 50%; background: var(--card); font-size: clamp(1.4rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.05; }
+.dashboard-score .score-basis { grid-column: 1 / -1; }
+.home-summary .dashboard-score { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-block: 1.65rem; gap: .85rem; }
+.home-summary .score-ring { width: 11rem; }
+.home-summary .score-ring > span { display: flex; align-items: center; justify-content: center; font-size: 2.65rem; width: 89%; height: 89%; }
+.home-summary .score-ring small { margin: .7rem 0 0 .1rem; }
+.score-ring small { font-size: .8rem; font-weight: 600; }
+.nutrient-row { padding: .7rem 0; border-top: 1px solid var(--line); }
+.nutrient-focus h2, .score-history h2, .calendar h2, .confirmed-meals h2 { margin-bottom: .65rem; }
+.nutrient-row > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.nutrient-row progress { display: block; accent-color: #b86039; width: 100%; height: .65rem; margin-top: .4rem; }
+.nutrient-focus details { border-top: 1px solid var(--line); }
+.nutrient-focus summary { cursor: pointer; font-weight: 650; padding-block: .6rem; }
+.nutrient-focus ul, .confirmed-meals ul { list-style: none; margin: 0; padding: 0; }
+.nutrient-focus li, .confirmed-meals li { padding-block: .55rem; border-top: 1px solid var(--line); }
+.nutrient-focus li small, .confirmed-meals li small { display: block; }
+.score-history .history { margin-bottom: .5rem; }
+.score-history .chip { margin-bottom: .4rem; }
+.view-title, .day-heading { margin: 1rem 0 .75rem; }
+.day-heading time { font-size: inherit; color: var(--ink); }
+.food-view .mode-switch button { flex: 1; display: flex; align-items: center; justify-content: center; gap: .5rem; background: #edf2df; }
+.food-view .mode-switch button[aria-pressed="true"] { color: var(--ink); background: #dcebdd; border: 2px solid var(--lotus); }
+.food-view .mode-switch svg { width: 3.75rem; height: 2.5rem; }
+.month-controls, .appearance-dialog fieldset { display: flex; align-items: center; gap: .45rem; }
+.month-controls strong { text-align: center; flex: 1; }
+.calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .28rem; margin: .75rem 0; text-align: center; }
+.calendar-days button { display: grid; justify-items: center; padding: .2rem; min-width: 0; border-radius: .6rem; }
+.calendar-days button[aria-pressed="true"] { background: var(--soft); border: 2px solid var(--lotus); }
+.calendar-days button[aria-current="date"] { text-decoration: underline; }
+.calendar-days svg { width: clamp(1.1rem, 3.5vw, 1.8rem); }
+.appearance-dialog h2 { padding: .4rem 0 .8rem; }
+.appearance-dialog fieldset { margin: .5rem 0; padding: .7rem; border: 1px solid var(--line); border-radius: 14px; }
+.appearance-dialog legend { font-weight: 700; }
+.appearance-dialog fieldset button { flex: 1; min-height: 54px; }
+.appearance-dialog svg { width: 2rem; height: 1.9rem; vertical-align: middle; margin-inline-end: .35rem; }
+.appearance-dialog [aria-pressed="true"] { border-color: var(--lotus); }
+@media (min-width: 52rem) {
+  .home-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+  .dashboard-columns { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+@media (max-width: 46rem) {
+  .dashboard { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .site-nav { position: fixed; z-index: 5; inset: auto 0 0; padding: .4rem .35rem max(.4rem, env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); font-size: .9rem; }
+  .welcome-banner { margin-top: .5rem; }
+}
+@media (max-width: 365px) {
+  .brand-actions { gap: .25rem; }
+  .dashboard .brand-actions button { font-size: .88rem; padding-inline: .38rem; }
+}

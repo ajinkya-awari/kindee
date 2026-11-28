@@ -17,7 +17,8 @@ try {
     page.on("pageerror", (event) => errors.push(event.message));
     page.setDefaultTimeout(4000);
     await page.goto(process.argv[2] ?? "http://127.0.0.1:3000");
-    await page.getByText(locked, { exact: true }).waitFor();
+    await page.getByRole("link", { name: label("Log a meal", "บันทึกมื้ออาหาร"), exact: true }).click();
+    await page.locator(".food-view").getByText(locked, { exact: true }).waitFor();
     const send = async (message) => {
       await page.locator(".composer textarea").fill(message);
       await button(label("Send", "ส่ง")).click();
@@ -31,6 +32,7 @@ try {
     await button(label("Review entry", "ตรวจสอบรายการ")).click();
     if (!thai) {
       const quantities = page.getByRole("dialog").getByRole("spinbutton");
+      await quantities.first().waitFor();
       assert.equal(await quantities.count(), 2);
       for (const quantity of await quantities.all()) await quantity.fill("2");
     }
@@ -69,10 +71,10 @@ try {
     await eligibleOpen.click();
     await page.reload();
     await page.getByText(earned, { exact: true }).waitFor();
-    await page.locator(".wellness").click();
-    await page.getByText(thai ? "75/100" : "40/100", { exact: true }).last().waitFor();
+    await page.getByRole("link", { name: label("Home", "หน้าหลัก"), exact: true }).click();
+    assert.equal(await page.locator(".score-ring").innerText().then((text) => text.replace(/\s/g, "")), thai ? "75/100" : "40/100");
     assert.deepEqual(await currentDiary(), marked);
-    assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ["kindee.diary.v1"]);
+    assert.equal(await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("kindee.diary")).length), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 375), true);
     assert.deepEqual(errors, []);
     await page.close();
@@ -87,6 +89,7 @@ try {
       { ...tea, id: "morning" }, { ...tea, id: "lunch" }, { ...tea, id: "shopping", mode: "grocery" },
     ]));
   });
+  await page.goto((process.argv[2] ?? "http://127.0.0.1:3000") + "/#food");
   await page.reload();
   await page.locator(".entries summary").click();
   await page.locator(".entries").getByRole("button", { name: "Swap it", exact: true }).first().click();

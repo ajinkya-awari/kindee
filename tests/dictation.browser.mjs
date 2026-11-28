@@ -25,7 +25,7 @@ try {
         Object.defineProperty(window, name, { configurable: true, value: name === apiName ? Recognition : undefined });
       }
     }, api);
-    await page.goto(url);
+    await page.goto(url + "/#food");
     const message = page.locator(".composer textarea");
     const button = (name) => page.getByRole("button", { name, exact: true });
     await button("Send").waitFor();

@@ -1,6 +1,6 @@
 # KinDee pitch pack
 
-Presenter notes for the mobile diary released on 28 Nov 2026. [Live app](https://kindee-gamma.vercel.app) · [Release PR](https://github.com/ajinkya-awari/kindee/pull/26)
+Presenter notes for the KinDee dashboard and food diary on 28 Nov 2026. [Live app](https://kindee-gamma.vercel.app) · [Release PR](https://github.com/ajinkya-awari/kindee/pull/26)
 
 ## 1. Update the deck before presenting
 
@@ -20,15 +20,15 @@ Presenter notes for the mobile diary released on 28 Nov 2026. [Live app](https:/
 
 **0:30–1:40 · Demonstrate one lunch on a 375 px phone**
 
-1. Start in a fresh private browsing session. Home opens on **Meals**. The single header switch reads **ภาษาไทย** on English Home and **English** on Thai Home. Either language accepts the same food descriptions.
+1. Start in a fresh private browsing session. Home opens on Prateek’s elephant dashboard. Tap **Log a meal** (**บันทึกมื้ออาหาร**) to open **Food**, then use **Meals**. The single header switch reads **ภาษาไทย** on English Home and **English** on Thai Home. Either language accepts the same food descriptions.
 2. In **Chat with KinDee**, type `pad kra pao and thai tea` or `ผัดกะเพราไก่กับชาไทย`. Tap **Send** → **Review entry** → **Confirm meal**, leaving one serving of each. In Thai the buttons read **ส่ง** → **ตรวจสอบรายการ** → **ยืนยันมื้ออาหาร**.
-3. Tap **Wellness score**. “For the food Nok logged today, the estimate is 1,180 mg sodium and 35 g sugar. That puts her at **75/100**.”
-4. Under **Today’s entries**, open **Swap ideas** (Thai: **รายการวันนี้** → **ไอเดียเปลี่ยนเมนู**). “The less-sweet tea keeps the glass at **฿40 (+0%)** and adds **25 points**.” Tap **Swap it** (**ลองเปลี่ยน**). “The preview shows **100/100** and **18 g less sugar**. Nok’s original lunch stays in her diary at 75/100.”
+3. Open **Home** and point to the score ring and **Nutrition focus**. “For the food Nok logged today, the estimate is 1,180 mg sodium and 35 g sugar. That puts her at **75/100**.”
+4. Return to **Food**. Under **Today’s entries**, open **Swap ideas** (Thai: **รายการวันนี้** → **ไอเดียเปลี่ยนเมนู**). “The less-sweet tea keeps the glass at **฿40 (+0%)** and adds **25 points**.” Tap **Swap it** (**ลองเปลี่ยน**). “The preview shows **100/100** and **18 g less sugar**. Nok’s original lunch stays in her diary at 75/100.”
 5. Point to the **First swap · Preview opened** badge. It records that she opened a preview for a confirmed meal. The separate less-sauce pad kra pao card shows **฿63 (+5%)** and **−450 mg sodium**. Its projected score stays at 75/100 because this lunch was already below the sodium reference.
 
 **1:40–2:15 · Explain what powers the demo**
 
-> Chat matches Thai and English expressions against the local food catalogue. Nok can edit the servings before she saves. The same deterministic rules calculate the score and compare prices for both the diary and MCP-compatible assistants. Codex implemented those tools and ported sankygit’s mobile diary design. Claude Code handled early integration before handing orchestration to Codex.
+> Chat matches Thai and English expressions against the local food catalogue. Nok can edit the servings before she saves. The same deterministic rules calculate the score and compare prices for both the diary and MCP-compatible assistants. Prateek designed the dashboard and sankygit designed its food diary. Codex integrated both with the same scoring and swap tools. Claude Code handled early integration before handing orchestration to Codex.
 
 **2:15–3:00 · Evidence and invitation**
 
@@ -47,7 +47,7 @@ Show the compact **Join the KinDee pilot** link on Home. It opens the separate `
 | Who is the first pilot for? | Office workers who buy lunch at one canteen. We plan to measure time to log, swaps chosen per week and whether the quoted price was available. Outcomes await testing. |
 | How reliable is the score? | It is a provisional wellness score for the foods logged, using estimated sodium and sugar. The catalogue carries per-item sources. It makes no diagnosis. |
 | Where are my entries stored? | The diary stays in this browser. The separate form stores contacts with consent and exposes only a cumulative count. |
-| How did the team use coding agents? | The team supplied the brief and data. Codex built and tested the prototype, while the mobile diary follows sankygit’s visual design. The prompt log and PRs record implementation and review. [Prompt log](../../PROMPTS.md) |
+| How did the team use coding agents? | The team supplied the brief and data. Prateek designed the dashboard, sankygit designed the food diary, and Codex integrated and tested both. The prompt log and PRs record implementation and review. [Prompt log](../../PROMPTS.md) |
 
 ## 4. MCP slide
 
@@ -73,4 +73,4 @@ codex mcp add kindee --url https://kindee-gamma.vercel.app/api/mcp
 
 ## 7. Demo setup
 
-Use a new private browsing session to start with an empty diary for today. Keep a screen recording of the same path as a backup. Open the pilot page to show the invitation and leave the form unsubmitted during the demo.
+Use a new private browsing session to start with an empty diary for today. Show the dashboard first and use **Log a meal** to reach the chat. The water log is optional during the three-minute lunch demonstration. Keep a screen recording of the same path as a backup. Open the pilot page to show the invitation and leave the form unsubmitted during the demo.

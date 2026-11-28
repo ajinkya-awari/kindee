@@ -4,16 +4,40 @@ import { expect, test } from "vitest";
 import Home from "../app/page";
 import PilotPage from "../app/pilot/page";
 
-test("the diary opens on the reference chat layout with inline controls and a standalone pilot link", () => {
+test("the landing dashboard links to all four views, a working meal log, and the pilot", () => {
   const html = renderToStaticMarkup(createElement(Home));
-  for (const label of ["Your food diary", "Wellness score", "Meals", "Groceries", "Chat with KinDee",
-    "Send", "Browse catalogue", "Today’s entries",
-    "ภาษาไทย", "Join the KinDee pilot"]) expect(html).toContain(label);
+  for (const view of ["home", "food", "health", "rewards"]) expect(html).toContain(`href="#${view}"`);
+  for (const text of ["A little better, one meal at a time", "Log a meal", "Nutrition focus", "Score history",
+    "Daily Sodium", "ภาษาไทย", "Appearance"]) expect(html).toContain(text);
+  expect(html).toContain('aria-current="page"');
   expect(html).toContain('href="/pilot?source=app"');
-  for (const legacy of ['<nav', 'name="firstName"', "Dictate", "Scan barcode", "Coming soon"]) expect(html).not.toContain(legacy);
-  expect(html.indexOf("Your food diary")).toBeLessThan(html.indexOf("Chat with KinDee"));
+  expect(html).not.toContain('name="firstName"');
+});
+
+test("Food retains both entry modes, chat, catalogue and confirmed entries", async () => {
+  const { FoodDiary } = await import("../components/food-diary");
+  const html = renderToStaticMarkup(createElement(FoodDiary, {
+    today: "2026-11-28", entries: [], onReview: () => {}, onPreview: () => {},
+  }));
+  for (const label of ["Your food diary", "Meals", "Groceries", "Chat with KinDee", "Send",
+    "Browse catalogue", "Today’s entries"]) expect(html).toContain(label);
+  for (const unavailable of ["Scan barcode", "Coming soon", "Dictate"]) expect(html).not.toContain(unavailable);
   expect(html.indexOf("Chat with KinDee")).toBeLessThan(html.indexOf("Browse catalogue"));
   expect(html.indexOf("Browse catalogue")).toBeLessThan(html.indexOf("Today’s entries"));
+});
+
+test("the health calendar exposes real daily scores and excludes groceries and samples", async () => {
+  const { HealthCalendar } = await import("../components/health-calendar");
+  const tea = { id: "lunch", date: "2026-11-28", items: [{ foodId: "TH005", servings: 1 }] };
+  const html = renderToStaticMarkup(createElement(HealthCalendar, {
+    day: tea.date, selected: tea.date, onSelect: () => {},
+    entries: [tea, { ...tea, id: "shopping", mode: "grocery" }, { ...tea, id: "demo", sample: true }],
+  }));
+  expect(html).toContain("85/100");
+  expect(html).toContain('aria-current="date"');
+  expect(html.match(/85\/100/g)).toHaveLength(1);
+  expect(html).toContain("Previous month");
+  expect(html).toContain("Next month");
 });
 
 test("Home explains how to earn First swap and replaces that cue after a preview", async () => {

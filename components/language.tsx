@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { type ReactNode, useSyncExternalStore } from "react";
 import { defaultLanguage, dictionary, type Language } from "../lib/i18n";
 
 const storageKey = "kindee.lang";
@@ -41,13 +41,13 @@ export function useLanguage() {
   return { language, labels: dictionary[language] };
 }
 
-export function BrandHeader() {
+export function BrandHeader({ children }: { children?: ReactNode }) {
   const { language, labels } = useLanguage();
   return <header className="brand">
     <b className="wordmark" aria-label="KinDee กินดี">Kin<i>Dee</i> <span lang="th">กินดี</span></b>
-    <button type="button" lang={language === "en" ? "th" : "en"}
+    <div className="brand-actions"><button type="button" lang={language === "en" ? "th" : "en"}
       onClick={() => setLanguage(language === "en" ? "th" : "en")}>
       {language === "en" ? labels.thai : labels.english}
-    </button>
+    </button>{children}</div>
   </header>;
 }

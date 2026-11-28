@@ -202,3 +202,11 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Result** — Chat, catalogue and manual entry now share an ID generator. It uses the browser’s native UUID function where available and 128 bits from Web Crypto’s random byte generator on local-network HTTP. Existing draft IDs are reused during edits.
 
 **Verification** — The focused regression first failed with “crypto.randomUUID is not a function.” Both ID paths produced 64 distinct IDs. All 94 tests passed with Redis, along with typecheck, lint and the Node 24 production build. At 375 px, Chrome confirmed separate chat and catalogue meals on localhost and the Mac’s plain HTTP network address. The network page had no UUID API. Both entries survived reload.
+
+## 28 Nov 2026 — Prateek’s dashboard, Sankalpa’s Food diary and local wellness tools (T12)
+
+**Prompt** — Bring the teammate dashboard into the working Next.js app. Connect Home, Food, Health and Rewards to the existing bilingual diary, water log, garden and share cards.
+
+**Result** — Prateek’s elephant, score ring, appearance choices and calendar frame the existing confirmed meal flow. The Home ring and Health calendar use the same Sodium & Sugar Score as the diary and MCP. Food preserves drafts across navigation, keeps groceries separate and previews swaps before any change. Sample scores are labelled in history. The garden uses recorded activities, and the share card includes the score only when selected.
+
+**Verification** — New tests first failed on the missing dashboard navigation, nightly date refresh and Thai source notes. Mobile checks caught a Next.js dev indicator covering Home and a narrow share panel. All 103 tests passed with Redis on Node 24, along with typecheck, lint and production build. At 375 px, English and Thai Playwright runs covered the score ring, food confirmation, inline preview, calendar, Rewards, grocery exclusion, appearance, share controls and browser back. The streak and dictation regressions also passed.

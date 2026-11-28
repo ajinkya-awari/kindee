@@ -1,23 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { CatalogueBrowser } from "../components/catalogue-browser";
-import { DiaryChat, type Review } from "../components/diary-chat";
-import { BrandHeader, useLanguage } from "../components/language";
-import { MealEntry } from "../components/meal-entry";
+import { Activity, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { LoggingProgress, ScoreHome } from "../components/score-home";
-import { SwapCard } from "../components/swap-card";
+import { useLanguage } from "../components/language";
+import { MealEntry } from "../components/meal-entry";
+import type { Review } from "../components/diary-chat";
+import { FoodDiary } from "../components/food-diary";
+import { Elephant } from "../components/dashboard-art";
+import { DashboardHeader, classicGarden, readDashboardView, storedAppearance, subscribeDashboard, type AppearanceChoice } from "../components/dashboard-header";
+import { HealthCalendar } from "../components/health-calendar";
+import { LoggingProgress, ScoreCard, NutritionFocus, ScoreHistory, ConfirmedMeals } from "../components/score-home";
+import { HydrationCard, GardenCards, ShareScore } from "../components/pratik-wellness";
 import { sampleDiary } from "../data/sample-diary";
-import { todaysIntake, type DiaryMode } from "../lib/diary-chat";
-import { foodById } from "../lib/catalogue";
-import { bangkokDate, confirmDraft, consumedEntries, readDiary, recordSwapPreview } from "../lib/diary";
-import { foodName, servingLabel } from "../lib/i18n";
+import { todaysIntake } from "../lib/diary-chat";
+import { score } from "../lib/scoring";
+import { bangkokDate, confirmDraft, readDiary, recordSwapPreview } from "../lib/diary";
+import { subscribeBangkokDay } from "../lib/dashboard-date";
+import { recordGardenAction } from "../lib/pratik-wellness";
 import type { DiaryEntry, MealDraft, MealItem } from "../lib/types";
-
-const subscribe = () => () => {};
-const getClient = () => true;
-const getServer = () => false;
 
 function browserDiary() {
   try {
@@ -46,48 +46,86 @@ function ReviewDialog({ review, onClose, onConfirm }: {
 export default function Home() {
   const { labels, language } = useLanguage();
   const [saved, setSaved] = useState<DiaryEntry[]>();
-  const [mode, setMode] = useState<DiaryMode>("meal");
   const [review, setReview] = useState<Review>();
-  const client = useSyncExternalStore(subscribe, getClient, getServer);
-  const today = client ? bangkokDate() : "";
-  const entries = saved ?? (client ? browserDiary() : []);
-  const meals = consumedEntries(entries);
-  const samples = today ? sampleDiary(today).filter((sample) => !meals.some((entry) => entry.date === sample.date)) : [];
-  const visibleEntries = entries.filter((entry) => entry.date === today && !entry.sample && (entry.mode ?? "meal") === mode);
-  const todayMeals = meals.filter((entry) => entry.date === today && !entry.sample);
+  const [appearanceChoice, setAppearance] = useState<AppearanceChoice>();
+  const [selectedDate, setSelectedDate] = useState("");
+  const [reviewedDay, setReviewedDay] = useState("");
+  const today = useSyncExternalStore(subscribeBangkokDay, bangkokDate, () => "");
+  const view = useSyncExternalStore(subscribeDashboard, readDashboardView, () => "home" as const);
+  const appearance = appearanceChoice ?? (today ? storedAppearance() : classicGarden);
+  const entries = saved ?? (today ? browserDiary() : []);
+  const intake = todaysIntake(entries, today);
+  const selected = selectedDate || today;
+  const selectedLabel = selected ? new Intl.DateTimeFormat(language === "th" ? "th-TH" : "en-GB", {
+    dateStyle: "full", timeZone: "UTC",
+  }).format(new Date(selected + "T00:00:00Z")) : "";
+
   function preview(entryId: string, source: MealItem) {
-    setSaved(recordSwapPreview(window.localStorage, entryId, source, bangkokDate()));
+    const day = bangkokDate();
+    const updated = recordSwapPreview(window.localStorage, entryId, source, day);
+    setSaved(updated);
+    if (updated.some((entry) => entry.id === entryId && entry.date === day && !entry.sample && entry.mode !== "grocery"
+      && entry.items.some((item) => item.foodId === source.foodId && item.servings === source.servings))) {
+      recordGardenAction(day, "swap");
+    }
+  }
+
+  function reviewNutrition() {
+    if (today && intake) {
+      recordGardenAction(today, "nutrition");
+      setReviewedDay(today);
+    }
   }
 
   function save(draft: MealDraft) {
     setSaved(confirmDraft(window.localStorage, draft));
     setReview(undefined);
   }
-  return <main>
-    <BrandHeader />
-    <ScoreHome entries={[...samples, ...meals]} today={today} />
-    <div className="mode-switch" role="group" aria-label={labels.diaryTitle}>
-      {(["meal", "grocery"] as const).map((value) => <button key={value} aria-pressed={mode === value}
-        onClick={() => setMode(value)}>{value === "meal" ? labels.meals : labels.groceries}</button>)}
-    </div>
-    <DiaryChat mode={mode} confirmed={new Map(entries.map((entry) => [entry.id, entry.items]))} today={todaysIntake(entries, today)} onPreview={preview} onReview={setReview} />
-    <CatalogueBrowser key={mode} mode={mode} onReview={setReview} />
-    <section className="card entries"><h2>{labels.todayEntries}</h2>
-      {visibleEntries.length ? <ul>{visibleEntries.toReversed().flatMap((entry) => entry.items.map((item, index) => {
-        const food = foodById.get(item.foodId)!;
-        return <li key={`${entry.id}-${index}`}><strong>{foodName(food, language)}</strong>
-          <small>{item.servings} × {servingLabel(food.serving, labels)}</small></li>;
-      }))}</ul> : <p>{labels.confirmedHere}</p>}
-      {mode === "meal" && todayMeals.length > 0 && <details className="entry-swaps">
-        <summary>{labels.swapIdeas}</summary>
-        <SwapCard showHeading={false} items={todayMeals.flatMap((meal) => meal.items)} onPreview={(source) => {
-          const meal = todayMeals.find((entry) => entry.items.some((item) => item.foodId === source.foodId && item.servings === source.servings));
-          if (meal) preview(meal.id, source);
-        }} />
-      </details>}
-      <LoggingProgress entries={meals} today={today} />
-    </section>
+
+  return <main className="dashboard" data-theme={appearance.theme} data-mode={appearance.mode}>
+    <DashboardHeader view={view} appearance={appearance} onChange={setAppearance} />
+    {view === "home" && <>
+      <section className="welcome-banner">
+        <div><h1>{labels.welcome}</h1><p>{labels.guide}</p></div><Elephant />
+        <div className="welcome-actions"><a className="log-meal" href="#food">{labels.logMeal}</a>
+          {today && <ShareScore day={today} score={intake ? score(intake) : null} />}
+        </div>
+      </section>
+      <div className="home-summary">
+        <ScoreCard entries={entries} day={today} title={labels.today} />
+        <ScoreHistory entries={[...(today ? sampleDiary(today) : []), ...entries]} day={today} />
+        {today && <HydrationCard day={today} live />}
+      </div>
+      <div className="dashboard-columns">
+        <div><NutritionFocus entries={entries} day={today} onReview={reviewNutrition} />
+          <ConfirmedMeals entries={entries} day={today} />
+        </div>
+        <div>
+          {today && <GardenCards compact entries={entries} day={today} reviewedToday={reviewedDay === today} />}
+          <section className="card"><h2>{labels.rewards}</h2><LoggingProgress entries={entries} today={today} />
+            <a className="text-link" href="#rewards">{labels.garden} →</a></section>
+        </div>
+      </div>
+    </>}
+    <Activity mode={view === "food" ? "visible" : "hidden"}>
+      <FoodDiary entries={entries} today={today} onPreview={preview} onReview={setReview} />
+      {review && <ReviewDialog key={review.id} review={review} onClose={() => setReview(undefined)} onConfirm={save} />}
+    </Activity>
+    {view === "health" && <div>
+      <h1 className="view-title">{labels.health}</h1>
+      <HealthCalendar entries={entries} day={today} selected={selected} onSelect={setSelectedDate} />
+      <h2 className="day-heading"><time dateTime={selected}>{selectedLabel}</time></h2>
+      <div className="dashboard-columns"><div><ScoreCard entries={entries} day={selected} title={selectedLabel} />
+        <NutritionFocus key={selected} entries={entries} day={selected} onReview={() => { if (selected === today) reviewNutrition(); }} />
+      </div><div><ConfirmedMeals entries={entries} day={selected} />
+        {selected && <HydrationCard day={selected} />}
+      </div></div>
+    </div>}
+    {view === "rewards" && <>
+      <h1 className="view-title">{labels.rewards}</h1>
+      {today && <GardenCards entries={entries} day={today} reviewedToday={reviewedDay === today} />}
+      <section className="card"><h2>{labels.diaryTitle}</h2><LoggingProgress entries={entries} today={today} /></section>
+    </>}
     <Link className="card pilot-link" href="/pilot?source=app">{labels.pilotHeading}<span aria-hidden="true">→</span></Link>
-    {review && <ReviewDialog key={review.id} review={review} onClose={() => setReview(undefined)} onConfirm={save} />}
   </main>;
 }
