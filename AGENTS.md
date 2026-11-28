@@ -5,3 +5,4 @@
 - Keep work on the assigned branch. Review the diff and run the relevant checks before a handoff. Share the branch, actual test status, any blocker, and the next step. The designated integrator merges into `main`.
 - Compare familiar Thai swaps at equivalent servings. Use the latest cap of 10% above the logged item's price. Scoring and price checks use deterministic application logic. User confirmation controls diary writes. Label estimates and preserve data provenance.
 - Keep credentials and private user data out of tracked files. Use public, licensed, or explicitly cleared data for the demo.
+- Design source of truth: `docs/kindee/design/` (start with `README.md`, `DESIGN-SUMMARY.md` and the mockup image `pitch-deck-images/slide-05.png`). Match its colours, screens and wording; flag any conflict instead of guessing.

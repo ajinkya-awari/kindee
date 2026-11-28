@@ -1,8 +1,8 @@
 # KinDee Design Summary
 
-From the team's two design PDFs (in the private `codex-hackathon` repo — ask Ajinkya):
-- `Eat Thai, Eat Better — TSIN × OpenAI Codex Hackathon Pitch.pdf` — 6-slide pitch with 4 phone mockups
-- `Eat_Thai_Eat_Better_Hackathon.pdf` — 30 pages: 13-page product/visual brief + the original 17-page spec as appendix
+From the team's two design PDFs, now in this folder (see [README.md](README.md) for images and colour tokens):
+- `pitch-deck-and-app-mockups.pdf` — 6-slide pitch with 4 phone mockups (images: `pitch-deck-images/`)
+- `product-and-visual-implementation-brief.pdf` — 30 pages (pages 1–13 as images: `brief-images/`): 13-page product/visual brief + the original 17-page spec as appendix
 
 ---
 
