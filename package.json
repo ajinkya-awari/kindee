@@ -1,0 +1,19 @@
+{
+  "name": "kindee-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test scripts/rules.test.mjs"
+  },
+  "dependencies": {
+    "@zxing/browser": "^0.1.5",
+    "jsbarcode": "^3.12.1",
+    "markdown-it": "^15.0.3"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0"
+  }
+}

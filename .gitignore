@@ -8,3 +8,9 @@ coverage/
 !.env.example
 .DS_Store
 Thumbs.db
+
+Codex Hackathon Dump.md
+.vercel
+
+dist/
+__pycache__/
