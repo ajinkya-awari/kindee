@@ -40,3 +40,13 @@ test.each([["SP002", "SP001", 55], ["SP094", "SP095", 380]] as const)(
     expect(rankSwaps(from, 1, from, foods).map((swap) => swap.food.id)).toContain(to.id);
   },
 );
+
+test("Karun less sugar previews 24 g less estimated sugar for the same ฿110", () => {
+  const regular = foods.find((food) => food.id === "KR001");
+  expect(regular).toMatchObject({ serving: "16 oz", priceSatang: 11000, sugarG: 40 });
+  const [swap] = rankSwaps(regular!, 1, regular!, foods);
+  expect(swap).toMatchObject({
+    food: { id: "KR001-less", priceSatang: 11000, serving: "16 oz" }, percent: 0,
+  });
+  expect(regular!.sugarG - swap.food.sugarG).toBe(24);
+});

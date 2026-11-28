@@ -452,5 +452,39 @@
     "sugarG": 0,
     "kcal": 0,
     "source": "products.csv SP095 · Estimate · Demo price and nutrition estimates per 380 ml bottle; verify against a dated shelf price and package label."
+  },
+  {
+    "id": "KR001",
+    "nameTh": "ชาไทยการันปั่น หวานปกติ 16oz",
+    "nameEn": "Karun Thai Tea frappé, regular sweet (100%)",
+    "aliases": [
+      "Karun Thai tea regular"
+    ],
+    "category": "Drink",
+    "family": "TH-KARUN-FRAPPE-16",
+    "serving": "16 oz",
+    "servingSize": 473,
+    "priceSatang": 11000,
+    "sodiumMg": 80,
+    "sugarG": 40,
+    "kcal": 290,
+    "source": "Price: Sale Here listing dated 7 Sep 2026 (฿110, 16 oz). Sugar estimate: Thai PBS range, low end. Sodium estimate from TH005; energy estimated using its non-sugar calories plus 4 kcal/g sugar. See docs/kindee/EVIDENCE.md §§1–2."
+  },
+  {
+    "id": "KR001-less",
+    "nameTh": "ชาไทยการันปั่น หวานน้อย 16oz",
+    "nameEn": "Karun Thai Tea frappé, less sugar (40%)",
+    "aliases": [
+      "Karun Thai tea less sugar"
+    ],
+    "category": "Drink",
+    "family": "TH-KARUN-FRAPPE-16",
+    "serving": "16 oz",
+    "servingSize": 473,
+    "priceSatang": 11000,
+    "sodiumMg": 80,
+    "sugarG": 16,
+    "kcal": 194,
+    "source": "Price: Sale Here listing dated 7 Sep 2026 (฿110, 16 oz). Sugar estimate: proportional estimate (40% of 40 g). Sodium estimate from TH005; energy estimated using its non-sugar calories plus 4 kcal/g sugar. See docs/kindee/EVIDENCE.md §§1–2."
   }
 ]
