@@ -3,6 +3,38 @@ import type { Food, Nutrients } from "./types";
 export type Language = "th" | "en";
 
 const en = {
+  food: "Food",
+  health: "Health",
+  rewards: "Rewards",
+  welcome: "A little better, one meal at a time",
+  guide: "Explore familiar Thai food and see what you’ve logged.",
+  logMeal: "Log a meal",
+  focus: "Nutrition focus",
+  scoreHistory: "Score history",
+  sodium: "Sodium",
+  totalSugar: "Total sugar",
+  energy: "Energy",
+  mg: "{amount} mg",
+  grams: "{amount} g",
+  sourceDetails: "Meal details and sources",
+  confirmedMeals: "Confirmed meals",
+  noMealsDate: "No confirmed meals for this date.",
+  scoreBasis: "Estimated from sodium and total sugar in confirmed meals.",
+  noScore: "No score yet",
+  scoreProvisional: "Provisional",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  calendar: "Meal calendar",
+  calendarHelp: "Choose a day to see its confirmed meals and estimates. A filled heart shows a logged day.",
+  appearance: "Appearance",
+  theme: "Theme",
+  interfaceMode: "Interface",
+  classic: "Classic",
+  playful: "Playful",
+  garden: "Lotus Garden",
+  market: "Floating Market",
+  scoreReference: "Scoring reference · {amount}",
+  sampleYesterday: "Yesterday’s score is an example.",
   brand: "KinDee",
   tagline: "Eat Thai, eat better",
   diaryTitle: "Your food diary",
@@ -132,6 +164,38 @@ const en = {
 export type Labels = typeof en;
 
 const th: Labels = {
+  food: "อาหาร",
+  health: "สุขภาพ",
+  rewards: "รางวัล",
+  welcome: "ค่อย ๆ ดีขึ้น ทีละมื้อ",
+  guide: "สำรวจอาหารไทยที่คุ้นเคยและดูมื้อที่คุณบันทึก",
+  logMeal: "บันทึกมื้ออาหาร",
+  focus: "สารอาหารที่ติดตาม",
+  scoreHistory: "ประวัติคะแนน",
+  sodium: "โซเดียม",
+  totalSugar: "น้ำตาลทั้งหมด",
+  energy: "พลังงาน",
+  mg: "{amount} มก.",
+  grams: "{amount} กรัม",
+  sourceDetails: "รายละเอียดมื้ออาหารและแหล่งข้อมูล",
+  confirmedMeals: "มื้ออาหารที่ยืนยันแล้ว",
+  noMealsDate: "ไม่มีมื้ออาหารที่ยืนยันในวันนี้",
+  scoreBasis: "ประมาณจากโซเดียมและน้ำตาลทั้งหมดของมื้ออาหารที่ยืนยันแล้ว",
+  noScore: "ยังไม่มีคะแนน",
+  scoreProvisional: "เบื้องต้น",
+  previousMonth: "เดือนก่อน",
+  nextMonth: "เดือนถัดไป",
+  calendar: "ปฏิทินมื้ออาหาร",
+  calendarHelp: "เลือกวันเพื่อดูมื้ออาหารที่ยืนยันและค่าประมาณ หัวใจที่มีสีแสดงวันที่บันทึกมื้ออาหาร",
+  appearance: "รูปแบบ",
+  theme: "ธีม",
+  interfaceMode: "รูปแบบหน้าจอ",
+  classic: "คลาสสิก",
+  playful: "สดใส",
+  garden: "สวนบัว",
+  market: "ตลาดน้ำ",
+  scoreReference: "ค่าอ้างอิงการให้คะแนน · {amount}",
+  sampleYesterday: "คะแนนเมื่อวานเป็นข้อมูลตัวอย่าง",
   brand: "KinDee",
   tagline: "กินดี",
   diaryTitle: "บันทึกอาหาร",
@@ -266,6 +330,34 @@ export function defaultLanguage(locale: string): Language {
 
 export function foodName(food: Food, language: Language) {
   return language === "th" ? food.nameTh : food.nameEn;
+}
+
+// Keep the original record and its identifiers alongside the Thai rendering.
+const thaiSourceNotes = new Map<string, string>([
+  ["Illustrative sample · Hackathon brief, p. 4; hypothetical values; other nutrients estimated",
+    "ข้อมูลตัวอย่างจากเอกสารแฮกกาธอน หน้า 4 เป็นค่าสมมติและค่าประมาณสารอาหาร"],
+  ["Estimate · Estimate – reference-based (Thai FCD/INMU style typical recipe); verify",
+    "ค่าประมาณอ้างอิงสูตรอาหารทั่วไปในแนวทาง Thai FCD/INMU รอตรวจสอบ"],
+  ["Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "ค่าประมาณต่อหน่วยบริโภคจากฉลากทั่วไป รอตรวจสอบกับภาพฉลากหรือบาร์โค้ดใน Open Food Facts"],
+  ["Estimate · Demo price and nutrition estimates per 380 ml bottle; verify against a dated shelf price and package label.",
+    "ราคาและสารอาหารตัวอย่างต่อขวด 380 มล. รอตรวจสอบกับราคาที่มีวันที่และฉลากสินค้า"],
+]);
+
+export function sourceNote(food: Food, language: Language) {
+  const source = food.source;
+  if (language === "en") return source;
+  const split = source.indexOf(" · ");
+  const translation = thaiSourceNotes.get(source.slice(split + 3));
+  if (split >= 0 && translation) return source.slice(0, split + 3) + translation;
+  const variation = /^Illustrative recipe variation modeled from (foods\.csv TH\d+)\. Nutrients and price are demo estimates\.$/.exec(source);
+  if (variation) return `สูตรตัวอย่างดัดแปลงจาก ${variation[1]} สารอาหารและราคาเป็นค่าประมาณสำหรับการสาธิต`;
+  if (source.startsWith("Price: Sale Here listing dated 7 Sep 2026")) {
+    const sugar = source.includes("proportional estimate")
+      ? "น้ำตาลคำนวณตามสัดส่วน 40% ของ 40 กรัม" : "น้ำตาลประมาณจากค่าต่ำสุดในช่วงที่ Thai PBS ระบุ";
+    return `ราคา 110 บาทต่อ 16 ออนซ์ จาก Sale Here วันที่ 7 ก.ย. 2026 · ${sugar} · โซเดียมประมาณจาก TH005 พลังงานประมาณจากส่วนที่ไม่ใช่น้ำตาลของ TH005 บวก 4 กิโลแคลอรีต่อน้ำตาลหนึ่งกรัม ดู docs/kindee/EVIDENCE.md §§1–2`;
+  }
+  return source;
 }
 
 const servingKeys = new Map<string, keyof Labels>([

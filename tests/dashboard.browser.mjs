@@ -1,0 +1,71 @@
+// Run against a local Next build with Playwright and Chrome available.
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  for (const th of [false, true]) {
+    const page = await browser.newPage({ locale: th ? "th-TH" : "en-GB", viewport: { width: 375, height: 812 } });
+    page.setDefaultTimeout(5000);
+    const label = (en, thai) => th ? thai : en;
+    const link = (name) => page.getByRole("link", { name, exact: true });
+    const button = (name) => page.getByRole("button", { name, exact: true });
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(process.argv[2] ?? "http://localhost:3000");
+    await page.locator(".welcome-banner > .elephant").waitFor();
+    const ringBox = await page.locator(".score-ring").boundingBox();
+    assert.ok(ringBox.width >= 165 && Math.abs(ringBox.x + ringBox.width / 2 - 187.5) < 4, "Home centers a large score ring.");
+    const yAt = async (name) => (await page.getByRole("heading", { name, exact: true }).boundingBox()).y;
+    assert.ok(await yAt(label("Score history", "ประวัติคะแนน")) < await yAt(label("Nutrition focus", "สารอาหารที่ติดตาม")));
+    const share = button(label("Create share card", "สร้างการ์ดแชร์"));
+    await share.click();
+    const format = page.getByRole("combobox", { name: label("Image format", "ขนาดรูปภาพ"), exact: true });
+    assert.ok((await format.boundingBox()).width >= 250, "Share format control should fit the localised choice at 375px.");
+    await share.click();
+    await link(label("Log a meal", "บันทึกมื้ออาหาร")).click();
+    const message = page.locator(".composer textarea");
+    await message.fill("pad kra pao and thai tea");
+    await button(label("Send", "ส่ง")).click();
+    assert.equal(await page.evaluate(() => localStorage.getItem("kindee.diary.v1")), null);
+    await button(label("Review entry", "ตรวจสอบรายการ")).click();
+    await button(label("Confirm meal", "ยืนยันมื้ออาหาร")).click();
+    await message.fill("swap this");
+    await button(label("Send", "ส่ง")).click();
+    await page.getByRole("log").getByRole("button", { name: label("Swap it", "ลองเปลี่ยน"), exact: true }).first().click();
+    const original = await page.evaluate(() => localStorage.getItem("kindee.diary.v1"));
+    await link(label("Home", "หน้าหลัก")).click();
+    assert.equal((await page.locator(".score-ring").innerText()).replace(/\s/g, ""), "75/100");
+    await link(label("Health", "สุขภาพ")).click();
+    await page.locator('button[aria-current="date"][aria-label*="75/100"]').waitFor();
+    await button(label("Previous month", "เดือนก่อน")).click();
+    await button(label("Today", "วันนี้")).click();
+    await page.locator(".nutrient-focus summary").click();
+    await link(label("Rewards", "รางวัล")).click();
+    await page.getByText(label("First swap · Preview opened", "ลองเปลี่ยนครั้งแรก · เปิดดูตัวอย่างแล้ว"), { exact: true }).filter({ visible: true }).waitFor();
+    await page.goBack();
+    await page.locator(".calendar").waitFor();
+    await link(label("Food", "อาหาร")).click();
+    await page.getByRole("log").getByText("swap this", { exact: true }).waitFor();
+    await button(label("Groceries", "ของชำ")).click();
+    await page.locator(".catalogue summary").click();
+    await page.locator(".catalogue-list button").first().click();
+    await button(label("Confirm grocery entry", "ยืนยันรายการของชำ")).click();
+    await link(label("Home", "หน้าหลัก")).click();
+    assert.equal((await page.locator(".score-ring").innerText()).replace(/\s/g, ""), "75/100");
+    assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem("kindee.diary.v1"))).length, 2);
+    assert.deepEqual(JSON.parse(await page.evaluate(() => localStorage.getItem("kindee.diary.v1")))[0], JSON.parse(original)[0]);
+    await button(label("Appearance", "รูปแบบ")).click();
+    await button(label("Playful", "สดใส")).click();
+    await button(label("Floating Market", "ตลาดน้ำ")).click();
+    await button(label("Close", "ปิด")).click();
+    await page.reload();
+    await page.locator('main[data-mode="playful"][data-theme="market"]').waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 375), true);
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log(th ? "Thai" : "English", "375px dashboard, calendar, diary, grocery, rewards and appearance passed");
+  }
+} finally {
+  await browser.close();
+}
