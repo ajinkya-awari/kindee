@@ -5,7 +5,7 @@ import { bangkokDate } from "../lib/diary";
 import type { DiaryEntry } from "../lib/types";
 import {
   configureWater, gardenSummary, logDisplayedWater, milestones, readGarden, readWater,
-  shareCardModel, toggleDecoration, wellnessEvent, type GardenState, type ShareFormat,
+  shareCardModel, toggleDecoration, waterGoalProgress, wellnessEvent, type GardenState, type ShareFormat,
 } from "../lib/pratik-wellness";
 import { useLanguage } from "./language";
 import { GardenScene, HeartIcon, ShareGraphic } from "./pratik-garden-art";
@@ -22,7 +22,7 @@ const copy = {
     lotus: "First lotus", crown: "Elephant crown", boat: "Floating Market boat", bloom: "Full lotus bloom", rewards: "Garden decorations",
     show: "Show in garden", hide: "Hide from garden", locked: "Locked", dayLabel: "Activities today",
     create: "Create share card", format: "Image format", story: "Instagram Story · 9:16", feed: "Instagram feed · 4:5",
-    includeScore: "Include my provisional Sodium & Sugar Score", download: "Download PNG", share: "Share image", link: "Copy KinDee link",
+    includeBouquet: "Thai bouquet and score status", includeScore: "Include my provisional Sodium & Sugar Score", download: "Download PNG", share: "Share image", link: "Copy KinDee link",
     copied: "KinDee link copied.", preparing: "Preparing PNG…", pngError: "Couldn’t create the image.", retry: "Try again",
     shareError: "Sharing is unavailable. Download the PNG to share it.", linkError: "Open the KinDee link to copy its address.",
   },
@@ -36,7 +36,7 @@ const copy = {
     lotus: "ดอกบัวแรก", crown: "มงกุฎช้างน้อย", boat: "เรือตลาดน้ำ", bloom: "ดอกบัวบานเต็มที่", rewards: "ของตกแต่งสวน",
     show: "แสดงในสวน", hide: "ซ่อนจากสวน", locked: "ยังล็อก", dayLabel: "กิจกรรมวันนี้",
     create: "สร้างการ์ดแชร์", format: "ขนาดรูปภาพ", story: "Instagram สตอรี่ · 9:16", feed: "Instagram โพสต์ · 4:5",
-    includeScore: "แสดงคะแนนโซเดียมและน้ำตาลเบื้องต้นของฉัน", download: "ดาวน์โหลด PNG", share: "แชร์รูปภาพ", link: "คัดลอกลิงก์กินดี",
+    includeBouquet: "ช่อดอกไม้ไทยและสถานะคะแนน", includeScore: "แสดงคะแนนโซเดียมและน้ำตาลเบื้องต้นของฉัน", download: "ดาวน์โหลด PNG", share: "แชร์รูปภาพ", link: "คัดลอกลิงก์กินดี",
     copied: "คัดลอกลิงก์กินดีแล้ว", preparing: "กำลังเตรียม PNG…", pngError: "สร้างรูปภาพไม่สำเร็จ", retry: "ลองอีกครั้ง",
     shareError: "แชร์ไม่ได้ ดาวน์โหลด PNG แล้วแชร์ในแอปที่ต้องการ", linkError: "เปิดลิงก์กินดีเพื่อคัดลอกที่อยู่",
   },
@@ -92,7 +92,9 @@ export function HydrationCard({ day, live = false }: { day: string; live?: boole
   const { status, write } = useLocalWrite();
   const editable = live || day === currentDay;
   const format = new Intl.NumberFormat(language === "th" ? "th-TH" : "en-GB");
-  const fraction = water.goal ? Math.min(1, water.volume / water.goal) : water.count / (water.count + 1);
+  const progress = waterGoalProgress(water.volume, water.goal);
+  const fraction = progress?.fraction ?? water.count / (water.count + 1);
+  const comparison = progress && water.goal ? `${format.format(water.volume)} ${t.ml} / ${format.format(water.goal)} ${t.ml} · ${format.format(progress.percent)}%` : "";
   return <section className={styles.card} aria-label={t.water}>
     <h2>{t.water}</h2>
     <div className={styles.waterLine}><WaterGlass fraction={fraction} />
@@ -103,7 +105,11 @@ export function HydrationCard({ day, live = false }: { day: string; live?: boole
         <button className={styles.add} type="button" aria-label={t.add} title={t.add} onClick={() => write((s) => logDisplayedWater(s, day, 1, live))}>+</button>
       </div>}
     </div>
-    {editable && water.goal && <div className={styles.goal}><progress value={Math.min(water.volume, water.goal)} max={water.goal} aria-label={t.goal} /><small>{format.format(water.volume)} / {format.format(water.goal)} {t.ml}</small></div>}
+    {editable && progress && water.goal && <div className={styles.goal}>
+      <div className={styles.progress} role="progressbar" aria-label={t.goal} aria-valuemin={0} aria-valuemax={water.goal} aria-valuenow={progress.now} aria-valuetext={comparison}>
+        <span style={{ transform: `scaleX(${progress.fraction})` }} />
+      </div><small>{comparison}</small>
+    </div>}
     {editable && <details className={styles.settings}><summary>{t.settings}</summary>
       <form className={styles.waterForm} key={`${water.size}-${water.goal}`} onSubmit={(event) => {
         event.preventDefault();
@@ -186,13 +192,14 @@ function ShareEditor({ score, day }: { score: number | null; day: string }) {
   const t = copy[language];
   const [format, setFormat] = useState<ShareFormat>("story");
   const [includeScore, setIncludeScore] = useState(false);
+  const [includeBouquet, setIncludeBouquet] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [notice, setNotice] = useState<"copied" | "shareError" | "linkError" | null>(null);
   const [failed, setFailed] = useState("");
   const [prepared, setPrepared] = useState<{ key: string; url: string; file: File } | null>(null);
   const svg = useRef<SVGSVGElement>(null);
-  const card = shareCardModel(score, day, format, includeScore);
-  const key = [day, card.score, language, format, attempt].join("|");
+  const card = shareCardModel(score, day, format, includeScore, includeBouquet);
+  const key = [day, card.score, includeBouquet, card.bouquet?.value, language, format, attempt].join("|");
   useEffect(() => {
     if (!svg.current) return;
     let active = true;
@@ -210,6 +217,7 @@ function ShareEditor({ score, day }: { score: number | null; day: string }) {
   return <div className={styles.shareEditor}>
     <div className={styles.shareControls}>
       <label>{t.format}<select value={format} onChange={(event) => setFormat(event.target.value as ShareFormat)}><option value="story">{t.story}</option><option value="feed">{t.feed}</option></select></label>
+      <label className={styles.checkbox}><input type="checkbox" checked={includeBouquet} onChange={(event) => setIncludeBouquet(event.target.checked)} />{t.includeBouquet}</label>
       {score !== null && <label className={styles.checkbox}><input type="checkbox" checked={includeScore} onChange={(event) => setIncludeScore(event.target.checked)} />{t.includeScore}</label>}
     </div>
     <div className={styles.sharePreview}><ShareGraphic svgRef={svg} card={card} language={language} /></div>

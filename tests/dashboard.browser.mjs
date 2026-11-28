@@ -14,8 +14,8 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(process.argv[2] ?? "http://localhost:3000");
     await page.locator(".welcome-banner > .elephant").waitFor();
-    const ringBox = await page.locator(".score-ring").boundingBox();
-    assert.ok(ringBox.width >= 165 && Math.abs(ringBox.x + ringBox.width / 2 - 187.5) < 4, "Home centers a large score ring.");
+    const bouquetBox = await page.locator(".home-summary .thai-bouquet").boundingBox();
+    assert.ok(bouquetBox.width >= 165 && Math.abs(bouquetBox.x + bouquetBox.width / 2 - 187.5) < 4, "Home centers the Thai bouquet.");
     const yAt = async (name) => (await page.getByRole("heading", { name, exact: true }).boundingBox()).y;
     assert.ok(await yAt(label("Score history", "ประวัติคะแนน")) < await yAt(label("Nutrition focus", "สารอาหารที่ติดตาม")));
     const share = button(label("Create share card", "สร้างการ์ดแชร์"));
@@ -35,7 +35,7 @@ try {
     await page.getByRole("log").getByRole("button", { name: label("Swap it", "ลองเปลี่ยน"), exact: true }).first().click();
     const original = await page.evaluate(() => localStorage.getItem("kindee.diary.v1"));
     await link(label("Home", "หน้าหลัก")).click();
-    assert.equal((await page.locator(".score-ring").innerText()).replace(/\s/g, ""), "75/100");
+    assert.equal((await page.locator(".bouquet-score").innerText()).replace(/\s/g, ""), "75/100");
     await link(label("Health", "สุขภาพ")).click();
     await page.locator('button[aria-current="date"][aria-label*="75/100"]').waitFor();
     await button(label("Previous month", "เดือนก่อน")).click();
@@ -52,7 +52,7 @@ try {
     await page.locator(".catalogue-list button").first().click();
     await button(label("Confirm grocery entry", "ยืนยันรายการของชำ")).click();
     await link(label("Home", "หน้าหลัก")).click();
-    assert.equal((await page.locator(".score-ring").innerText()).replace(/\s/g, ""), "75/100");
+    assert.equal((await page.locator(".bouquet-score").innerText()).replace(/\s/g, ""), "75/100");
     assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem("kindee.diary.v1"))).length, 2);
     assert.deepEqual(JSON.parse(await page.evaluate(() => localStorage.getItem("kindee.diary.v1")))[0], JSON.parse(original)[0]);
     await button(label("Appearance", "รูปแบบ")).click();

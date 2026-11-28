@@ -15,7 +15,7 @@ TSIN × OpenAI Codex Hackathon, London · 28 Nov 2026 · Health & Wellness track
 ## Try it in 60 seconds
 
 1. Open Home in a fresh private browsing session on your phone. Choose **Log a meal** to open **Food**, then use **Meals**. The header shows **ภาษาไทย** in English and **English** in Thai. Tap it to switch.
-2. In **Chat with KinDee**, type `pad kra pao and thai tea` or `ผัดกะเพราไก่กับชาไทย`. Tap **Send** → **Review entry**, check one serving of each, then **Confirm meal**. Open **Home** to see the score ring at **75/100**. **Nutrition focus** shows an estimated 1,180 mg sodium and 35 g sugar.
+2. In **Chat with KinDee**, type `pad kra pao and thai tea` or `ผัดกะเพราไก่กับชาไทย`. Tap **Send** → **Review entry**, check one serving of each, then **Confirm meal**. Open **Home** to see the bouquet and its score of **75/100**. **Nutrition focus** shows an estimated 1,180 mg sodium and 35 g sugar.
 3. Return to **Food**. Under **Today’s entries**, open **Swap ideas**. The less-sweet Thai tea costs **฿40 (+0%)** and adds **25 points**. Tap **Swap it** to preview **100/100** and **18 g less sugar**. The diary keeps the original lunch at 75/100 and awards **First swap · Preview opened**.
 4. Compare the less-sauce pad kra pao. The card shows **฿63 (+5%)** and **−450 mg sodium**. This lunch already falls below the sodium reference, so that swap keeps the projected score at 75/100.
 
@@ -23,12 +23,12 @@ TSIN × OpenAI Codex Hackathon, London · 28 Nov 2026 · Health & Wellness track
 
 | Feature | What you can do |
 |---|---|
-| Dashboard | Use Home for the daily ring and history, Food for logging and swap previews, Health for the calendar and Rewards for your garden. |
-| Instagram card | Open **Create share card** on Home. Download a Story or feed PNG. The score appears only if you choose to include it. |
+| Dashboard | Use Home for the daily bouquet and history, Food for logging and swap previews, Health for the calendar and Rewards for your garden. |
+| Instagram card | Open **Create share card** on Home. Download a Story or feed PNG. The numeric score and bouquet have separate sharing controls. |
 | Water log | Add or undo a glass for today. Open a past date in Health to see its log. Hydration stays on this device. |
 | Bilingual diary | Use one language at a time. The first visit follows the browser language, and the header remembers your choice. Both interfaces accept Thai and English food descriptions. |
 | Chat and catalogue | Type a meal, ask about its score or swaps, or browse the catalogue. The local interpreter flags unmatched dishes. Review the food and servings before saving. On browsers with Web Speech recognition, tap **Dictate** to put editable text in the composer, then tap **Send**. |
-| Daily Sodium & Sugar Score | Home shows the score ring, estimated nutrient totals and score history. Health lets you inspect a date. The provisional score uses 2,000 mg sodium and 24 g sugar as daily references. Sample history is labelled. |
+| Daily Sodium & Sugar Score | Home grows one Thai flower for every 20 score points. The score, estimated nutrient totals and history are shown alongside it. Health lets you inspect a date. The provisional score uses 2,000 mg sodium and 24 g sugar as daily references. Sample history is labelled. |
 | Price-checked swaps | Compare up to two swaps at equivalent servings. Each cuts sodium or sugar without raising the other. The price cap is 10% above the logged item. See the projected daily score or the nutrient saving even when the score stays level. |
 | Streak and badge | Consecutive Bangkok dates with confirmed meals count toward the streak. Groceries and sample entries are excluded. Opening a swap preview for a confirmed meal earns the First swap badge. It records a preview only. |
 | Storage and pilot | Meals and groceries stay in browser storage. A compact **Join the KinDee pilot** link on Home opens the separate consent form at `/pilot`. Only the cumulative sign-up count is public. |
@@ -57,7 +57,7 @@ Then ask: *"I had pad kra pao and Thai tea for lunch. Use KinDee to score it and
 
 ## How we used Codex
 
-Prateek designed the elephant dashboard, water log and share cards. Sankalpa (sankygit) contributed the mobile diary and chat design. Codex ported it to the bilingual Next.js app and implemented the local interpreter, scoring and swaps, MCP tools, pilot form and diary feedback. Claude Code coordinated the early merges. Codex took over integration for the later releases, including the redesign. The team set the scope and supplied the design brief and data. [Prateek’s dashboard source](https://github.com/ajinkya-awari/kindee/commit/6eda7ed66c4002f0f3d259bbec916b058cfc5b84) [Mobile diary port](https://github.com/ajinkya-awari/kindee/pull/24) · [Home refinements](https://github.com/ajinkya-awari/kindee/pull/26)
+Prateek designed the elephant dashboard, Thai nutrition bouquet, water log and share cards. Sankalpa (sankygit) contributed the mobile diary and chat design. Codex ported it to the bilingual Next.js app and implemented the local interpreter, scoring and swaps, MCP tools, pilot form and diary feedback. Claude Code coordinated the early merges. Codex took over integration for the later releases, including the redesign. The team set the scope and supplied the design brief and data. [Prateek’s dashboard source](https://github.com/ajinkya-awari/kindee/commit/6eda7ed66c4002f0f3d259bbec916b058cfc5b84) [Mobile diary port](https://github.com/ajinkya-awari/kindee/pull/24) · [Home refinements](https://github.com/ajinkya-awari/kindee/pull/26)
 
 - Prompt-by-prompt log and verification notes: [`PROMPTS.md`](PROMPTS.md)
 - Implementation history: [merged PRs](https://github.com/ajinkya-awari/kindee/pulls?q=is%3Apr+is%3Amerged)

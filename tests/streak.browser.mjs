@@ -72,7 +72,7 @@ try {
     await page.reload();
     await page.getByText(earned, { exact: true }).waitFor();
     await page.getByRole("link", { name: label("Home", "หน้าหลัก"), exact: true }).click();
-    assert.equal(await page.locator(".score-ring").innerText().then((text) => text.replace(/\s/g, "")), thai ? "75/100" : "40/100");
+    assert.equal(await page.locator(".bouquet-score").innerText().then((text) => text.replace(/\s/g, "")), thai ? "75/100" : "40/100");
     assert.deepEqual(await currentDiary(), marked);
     assert.equal(await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("kindee.diary")).length), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 375), true);

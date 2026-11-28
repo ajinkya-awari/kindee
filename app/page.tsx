@@ -45,6 +45,7 @@ function ReviewDialog({ review, onClose, onConfirm }: {
 
 export default function Home() {
   const { labels, language } = useLanguage();
+  const previousHomeScoreRef = useRef<number | null>(null);
   const [saved, setSaved] = useState<DiaryEntry[]>();
   const [review, setReview] = useState<Review>();
   const [appearanceChoice, setAppearance] = useState<AppearanceChoice>();
@@ -92,7 +93,7 @@ export default function Home() {
         </div>
       </section>
       <div className="home-summary">
-        <ScoreCard entries={entries} day={today} title={labels.today} />
+        <ScoreCard entries={entries} day={today} title={labels.today} home previousHomeScoreRef={previousHomeScoreRef} />
         <ScoreHistory entries={[...(today ? sampleDiary(today) : []), ...entries]} day={today} />
         {today && <HydrationCard day={today} live />}
       </div>

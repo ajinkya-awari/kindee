@@ -1,5 +1,6 @@
 import type { Decoration, shareCardModel } from "../lib/pratik-wellness";
 import type { Language } from "../lib/i18n";
+import { ThaiBouquet } from "./thai-bouquet";
 import { Elephant, MarketBoat } from "./dashboard-art";
 
 // The garden uses the team's original floating-market and lotus illustrations.
@@ -41,7 +42,7 @@ const font = 'system-ui, "Thonburi", "Leelawadee UI", sans-serif';
 export function ShareGraphic({ card, language, svgRef }: {
   card: ReturnType<typeof shareCardModel>; language: Language; svgRef: React.Ref<SVGSVGElement>;
 }) {
-  const { width, height, score, day, url } = card;
+  const { width, height, score, bouquet, day, url } = card;
   const thai = language === "th";
   const story = height === 1920;
   const top = story ? 225 : 125;
@@ -54,14 +55,22 @@ export function ShareGraphic({ card, language, svgRef }: {
     <g fill="#20372d" transform={`translate(96 ${top})`}><text fontSize="63" fontWeight="750" letterSpacing="-4">Kin<tspan fill="#ad462c">Dee</tspan></text>
       <text x="885" textAnchor="end" fontWeight="600" fontSize="36" fill="#506a56">กินดี</text></g>
     <path d={`M96 ${top + 45}h888`} stroke="#c7ccba" strokeWidth="3" />
-    <g transform={`translate(97 ${captionY})`} fill="#183d30">
+    {bouquet ? <g fill="#183d30">
+      <text x="96" y={top + (story ? 193 : 139)} fontSize={thai ? 64 : 72} fontWeight="750" letterSpacing={thai ? 0 : -3}>{thai ? "กินอาหารไทย กินดีขึ้น" : "Eat Thai, eat better."}</text>
+      <svg x="68" y={top + (story ? 280 : 177)} width="585" height="394"><ThaiBouquet score={bouquet.value} /></svg>
+      <g transform={`translate(653 ${top + (story ? 447 : 335)})`}>
+        <text fontSize="32" fontWeight="650">{thai ? "โซเดียมและน้ำตาล" : "Sodium & Sugar"}</text>
+        <text y="52" fontSize="30" fill="#546c57">{bouquet.value === null ? (thai ? "ยังไม่มีคะแนน" : "No score recorded") : (thai ? "คะแนนเบื้องต้น" : "Provisional score")}</text>
+        {score !== null && <text y="170" fontSize="105" fontWeight="750">{score}<tspan fontSize="39" fill="#58705c"> /100</tspan></text>}
+      </g>
+    </g> : <g transform={`translate(97 ${captionY})`} fill="#183d30">
       <text fontSize={thai ? 82 : 94} fontWeight="750" letterSpacing={thai ? 0 : -5}>{thai ? "กินอาหารไทย" : "Eat Thai,"}</text>
       <text y="105" fontSize={thai ? 82 : 94} fontWeight="750" letterSpacing={thai ? 0 : -5} fill="#ad462c">{thai ? "กินดีขึ้น" : "eat better."}</text>
       {score !== null ? <g transform={`translate(0 ${story ? 234 : 200})`}>
         <text fontSize="34" fontWeight="600">{thai ? "คะแนนโซเดียมและน้ำตาลเบื้องต้น" : "My provisional Sodium & Sugar Score"}</text>
         <text y={story ? 195 : 135} fontSize={story ? 186 : 130} fontWeight="750" letterSpacing="-7">{score}<tspan fontSize="54" fill="#58705c" letterSpacing="-2"> /100</tspan></text>
       </g> : <text y={story ? 300 : 230} fontSize="44" fill="#506a56">{thai ? "แค่ปรับเมนูโปรดทีละนิด" : "Swap, don’t switch."}</text>}
-    </g>
+    </g>}
     <svg x="77" y={sceneY} width="926" height="365" viewBox="0 0 660 260"><GardenLandscape enabled={["lotus", "bloom"]} /></svg>
     <text x="96" y={sceneY + 430} fill="#516057" fontSize="31" fontWeight="550">{date}</text>
     <text x="96" y={sceneY + 495} fill="#20372d" fontSize="37" fontWeight="650">{url.replace("https://", "")}</text>

@@ -3,7 +3,7 @@ import { bangkokDate, dateOffset } from "../lib/diary";
 import type { DiaryEntry } from "../lib/types";
 import {
   changeWater, configureWater, gardenSummary, logDisplayedWater, readGarden, readWater,
-  saveGardenAction, shareCardModel, toggleDecoration,
+  saveGardenAction, shareCardModel, toggleDecoration, waterGoalProgress,
 } from "../lib/pratik-wellness";
 
 function memoryStorage() {
@@ -69,7 +69,7 @@ test("weekly hearts run Monday to Sunday, unlock permanent decorations at 1, 3, 
 
 test("share PNG is Instagram-sized with a public landing URL and an opt-in provisional score", () => {
   const story = shareCardModel(75, saturday, "story", false);
-  expect(story).toEqual({ width: 1080, height: 1920, score: null, url: "https://kindee-gamma.vercel.app", day: saturday });
+  expect(story).toEqual({ width: 1080, height: 1920, score: null, bouquet: null, url: "https://kindee-gamma.vercel.app", day: saturday });
   expect(shareCardModel(75, saturday, "feed", true)).toMatchObject({ height: 1350, score: 75 });
   expect(shareCardModel(null, saturday, "feed", true).score).toBeNull();
 });
@@ -84,4 +84,17 @@ test("a Home click after Bangkok midnight logs on the new day while a historical
   logDisplayedWater(storage, saturday, 1, false, afterMidnight);
   expect(readWater(storage, saturday).volume).toBe(0);
   expect(readWater(storage, "2026-11-29").volume).toBe(250);
+});
+
+
+test("bouquet and numerical score have independent selections, including an empty vase without a recorded score", () => {
+  expect(shareCardModel(75, saturday, "story", false, true)).toMatchObject({ score: null, bouquet: { value: 75 } });
+  expect(shareCardModel(75, saturday, "feed", true, false)).toMatchObject({ score: 75, bouquet: null });
+  expect(shareCardModel(null, saturday, "story", false, true)).toMatchObject({ score: null, bouquet: { value: null } });
+});
+
+test("hydration bar caps its fill while stating the actual percentage above a personal goal", () => {
+  expect(waterGoalProgress(500, null)).toBeNull();
+  expect(waterGoalProgress(250, 750)).toEqual({ fraction: 1/3, percent: 33, now: 250 });
+  expect(waterGoalProgress(1000, 750)).toEqual({ fraction: 1, percent: 133, now: 750 });
 });
