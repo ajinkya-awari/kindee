@@ -32,3 +32,21 @@ test("recognizes a catalogue name with internal punctuation", () => {
     { foodId: "TH001-variant", servings: 1 }, { foodId: "TH005", servings: 1 },
   ]);
 });
+
+test.each([
+  ["ขอชาไทยหวานน้อยหนึ่งแก้ว", [{ foodId: "TH005-variant", servings: 1 }]],
+  ["เอาผัดกะเพราไก่สองจานครับ", [{ foodId: "TH001", servings: 2 }]],
+  ["ชาไทยหวานน้อย 2 แก้ว กับ ข้าวผัด", [
+    { foodId: "TH005-variant", servings: 2 }, { foodId: "TH020", servings: 1 },
+  ]],
+  ["less sweet thai tea", [{ foodId: "TH005-variant", servings: 1 }]],
+  ["กินชาไทย๓ถ้วยหน่อยค่ะ", [{ foodId: "TH005", servings: 3 }]],
+  ["ขอข้าวผัดสิบห่อจ้า", [{ foodId: "TH020", servings: 10 }]],
+] as const)("recognizes the full order %s", (text, items) => {
+  expect(interpret(text)).toEqual({ items, ambiguous: [], unknown: [] });
+});
+
+test.each(["moon soup", "ชาไทยรสลึกลับ", "ชาไทย-2แก้ว"])(
+  "preserves the unsupported order %s verbatim",
+  (text) => expect(interpret(text)).toEqual({ items: [], ambiguous: [], unknown: [text] }),
+);
