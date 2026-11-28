@@ -34,7 +34,18 @@ gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-prot
 gh auth setup-git
 codex login status >/dev/null 2>&1 || codex login
 
-step "5/7 Codex plugins and MCP servers"
+step "5/7 Codex permissions, plugins and MCP servers"
+# Codex's default sandbox blocks the internet and ~/.npm, so npm install fails (ENOTFOUND / EPERM).
+# Allow: edit this repo, ask before risky actions, internet on, npm cache writable. NOT full access.
+CFG="$HOME/.codex/config.toml"; mkdir -p "$HOME/.codex"; touch "$CFG"
+if ! grep -q "sandbox_workspace_write" "$CFG"; then
+  cp "$CFG" "$CFG.bak-kindee" 2>/dev/null
+  { printf 'sandbox_mode = "workspace-write"\napproval_policy = "on-request"\n\n'; cat "$CFG.bak-kindee";
+    printf '\n[sandbox_workspace_write]\nnetwork_access = true\nwritable_roots = ["%s/.npm"]\n' "$HOME"; } > "$CFG"
+  echo "    Codex permissions set (backup: $CFG.bak-kindee)"
+else
+  echo "    OK  Codex permissions already set"
+fi
 run codex plugin add superpowers@openai-curated
 run codex mcp add context7 --url https://mcp.context7.com/mcp
 run codex mcp add playwright -- npx -y @playwright/mcp@latest

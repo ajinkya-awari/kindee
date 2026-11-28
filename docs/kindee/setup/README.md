@@ -65,3 +65,19 @@ changed files, then opens Codex or Claude Code.
 | ChatGPT / Codex desktop app | Quit fully (Mac Cmd+Q, Windows right-click tray icon → Quit), then reopen |
 
 Restart after installing plugins or MCP servers so they load. In Codex, type `/mcp` to check context7 and playwright are listed.
+
+## Troubleshooting: Codex says `ENOTFOUND registry.npmjs.org`, `EPERM`, or "read-only"
+
+Codex's default sandbox blocks the internet and the npm cache. The setup script fixes this (step 5/7) by adding to
+`~/.codex/config.toml`: edit the repo, ask before risky actions, internet on, npm cache writable — **not** full access.
+
+- **Permissions only apply to NEW sessions.** Quit the stuck chat and start a new one (`kindee-codex`, or the
+  "KinDee - codex" shortcut). Typing "proceed" in the old chat will keep failing.
+- Use Codex **in the terminal or VS Code**. If the ChatGPT app's Codex stays read-only, switch to the terminal.
+- Didn't run the setup script? Start Codex once with the settings on the command line:
+  ```bash
+  codex --sandbox workspace-write -c sandbox_workspace_write.network_access=true -c 'sandbox_workspace_write.writable_roots=["'$HOME'/.npm"]'
+  ```
+  (Windows: replace the last path with `%LOCALAPPDATA%/npm-cache`.)
+- Check in Codex with `/status`: sandbox should be **workspace-write** with network **enabled**.
+

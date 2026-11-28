@@ -65,8 +65,12 @@ Then post the PR link in the team chat. Role A reviews and merges. After a merge
 | 16:00 | Hardening + security checklist | `ship/hardening` | #14 |
 | 16:45 | README for judges | `ship/readme` | #15 |
 
+Vercel project `kindee1/kindee` is connected to this repo and set to **Next.js at the repo root** (it was wrongly set to
+Python in `scoring/`; fixed 28 Nov). Every PR gets a preview automatically. Previews need a Vercel team login —
+make production public or create a share link before judging.
+
 ```bash
-# First deploy (after scaffold is merged)
+# Deploy from the terminal if needed (after scaffold is merged)
 npm install -g vercel     # if not installed
 vercel login
 vercel link               # once, in the repo folder
