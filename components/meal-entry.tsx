@@ -5,16 +5,23 @@ import { foodById, foods, mealTotals } from "../lib/catalogue";
 import { foodName, mealAmounts, servingLabel, dictionary } from "../lib/i18n";
 import { useLanguage } from "./language";
 import { interpret } from "../lib/interpret";
+import type { DiaryMode, DraftMatch } from "../lib/diary-chat";
 import type { MealDraft } from "../lib/types";
 
-export function MealEntry({ ask, onConfirm }: { ask: boolean; onConfirm: (draft: MealDraft) => void }) {
+type Props = {
+  ask?: boolean;
+  review?: { id: string; match: DraftMatch; mode: DiaryMode };
+  onConfirm: (draft: MealDraft) => void;
+};
+
+export function MealEntry({ ask, review, onConfirm }: Props) {
   const { language, labels } = useLanguage();
   const [text, setText] = useState("");
   const [foodId, setFoodId] = useState("");
-  const [draft, setDraft] = useState<MealDraft>();
-  const [unknown, setUnknown] = useState<string[]>([]);
-  const [ambiguous, setAmbiguous] = useState<ReturnType<typeof interpret>["ambiguous"]>([]);
-  const [servings, setServings] = useState<string[]>([]);
+  const [draft, setDraft] = useState<MealDraft | undefined>(() => review && ({ id: review.id, items: review.match.items }));
+  const [unknown, setUnknown] = useState<string[]>(review?.match.unknown ?? []);
+  const [ambiguous, setAmbiguous] = useState<ReturnType<typeof interpret>["ambiguous"]>(review?.match.ambiguous ?? []);
+  const [servings, setServings] = useState<string[]>(review?.match.items.map((item) => String(item.servings)) ?? []);
   const [error, setError] = useState<"invalidMeal" | "saveError">();
   const items = draft?.items.map((item, i) => ({ ...item, servings: Number(servings[i]) })) ?? [];
   const valid = items.length > 0 && items.every((item) => Number.isFinite(item.servings) && item.servings > 0);
@@ -38,14 +45,14 @@ export function MealEntry({ ask, onConfirm }: { ask: boolean; onConfirm: (draft:
 
   return (
     <section aria-labelledby="entry-heading">
-      <h2 id="entry-heading">{ask ? labels.ask : labels.addAMeal}</h2>
-      <form className="card stack" onSubmit={(event) => { event.preventDefault(); match(); }}>
+      <h2 id="entry-heading">{review ? labels.reviewEntry : ask ? labels.ask : labels.addAMeal}</h2>
+      {!review && <form className="card stack" onSubmit={(event) => { event.preventDefault(); match(); }}>
         <label htmlFor="meal-text">{ask ? labels.whatDidYouEat : labels.typeMeal}</label>
         <textarea id="meal-text" value={text} onChange={(event) => setText(event.target.value)}
           placeholder={labels.mealPlaceholder} rows={3} />
         <button className="primary" disabled={!text.trim()}>{ask ? labels.findDishes : labels.reviewMeal}</button>
-      </form>
-      {!ask && <div className="card stack">
+      </form>}
+      {!review && !ask && <div className="card stack">
         <label htmlFor="dish">{labels.pickDish}</label>
         <select id="dish" value={foodId} onChange={(event) => setFoodId(event.target.value)}>
           <option value="">{labels.chooseDish}</option>
@@ -57,7 +64,7 @@ export function MealEntry({ ask, onConfirm }: { ask: boolean; onConfirm: (draft:
         event.preventDefault();
         if (!valid) return;
         try {
-          onConfirm({ ...draft, items });
+          onConfirm({ ...draft, items, ...(review?.mode === "grocery" && { mode: "grocery" }) });
         } catch (error) {
           setError(error instanceof Error && error.message === dictionary.en.invalidMeal ? "invalidMeal" : "saveError");
         }
@@ -92,7 +99,7 @@ export function MealEntry({ ask, onConfirm }: { ask: boolean; onConfirm: (draft:
         })}
         {valid && <p>{labels.mealEstimates} · {mealAmounts(labels, totals)}</p>}
         {error && <p role="alert">{labels[error]}</p>}
-        <button className="primary" disabled={!valid || ambiguous.length > 0}>{labels.confirmMeal}</button>
+        <button className="primary" disabled={!valid || ambiguous.length > 0}>{review?.mode === "grocery" ? labels.confirmGrocery : labels.confirmMeal}</button>
       </form>}
     </section>
   );

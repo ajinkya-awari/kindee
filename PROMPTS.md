@@ -156,3 +156,7 @@ including the local Redis test. Typecheck, lint and build passed. React DOM
 checks covered both languages on all five screens, storage fallback, preference
 persistence, swap previews and the Thai order in English Ask. The sandbox blocked
 the Playwright browser check at 375 × 812. No pilot sign-up was submitted.
+
+## 28 Nov — T11 diary and chat layout
+
+Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype` be ported into the existing bilingual Next.js app. Credit to **sankygit** for the diary layout, wordmark, wellness card, chat composer and catalogue presentation. Codex adapted the interface to the existing local interpreter, editable confirmation, scoring, swaps and pilot. Shopping entries stay separate from consumed meals. Dictation and barcode scanning are marked coming soon.

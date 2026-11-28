@@ -26,6 +26,7 @@ const diaryEntry = z.object({
   date: z.iso.date(),
   items: mealItems,
   sample: z.optional(z.literal(true)),
+  mode: z.optional(z.literal("grocery")),
 });
 
 export function readDiary(storage: DiaryStorage): DiaryEntry[] {
@@ -41,6 +42,10 @@ export function readDiary(storage: DiaryStorage): DiaryEntry[] {
   } catch {
     return [];
   }
+}
+
+export function consumedEntries(entries: DiaryEntry[]) {
+  return entries.filter((entry) => entry.mode !== "grocery");
 }
 
 export function confirmDraft(storage: DiaryStorage, draft: MealDraft, now = new Date()) {
