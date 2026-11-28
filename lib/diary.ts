@@ -82,3 +82,20 @@ export function confirmDraft(storage: DiaryStorage, draft: MealDraft, now = new 
   storage.setItem(diaryStorageKey, JSON.stringify(updated));
   return updated;
 }
+
+export function removeEntryItem(storage: DiaryStorage, entryId: string, itemIndex: number) {
+  const records = storedRecords(storage);
+  const index = records.findIndex((record) => {
+    const entry = parseEntry(record);
+    return entry !== undefined && !entry.sample && entry.id === entryId;
+  });
+  const original = records[index] as { items?: unknown[] } | undefined;
+  if (!original || !Array.isArray(original.items) || itemIndex < 0 || itemIndex >= original.items.length) {
+    return readDiary(storage);
+  }
+  // Patch the stored record so unrelated records and unrecognized fields survive a removal.
+  original.items = original.items.filter((_, position) => position !== itemIndex);
+  if (original.items.length === 0) records.splice(index, 1);
+  storage.setItem(diaryStorageKey, JSON.stringify(records));
+  return records.map(parseEntry).filter((entry) => entry !== undefined);
+}

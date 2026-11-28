@@ -108,3 +108,9 @@ dialog .card { clear: both; margin-bottom: 0; }
 .msg-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; vertical-align: middle; background: #fbe9d7; color: #8a3d12; border: 1px solid #f0c9a6; }
 .ai-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 10px; background: #e5f0e8; color: #1c2a21; }
 .proactive-swap { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line, #d9d2c3); }
+
+/* Remove logged items + per-item swap groups */
+.entries li.entry-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.entry-remove { flex: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.entry-remove:hover, .entry-remove:focus-visible { color: inherit; border-color: currentColor; }
+.swap-group .swap-original { margin: 0; font-size: 1rem; }

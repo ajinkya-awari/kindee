@@ -29,23 +29,28 @@ export function projectionLabel(labels: Labels, scope: ScoreScope) {
   return scope === "items" ? labels.projectedItems : labels.projectedScore;
 }
 
-export function SwapCard({ items, scope = "day", onPreview, showHeading = true }: {
+/** Best eligible swap for each distinct logged food (duplicates merged by summed servings). */
+export function bestSwapsPerItem(items: MealItem[], maxPriceSatang?: number): Swap[] {
+  const totals = mealTotals(items);
+  const merged = new Map<string, number>();
+  for (const { foodId, servings } of items) merged.set(foodId, (merged.get(foodId) ?? 0) + servings);
+  return [...merged].flatMap(([foodId, servings]) => {
+    const original = foodById.get(foodId);
+    if (!original) return [];
+    const best = rankSwaps(original, servings, totals, foods)
+      .find((swap) => maxPriceSatang === undefined || swap.food.priceSatang * swap.servings <= maxPriceSatang);
+    return best ? [best] : [];
+  }).sort((a, b) => b.gainPerBaht - a.gainPerBaht);
+}
+
+export function SwapCard({ items, scope = "day", onPreview, showHeading = true, maxPriceSatang }: {
   items: MealItem[]; scope?: ScoreScope; onPreview?: (source: MealItem) => void; showHeading?: boolean;
+  maxPriceSatang?: number;
 }) {
   const { language, labels } = useLanguage();
   const [selected, setSelected] = useState<string | null>(null);
   const [badgeSaveError, setBadgeSaveError] = useState(false);
-  const totals = mealTotals(items);
-  const ranked = items.flatMap(({ foodId, servings }) => {
-    const original = foodById.get(foodId);
-    return original ? rankSwaps(original, servings, totals, foods) : [];
-  }).sort((a, b) => b.gainPerBaht - a.gainPerBaht);
-
-  const top: Swap[] = [];
-  for (const swap of ranked) {
-    if (top.every((other) => optionKey(other) !== optionKey(swap))) top.push(swap);
-    if (top.length === 2) break;
-  }
+  const top = bestSwapsPerItem(items, maxPriceSatang);
 
   return <section aria-label={labels.swapIdeas}>
     {showHeading && <h2>{labels.swapIdeas}</h2>}
@@ -58,8 +63,9 @@ export function SwapCard({ items, scope = "day", onPreview, showHeading = true }
       const benefit = swap.gain === 0
         ? nutrientReductionLabel(labels, sodiumReduction, sugarReduction)
         : labels.scoreGain.replace("{gain}", String(swap.gain));
-      return <div key={key} className="card stack">
-        <p>{foodName(swap.original, language)} · {baht(swap.original.priceSatang * swap.servings)}</p>
+      return <div key={key} className="card stack swap-group">
+        <h3 className="swap-original">{foodName(swap.original, language)}</h3>
+        <p>{swap.servings !== 1 ? `${Number(swap.servings.toFixed(2))} × ` : ""}{baht(swap.original.priceSatang * swap.servings)}</p>
         <div><span className="chip">{labels.swapIdea}</span></div>
         <h3>{foodName(swap.food, language)}<MsgBadge food={swap.food} /></h3>
         <p>{baht(swap.food.priceSatang * swap.servings)} · {swap.percent >= 0 ? "+" : ""}{Number(swap.percent.toFixed(2))}% · {labels.estimatedPrice}</p>
