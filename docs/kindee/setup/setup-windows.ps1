@@ -51,7 +51,21 @@ gh auth setup-git
 codex login status *> $null
 if ($LASTEXITCODE -ne 0) { codex login }
 
-Step "5/7 Codex plugins and MCP servers (same as the team lead's setup)"
+Step "5/7 Codex permissions, plugins and MCP servers (same as the team lead's setup)"
+# Codex's default sandbox blocks the internet and the npm cache, so npm install fails (ENOTFOUND / EPERM).
+# Allow: edit this repo, ask before risky actions, internet on, npm cache writable. NOT full access.
+$codexDir = Join-Path $HOME ".codex"; New-Item -ItemType Directory -Force -Path $codexDir | Out-Null
+$cfg = Join-Path $codexDir "config.toml"
+if (-not (Test-Path $cfg)) { New-Item -ItemType File -Path $cfg | Out-Null }
+$old = Get-Content $cfg -Raw
+if ($old -notmatch "sandbox_workspace_write") {
+  Copy-Item $cfg "$cfg.bak-kindee"
+  $npmCache = (Join-Path $env:LOCALAPPDATA "npm-cache") -replace '\\', '/'
+  $new = "sandbox_mode = `"workspace-write`"`napproval_policy = `"on-request`"`n`n" + $old +
+         "`n[sandbox_workspace_write]`nnetwork_access = true`nwritable_roots = [`"$npmCache`"]`n"
+  [IO.File]::WriteAllText($cfg, $new)
+  Write-Host "    Codex permissions set (backup: $cfg.bak-kindee)"
+} else { Write-Host "    OK  Codex permissions already set" }
 Run "superpowers" { codex plugin add superpowers@openai-curated }
 Run "context7"    { codex mcp add context7 --url https://mcp.context7.com/mcp }
 Run "playwright"  { codex mcp add playwright -- npx -y "@playwright/mcp@latest" }

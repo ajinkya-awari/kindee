@@ -59,6 +59,8 @@ Rules: never commit .env files, API keys or personal files; never push to main d
 
 ## Notes
 
+- If Codex reports `ENOTFOUND`, `EPERM` or "read-only": the setup script fixes Codex's permissions, but only for **new** sessions — type `/quit`, start Codex again, and paste the prompt again. See [README.md → Troubleshooting](README.md#troubleshooting-codex-says-enotfound-registrynpmjsorg-eperm-or-read-only).
+
 - Until Role A pushes the app scaffold (~11:30), tests can't run yet — Codex will say so and can still write the plan.
 - After restarting Codex later, use the "KinDee - codex" Desktop shortcut (Windows) or `kindee-codex` (Mac), then `codex resume --last` to continue.
 - For your next tasks, just tell Codex: "Next task for my role — plan it with writing-plans, build it test-first, then upload it as a PR."
