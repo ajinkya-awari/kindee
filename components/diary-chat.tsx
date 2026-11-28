@@ -115,7 +115,7 @@ export function DiaryChat({ mode, today, confirmed, onReview, onPreview }: ChatP
       if (cleanLocalDraft) {
         // Keep the exact local draft; show the agent's words only if its draft matches what was typed.
         const key = (items: MealItem[]) => items.map((i) => `${i.foodId}:${i.servings}`).sort().join(",");
-        const same = data.reply?.kind === "draft" && key(data.reply.items) === key(reply.items);
+        const same = (data.reply?.kind === "draft" || data.reply?.kind === "swaps") && key(data.reply.items) === key(reply.items);
         return update({ pending: false, ...(same && data.text ? { ai: true, text: data.text } : {}) });
       }
       if (agentReply?.kind === "swaps" || agentReply?.kind === "score") {

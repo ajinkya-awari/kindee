@@ -32,7 +32,7 @@ const tools = [
   ["compare_swaps", "Find healthier same-family swaps within the price cap for catalogue items and show swap cards.", { items: itemsSchema }],
   ["score_items", "Calculate the Sodium & Sugar Score (0-100) for catalogue items and show it.", { items: itemsSchema }],
   ["daily_intake", "Read today's confirmed totals and score.", {}],
-  ["recommend_foods", "Recommend catalogue foods for an open request (e.g. a low-sugar lunch under 60 baht). Returns items within the budget ranked by their own Sodium & Sugar Score. focus: sugar, sodium or both. maxPriceThb 0 means no limit.", { maxPriceThb: { type: "number" }, focus: { type: "string", enum: ["sugar", "sodium", "both"] } }],
+  ["recommend_foods", "Recommend catalogue foods for an open request (e.g. a low-sugar lunch under 60 baht). Returns items within the budget ranked by their own Sodium & Sugar Score. focus: sugar, sodium or both. maxPriceThb 0 means no limit. Pick the category that matches the request (e.g. Beverages for drinks), or any.", { maxPriceThb: { type: "number" }, focus: { type: "string", enum: ["sugar", "sodium", "both"] }, category: { type: "string", enum: ["any", ...[...new Set(foods.map((f) => f.category))].sort()] } }],
 ].map(([name, description, properties]) => ({
   type: "function",
   function: { name, description, parameters: { type: "object", properties, required: Object.keys(properties as object), additionalProperties: false } },
@@ -67,7 +67,8 @@ export function runTool(name: string, args: Record<string, unknown>, input: Agen
   if (name === "recommend_foods") {
     const max = Number(args.maxPriceThb) > 0 ? Number(args.maxPriceThb) * 100 : Infinity;
     const focus = args.focus === "sugar" || args.focus === "sodium" ? args.focus : "both";
-    const ranked = foods.filter((f) => (input.mode === "grocery" ? f.id.startsWith("SP") : !f.id.startsWith("SP")) && f.priceSatang > 0 && f.priceSatang <= max)
+    const category = typeof args.category === "string" && args.category !== "any" ? args.category : null;
+    const ranked = foods.filter((f) => (!category || f.category === category) && (input.mode === "grocery" ? f.id.startsWith("SP") : !f.id.startsWith("SP")) && f.priceSatang > 0 && f.priceSatang <= max)
       .map((f) => ({ f, score: scoreBreakdown(mealTotals([{ foodId: f.id, servings: 1 }])).score }))
       .sort((a, b) => b.score - a.score || (focus === "sodium" ? a.f.sodiumMg - b.f.sodiumMg : focus === "sugar" ? a.f.sugarG - b.f.sugarG
         : a.f.sodiumMg / 2000 + a.f.sugarG / 24 - (b.f.sodiumMg / 2000 + b.f.sugarG / 24)) || a.f.priceSatang - b.f.priceSatang)
