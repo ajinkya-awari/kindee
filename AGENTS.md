@@ -6,3 +6,4 @@
 - Run `npm run typecheck` to generate Next.js types and check TypeScript on a fresh checkout.
 - Compare familiar Thai swaps at equivalent servings. Use the latest cap of 10% above the logged item's price. Scoring and price checks use deterministic application logic. User confirmation controls diary writes. Label estimates and preserve data provenance.
 - Keep credentials and private user data out of tracked files. Use public, licensed, or explicitly cleared data for the demo.
+- Design source of truth: `docs/kindee/design/` (start with `README.md`, `DESIGN-SUMMARY.md` and the mockup image `pitch-deck-images/slide-05.png`). Match its colours, screens and wording; flag any conflict instead of guessing.

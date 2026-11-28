@@ -11,6 +11,8 @@ Skempton 164, Imperial College London.
 |---|---|---|---|
 | [setup/](setup/README.md) | **One-command laptop setup** (Windows + Mac), Codex setup prompt, start shortcuts | Before 11:00 | `bash docs/kindee/setup/setup-mac.sh` · `powershell -ExecutionPolicy Bypass -File docs\kindee\setup\setup-windows.ps1` |
 | [TEAM-TASKS.md](TEAM-TASKS.md) | 4 roles, file ownership, branches, exact commands per role | 11:00 | `open docs/kindee/TEAM-TASKS.md` |
+| [design/](design/README.md) | **Mockup images**, design PDFs, page images, colour tokens — attach `design/pitch-deck-images/slide-05.png` to Codex | Before UI work | `codex -i docs/kindee/design/pitch-deck-images/slide-05.png` |
+| [event/](event/) | SEA Bridge track brief slides + our 27 Nov meeting notes | 10:30 | `open docs/kindee/event` |
 | [design/DESIGN-SUMMARY.md](design/DESIGN-SUMMARY.md) | Look, 4 screens, architecture, score, swaps, MVP scope, **mismatches to settle** | 10:30 | `open docs/kindee/design/DESIGN-SUMMARY.md` |
 | [03-kindee-project.md](03-kindee-project.md) | Idea, repos, team, decisions to make first, data, risks | 09:30 | `open docs/kindee/03-kindee-project.md` |
 | [11-track-brief-and-team-notes.md](11-track-brief-and-team-notes.md) | SEA Bridge brief + our 27 Nov notes → build and pitch actions | 10:30 | `open docs/kindee/11-track-brief-and-team-notes.md` |
