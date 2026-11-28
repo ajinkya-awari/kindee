@@ -21,7 +21,9 @@ ask its owner, or put it in your PR description for the integrator.
 
 ## Everyone: one-time setup (first 10 minutes)
 
-Follow **[setup/README.md](setup/README.md)** — it is automated:
+**Fastest:** paste [setup/START-PROMPT.md](setup/START-PROMPT.md) into your own Codex — it installs, plans, builds and uploads your first task.
+
+Or follow **[setup/README.md](setup/README.md)** — it is automated:
 
 ```bash
 # Windows (PowerShell, inside the kindee folder)

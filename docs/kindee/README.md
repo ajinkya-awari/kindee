@@ -3,7 +3,7 @@
 Everything the team needs for the **Codex Community Hackathon – London** (TSIN × OpenAI), Saturday 28 November 2026,
 Skempton 164, Imperial College London.
 
-**Start with [TEAM-TASKS.md](TEAM-TASKS.md)** — claim a role, run the setup commands, and work only in your own files.
+**New here? Paste [setup/START-PROMPT.md](setup/START-PROMPT.md) into your Codex.** Then use [TEAM-TASKS.md](TEAM-TASKS.md) — claim a role, run the setup commands, and work only in your own files.
 
 ## Files
 

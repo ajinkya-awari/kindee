@@ -1,5 +1,7 @@
 # Laptop Setup (every teammate)
 
+**Fastest:** follow [START-PROMPT.md](START-PROMPT.md) — one Codex prompt that installs everything, plans your first task, builds it and opens a PR.
+
 One-time setup takes about 10 minutes. After that, one command (or a Desktop shortcut) starts each work session.
 Everyone uses **their own** GitHub, ChatGPT/Codex and (optional) Claude accounts.
 
