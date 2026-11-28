@@ -68,7 +68,7 @@ test("limits catalogue output to 30 and preserves the serving and source", () =>
 });
 
 test.each([scoreMeal, suggestSwaps])("rejects invalid meal inputs", (handler) => {
-  expect(() => handler({ items: [{ foodId: "UNKNOWN", servings: 1 }] })).toThrow(/unknown foodId.*UNKNOWN/i);
+  expect(() => handler({ items: [{ foodId: "UNKNOWN", servings: 1 }] })).toThrow(/unknown foodId/i);
   expect(() => handler({ items: Array(21).fill(tea) })).toThrow();
   for (const servings of [0.24, 10.01, "1"]) {
     expect(() => handler({ items: [{ ...tea, servings }] })).toThrow();
@@ -81,4 +81,10 @@ test("validates text length and interpreted serving limits", () => {
   expect(() => interpretMeal({ text: "11 thai tea" })).toThrow();
   expect(() => interpretMeal({ text: Array(21).fill("thai tea").join("+") })).toThrow();
   expect(() => listFoods({ query: "a".repeat(501) })).toThrow();
+});
+
+test("invalid food IDs return catalogue guidance without echoing the submitted value", () => {
+  const invalid = { items: [{ foodId: "example-private-note", servings: 1 }] };
+  expect(() => scoreMeal(invalid)).toThrow(/list_foods/);
+  expect(() => scoreMeal(invalid)).not.toThrow(/example-private-note/);
 });

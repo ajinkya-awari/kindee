@@ -1,34 +1,14 @@
-# Security Checklist (KinDee edition)
+# Pre-deploy security checklist
 
-From the "pre-launch security, privacy and abuse checklist for AI-built apps" in `AI prompt.md`,
-cut down to what applies to KinDee (no accounts, no database, no payments).
+Run these checks when changing KinDee’s public routes, storage, or dependencies.
 
-## Must do before the first public deploy
+| Surface | What to verify |
+| --- | --- |
+| Meal interpretation | The app matches text locally. The read-only MCP tools use the same catalogue. Check the 500-character input limit, up to 20 known items at 0.25–10 servings each, and catalogue-derived prices. An invalid food ID should return guidance without echoing the submitted value. |
+| Browser diary | Local storage may contain old or malformed JSON. Valid saved meals should still load alongside unreadable records. Confirming the same draft twice should save it once. |
+| Pilot sign-ups | The POST route requires JSON, limits the body to 4 KiB, validates consent and contact fields, and rejects a filled honeypot. A Redis integration test should verify that the 41st distinct registration on one IP in a rolling hour is rejected. |
+| Public responses and logs | Pilot GET returns only the count. Pilot POST returns success or a generic error. Keep pilot responses uncached and contact data, credentials, and request bodies out of application logs. Keep server credential names and values out of client bundles. |
+| Storage and credentials | Keep Redis credentials in Vercel or an ignored local environment file. Check tracked files and reachable Git history for credential patterns. Preview and production use separate Redis key prefixes. Use synthetic data in local tests. |
+| Deployment | Run a clean install, tests (including the local Redis boundary test), typecheck, lint, build and a production dependency audit. Check the document and API responses for `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`. |
 
-- [ ] `OPENAI_API_KEY` only in `.env.local` and Vercel settings — never in client code or the repo
-- [ ] `.env*` is in `.gitignore` (already there); check git history for any committed key
-- [ ] `/api/interpret`: max input length, request timeout, simple rate limit
-- [ ] Validate the model's output against the catalogue before returning it (no made-up food IDs)
-- [ ] Validate quantities and prices on the server too, not just in the form
-- [ ] **Set a spend cap / usage limit on the OpenAI project** before sharing the URL
-- [ ] Error messages and logs don't print the key or full request bodies
-- [ ] API responses don't leak anything beyond the meal draft
-
-## Nice to have
-
-- [ ] Security headers (Vercel/Next defaults plus `X-Content-Type-Options`, `Referrer-Policy`)
-- [ ] One-line privacy note in the app: "Your diary stays in this browser"
-
-## Not applicable today
-
-Login/session security, SQL injection (no database), payments, GDPR cookie banner (no cookies or tracking).
-
-## Paste into Codex
-
-```
-Run a security check on this repo before we deploy:
-1. Scan for hardcoded keys, tokens or secrets; check .gitignore coverage; check client bundles and API responses.
-2. Check /api/interpret for input size limit, timeout and rate limiting; add what's missing.
-3. Check that model output is validated against the catalogue before it is returned.
-List each issue with severity, file:line and the fix. Then apply the fixes and run the tests.
-```
+The current app makes no model calls and has no `/api/interpret` route. If a hosted interpreter is added, review its request size, timeout, rate limit, output validation and project spend cap before deployment. Vercel account permissions, provider logging and retention settings require a separate account-level review.

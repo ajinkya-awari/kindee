@@ -136,3 +136,11 @@ showed an estimated 30 g sugar reduction and preserved the saved meal on reload.
 in EVIDENCE.md. The regression test failed before the records existed and then
 verified a 0% price change and an estimated 24 g sugar reduction. On the rebased
 branch all 60 tests, typecheck, lint and build passed.
+
+## T6 · Pre-deploy hardening
+
+**Prompt** — Run the security checklist against the shipped app, tighten weak types and verify a clean build before the freeze.
+
+**Changes** — Validated persisted meals before Home reads them, bounded MCP food IDs and removed submitted values from validation errors. Added MIME-sniffing and referrer headers and updated the checklist for the local interpreter and Redis pilot. Two regression tests initially failed, then passed. Both headers were absent on the original local response.
+
+**Verification** — On a fresh checkout, 62/62 tests (including the local Redis quota test), typecheck, lint and production build passed. On the local production server, the page and API responses included both headers, and an MCP tool error returned catalogue guidance without echoing the synthetic invalid ID.
