@@ -27,7 +27,7 @@ export const recordsKey = prefix + ":records";
 export const saveSignupScript = `
 local now = tonumber(ARGV[1])
 redis.call('ZREMRANGEBYSCORE', KEYS[2], '-inf', now - 3600000)
-if redis.call('ZCARD', KEYS[2]) >= 5 then return 0 end
+if redis.call('ZCARD', KEYS[2]) >= 40 then return 0 end
 if redis.call('HSETNX', KEYS[1], ARGV[2], ARGV[3]) == 1 then
   redis.call('ZADD', KEYS[2], now, ARGV[2])
   redis.call('EXPIRE', KEYS[2], 3600)

@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { saveSignupScript } from "../lib/pilot";
 
 test.skipIf(!process.env.PILOT_TEST_REDIS_SOCKET)(
-  "Redis counts distinct contacts, scopes the limit by IP and frees capacity after an hour",
+  "Redis allows 40 distinct contacts per IP, rejects the 41st and frees capacity after an hour",
   () => {
     const namespace = "pilot-test:" + randomUUID();
     const records = namespace + ":records";
@@ -17,12 +17,12 @@ test.skipIf(!process.env.PILOT_TEST_REDIS_SOCKET)(
     try {
       expect(save("one")).toBe("1");
       expect(save("one")).toBe("1");
-      for (const id of ["two", "three", "four", "five"]) expect(save(id)).toBe("1");
-      expect(save("six")).toBe("0");
+      for (let n = 2; n <= 40; n++) expect(save("contact-" + n)).toBe("1");
+      expect(save("contact-41")).toBe("0");
       expect(save("other", ipB)).toBe("1");
-      expect(save("six", ipA, 3600099)).toBe("0");
-      expect(save("six", ipA, 3600100)).toBe("1");
-      expect(cli("HLEN", records)).toBe("7");
+      expect(save("contact-41", ipA, 3600099)).toBe("0");
+      expect(save("contact-41", ipA, 3600100)).toBe("1");
+      expect(cli("HLEN", records)).toBe("42");
       expect(Number(cli("TTL", ipA))).toBeGreaterThan(0);
     } finally {
       cli("DEL", records, ipA, ipB);
