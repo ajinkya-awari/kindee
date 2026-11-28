@@ -1,29 +1,2162 @@
 {
-  "TH001": {"serving": "1 plate", "size": 350.0, "nutrients": {"carbohydrate": 70.0, "dietary_fibre": 2.0, "protein": 28.0, "total_fat": 20.0, "saturated_fat": 4.0, "cholesterol": 110.0}},
-  "TH002": {"serving": "1 bowl", "size": 400.0, "nutrients": {"carbohydrate": 10.0, "dietary_fibre": 1.5, "protein": 20.0, "total_fat": 8.0, "saturated_fat": 4.0, "cholesterol": 160.0}},
-  "TH005": {"serving": "1 glass", "size": 350.0, "nutrients": {"carbohydrate": 42.0, "dietary_fibre": 0.0, "protein": 4.0, "total_fat": 8.0, "saturated_fat": 5.0, "cholesterol": 20.0}},
-  "TH006": {"serving": "1 plate", "size": 300.0, "nutrients": {"carbohydrate": 72.0, "dietary_fibre": 3.0, "protein": 22.0, "total_fat": 19.0, "saturated_fat": 3.0, "cholesterol": 180.0}},
-  "TH007": {"serving": "1 bowl", "size": 250.0, "nutrients": {"carbohydrate": 10.0, "dietary_fibre": 2.0, "protein": 18.0, "total_fat": 22.0, "saturated_fat": 16.0, "cholesterol": 60.0}},
-  "TH008": {"serving": "1 portion", "size": 150.0, "nutrients": {"carbohydrate": 10.0, "dietary_fibre": 1.5, "protein": 24.0, "total_fat": 21.0, "saturated_fat": 7.0, "cholesterol": 70.0}},
-  "TH009": {"serving": "1 portion", "size": 250.0, "nutrients": {"carbohydrate": 85.0, "dietary_fibre": 2.5, "protein": 6.0, "total_fat": 13.0, "saturated_fat": 10.0, "cholesterol": 0.0}},
-  "TH010": {"serving": "1 bowl", "size": 450.0, "nutrients": {"carbohydrate": 55.0, "dietary_fibre": 3.0, "protein": 26.0, "total_fat": 27.0, "saturated_fat": 17.0, "cholesterol": 90.0}},
-  "TH011": {"serving": "1 bowl", "size": 300.0, "nutrients": {"carbohydrate": 28.0, "dietary_fibre": 3.0, "protein": 22.0, "total_fat": 32.0, "saturated_fat": 18.0, "cholesterol": 70.0}},
-  "TH012": {"serving": "1 portion", "size": 120.0, "nutrients": {"carbohydrate": 30.0, "dietary_fibre": 1.0, "protein": 3.0, "total_fat": 13.0, "saturated_fat": 11.0, "cholesterol": 5.0}},
-  "TH013": {"serving": "1 plate", "size": 200.0, "nutrients": {"carbohydrate": 10.0, "dietary_fibre": 2.0, "protein": 24.0, "total_fat": 11.0, "saturated_fat": 4.0, "cholesterol": 75.0}},
-  "TH014": {"serving": "1 bowl", "size": 350.0, "nutrients": {"carbohydrate": 10.0, "dietary_fibre": 1.5, "protein": 20.0, "total_fat": 26.0, "saturated_fat": 20.0, "cholesterol": 60.0}},
-  "TH015": {"serving": "1 plate", "size": 500.0, "nutrients": {"carbohydrate": 10.0, "dietary_fibre": 1.5, "protein": 55.0, "total_fat": 10.0, "saturated_fat": 2.5, "cholesterol": 140.0}},
-  "TH016": {"serving": "1 plate", "size": 250.0, "nutrients": {"carbohydrate": 35.0, "dietary_fibre": 1.5, "protein": 17.0, "total_fat": 8.0, "saturated_fat": 2.0, "cholesterol": 110.0}},
-  "TH017": {"serving": "1 bowl", "size": 300.0, "nutrients": {"carbohydrate": 35.0, "dietary_fibre": 1.0, "protein": 15.0, "total_fat": 8.0, "saturated_fat": 3.0, "cholesterol": 45.0}},
-  "TH018": {"serving": "1 plate", "size": 320.0, "nutrients": {"carbohydrate": 80.0, "dietary_fibre": 3.0, "protein": 22.0, "total_fat": 22.0, "saturated_fat": 4.0, "cholesterol": 170.0}},
-  "TH019": {"serving": "1 bowl", "size": 250.0, "nutrients": {"carbohydrate": 10.0, "dietary_fibre": 2.0, "protein": 22.0, "total_fat": 33.0, "saturated_fat": 22.0, "cholesterol": 70.0}},
-  "TH020": {"serving": "1 plate", "size": 320.0, "nutrients": {"carbohydrate": 78.0, "dietary_fibre": 2.0, "protein": 20.0, "total_fat": 18.0, "saturated_fat": 4.0, "cholesterol": 190.0}},
-  "TH021": {"serving": "1 portion", "size": 200.0, "nutrients": {"carbohydrate": 3.0, "dietary_fibre": 0.0, "protein": 40.0, "total_fat": 25.0, "saturated_fat": 7.0, "cholesterol": 180.0}},
-  "TH022": {"serving": "1 portion", "size": 100.0, "nutrients": {"carbohydrate": 9.0, "dietary_fibre": 0.0, "protein": 18.0, "total_fat": 16.0, "saturated_fat": 6.0, "cholesterol": 60.0}},
-  "SP001": {"serving": "1 pack", "size": 55.0, "nutrients": {"carbohydrate": 34.0, "dietary_fibre": 1.0, "protein": 5.0, "total_fat": 10.0, "saturated_fat": 5.0, "cholesterol": 0.0}},
-  "SP002": {"serving": "1 pack", "size": 55.0, "nutrients": {"carbohydrate": 34.0, "dietary_fibre": 1.0, "protein": 5.0, "total_fat": 11.0, "saturated_fat": 5.0, "cholesterol": 5.0}},
-  "SP003": {"serving": "1 pack", "size": 55.0, "nutrients": {"carbohydrate": 35.0, "dietary_fibre": 1.0, "protein": 5.0, "total_fat": 12.0, "saturated_fat": 6.0, "cholesterol": 5.0}},
-  "SP004": {"serving": "1 pack", "size": 60.0, "nutrients": {"carbohydrate": 36.0, "dietary_fibre": 1.0, "protein": 6.0, "total_fat": 11.0, "saturated_fat": 5.0, "cholesterol": 0.0}},
-  "SP005": {"serving": "1 pack", "size": 60.0, "nutrients": {"carbohydrate": 38.0, "dietary_fibre": 1.0, "protein": 6.0, "total_fat": 12.0, "saturated_fat": 6.0, "cholesterol": 0.0}},
-  "SP094": {"serving": "1 bottle", "size": 380.0, "nutrients": {"carbohydrate": 32.0, "dietary_fibre": 0.0, "protein": 0.0, "total_fat": 0.0, "saturated_fat": 0.0, "cholesterol": 0.0}},
-  "SP095": {"serving": "1 bottle", "size": 380.0, "nutrients": {"carbohydrate": 0.0, "dietary_fibre": 0.0, "protein": 0.0, "total_fat": 0.0, "saturated_fat": 0.0, "cholesterol": 0.0}}
+  "TH001": {
+    "serving": "1 plate",
+    "size": 350.0,
+    "nutrients": {
+      "carbohydrate": 70.0,
+      "dietary_fibre": 2.0,
+      "protein": 28.0,
+      "total_fat": 20.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 110.0
+    }
+  },
+  "TH002": {
+    "serving": "1 bowl",
+    "size": 400.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 1.5,
+      "protein": 20.0,
+      "total_fat": 8.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 160.0
+    }
+  },
+  "TH005": {
+    "serving": "1 glass",
+    "size": 350.0,
+    "nutrients": {
+      "carbohydrate": 42.0,
+      "dietary_fibre": 0.0,
+      "protein": 4.0,
+      "total_fat": 8.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 20.0
+    }
+  },
+  "TH006": {
+    "serving": "1 plate",
+    "size": 300.0,
+    "nutrients": {
+      "carbohydrate": 72.0,
+      "dietary_fibre": 3.0,
+      "protein": 22.0,
+      "total_fat": 19.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 180.0
+    }
+  },
+  "TH007": {
+    "serving": "1 bowl",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 2.0,
+      "protein": 18.0,
+      "total_fat": 22.0,
+      "saturated_fat": 16.0,
+      "cholesterol": 60.0
+    }
+  },
+  "TH008": {
+    "serving": "1 portion",
+    "size": 150.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 1.5,
+      "protein": 24.0,
+      "total_fat": 21.0,
+      "saturated_fat": 7.0,
+      "cholesterol": 70.0
+    }
+  },
+  "TH009": {
+    "serving": "1 portion",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 85.0,
+      "dietary_fibre": 2.5,
+      "protein": 6.0,
+      "total_fat": 13.0,
+      "saturated_fat": 10.0,
+      "cholesterol": 0.0
+    }
+  },
+  "TH010": {
+    "serving": "1 bowl",
+    "size": 450.0,
+    "nutrients": {
+      "carbohydrate": 55.0,
+      "dietary_fibre": 3.0,
+      "protein": 26.0,
+      "total_fat": 27.0,
+      "saturated_fat": 17.0,
+      "cholesterol": 90.0
+    }
+  },
+  "TH011": {
+    "serving": "1 bowl",
+    "size": 300.0,
+    "nutrients": {
+      "carbohydrate": 28.0,
+      "dietary_fibre": 3.0,
+      "protein": 22.0,
+      "total_fat": 32.0,
+      "saturated_fat": 18.0,
+      "cholesterol": 70.0
+    }
+  },
+  "TH012": {
+    "serving": "1 portion",
+    "size": 120.0,
+    "nutrients": {
+      "carbohydrate": 30.0,
+      "dietary_fibre": 1.0,
+      "protein": 3.0,
+      "total_fat": 13.0,
+      "saturated_fat": 11.0,
+      "cholesterol": 5.0
+    }
+  },
+  "TH013": {
+    "serving": "1 plate",
+    "size": 200.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 2.0,
+      "protein": 24.0,
+      "total_fat": 11.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 75.0
+    }
+  },
+  "TH014": {
+    "serving": "1 bowl",
+    "size": 350.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 1.5,
+      "protein": 20.0,
+      "total_fat": 26.0,
+      "saturated_fat": 20.0,
+      "cholesterol": 60.0
+    }
+  },
+  "TH015": {
+    "serving": "1 plate",
+    "size": 500.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 1.5,
+      "protein": 55.0,
+      "total_fat": 10.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 140.0
+    }
+  },
+  "TH016": {
+    "serving": "1 plate",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 35.0,
+      "dietary_fibre": 1.5,
+      "protein": 17.0,
+      "total_fat": 8.0,
+      "saturated_fat": 2.0,
+      "cholesterol": 110.0
+    }
+  },
+  "TH017": {
+    "serving": "1 bowl",
+    "size": 300.0,
+    "nutrients": {
+      "carbohydrate": 35.0,
+      "dietary_fibre": 1.0,
+      "protein": 15.0,
+      "total_fat": 8.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 45.0
+    }
+  },
+  "TH018": {
+    "serving": "1 plate",
+    "size": 320.0,
+    "nutrients": {
+      "carbohydrate": 80.0,
+      "dietary_fibre": 3.0,
+      "protein": 22.0,
+      "total_fat": 22.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 170.0
+    }
+  },
+  "TH019": {
+    "serving": "1 bowl",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 2.0,
+      "protein": 22.0,
+      "total_fat": 33.0,
+      "saturated_fat": 22.0,
+      "cholesterol": 70.0
+    }
+  },
+  "TH020": {
+    "serving": "1 plate",
+    "size": 320.0,
+    "nutrients": {
+      "carbohydrate": 78.0,
+      "dietary_fibre": 2.0,
+      "protein": 20.0,
+      "total_fat": 18.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 190.0
+    }
+  },
+  "TH021": {
+    "serving": "1 portion",
+    "size": 200.0,
+    "nutrients": {
+      "carbohydrate": 3.0,
+      "dietary_fibre": 0.0,
+      "protein": 40.0,
+      "total_fat": 25.0,
+      "saturated_fat": 7.0,
+      "cholesterol": 180.0
+    }
+  },
+  "TH022": {
+    "serving": "1 portion",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 9.0,
+      "dietary_fibre": 0.0,
+      "protein": 18.0,
+      "total_fat": 16.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 60.0
+    }
+  },
+  "SP001": {
+    "serving": "1 pack",
+    "size": 55.0,
+    "nutrients": {
+      "carbohydrate": 34.0,
+      "dietary_fibre": 1.0,
+      "protein": 5.0,
+      "total_fat": 10.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP002": {
+    "serving": "1 pack",
+    "size": 55.0,
+    "nutrients": {
+      "carbohydrate": 34.0,
+      "dietary_fibre": 1.0,
+      "protein": 5.0,
+      "total_fat": 11.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP003": {
+    "serving": "1 pack",
+    "size": 55.0,
+    "nutrients": {
+      "carbohydrate": 35.0,
+      "dietary_fibre": 1.0,
+      "protein": 5.0,
+      "total_fat": 12.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP004": {
+    "serving": "1 pack",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 36.0,
+      "dietary_fibre": 1.0,
+      "protein": 6.0,
+      "total_fat": 11.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP005": {
+    "serving": "1 pack",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 38.0,
+      "dietary_fibre": 1.0,
+      "protein": 6.0,
+      "total_fat": 12.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP094": {
+    "serving": "1 bottle",
+    "size": 380.0,
+    "nutrients": {
+      "carbohydrate": 32.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP095": {
+    "serving": "1 bottle",
+    "size": 380.0,
+    "nutrients": {
+      "carbohydrate": 0.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP006": {
+    "serving": "1 pack",
+    "size": 55.0,
+    "nutrients": {
+      "carbohydrate": 34.0,
+      "dietary_fibre": 1.0,
+      "protein": 5.0,
+      "total_fat": 10.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP007": {
+    "serving": "1 pack",
+    "size": 55.0,
+    "nutrients": {
+      "carbohydrate": 34.0,
+      "dietary_fibre": 1.0,
+      "protein": 5.0,
+      "total_fat": 10.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP008": {
+    "serving": "1 pack",
+    "size": 85.0,
+    "nutrients": {
+      "carbohydrate": 55.0,
+      "dietary_fibre": 2.0,
+      "protein": 8.0,
+      "total_fat": 16.0,
+      "saturated_fat": 7.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP009": {
+    "serving": "1 pack",
+    "size": 55.0,
+    "nutrients": {
+      "carbohydrate": 42.0,
+      "dietary_fibre": 0.5,
+      "protein": 3.0,
+      "total_fat": 2.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP010": {
+    "serving": "1 pack",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 36.0,
+      "dietary_fibre": 1.0,
+      "protein": 6.0,
+      "total_fat": 11.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP011": {
+    "serving": "1 pack",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 36.0,
+      "dietary_fibre": 1.0,
+      "protein": 6.0,
+      "total_fat": 11.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP012": {
+    "serving": "1 pack",
+    "size": 63.0,
+    "nutrients": {
+      "carbohydrate": 39.0,
+      "dietary_fibre": 1.0,
+      "protein": 6.0,
+      "total_fat": 12.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP013": {
+    "serving": "1 pack",
+    "size": 67.0,
+    "nutrients": {
+      "carbohydrate": 41.0,
+      "dietary_fibre": 1.0,
+      "protein": 6.0,
+      "total_fat": 13.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP014": {
+    "serving": "1 cup",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 36.0,
+      "dietary_fibre": 1.5,
+      "protein": 6.0,
+      "total_fat": 11.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 10.0
+    }
+  },
+  "SP015": {
+    "serving": "1 cup",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 36.0,
+      "dietary_fibre": 1.0,
+      "protein": 6.0,
+      "total_fat": 11.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP016": {
+    "serving": "1 cup",
+    "size": 35.0,
+    "nutrients": {
+      "carbohydrate": 27.0,
+      "dietary_fibre": 0.5,
+      "protein": 3.0,
+      "total_fat": 1.0,
+      "saturated_fat": 0.3,
+      "cholesterol": 0.0
+    }
+  },
+  "SP017": {
+    "serving": "1 sachet",
+    "size": 35.0,
+    "nutrients": {
+      "carbohydrate": 27.0,
+      "dietary_fibre": 0.5,
+      "protein": 3.0,
+      "total_fat": 1.0,
+      "saturated_fat": 0.3,
+      "cholesterol": 0.0
+    }
+  },
+  "SP018": {
+    "serving": "1 bag",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 26.0,
+      "dietary_fibre": 2.0,
+      "protein": 3.0,
+      "total_fat": 17.0,
+      "saturated_fat": 7.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP019": {
+    "serving": "1 bag",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 27.0,
+      "dietary_fibre": 2.0,
+      "protein": 3.0,
+      "total_fat": 17.0,
+      "saturated_fat": 7.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP020": {
+    "serving": "1 bag",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 27.0,
+      "dietary_fibre": 2.0,
+      "protein": 3.0,
+      "total_fat": 17.0,
+      "saturated_fat": 7.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP021": {
+    "serving": "1 can",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 53.0,
+      "dietary_fibre": 3.0,
+      "protein": 5.0,
+      "total_fat": 33.0,
+      "saturated_fat": 15.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP022": {
+    "serving": "1 bag",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 31.0,
+      "dietary_fibre": 1.0,
+      "protein": 2.0,
+      "total_fat": 14.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP023": {
+    "serving": "1 pack",
+    "size": 25.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 0.0,
+      "protein": 7.0,
+      "total_fat": 1.0,
+      "saturated_fat": 0.3,
+      "cholesterol": 15.0
+    }
+  },
+  "SP024": {
+    "serving": "1 pack",
+    "size": 32.0,
+    "nutrients": {
+      "carbohydrate": 8.0,
+      "dietary_fibre": 4.0,
+      "protein": 6.0,
+      "total_fat": 13.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP025": {
+    "serving": "1 pack",
+    "size": 3.6,
+    "nutrients": {
+      "carbohydrate": 1.5,
+      "dietary_fibre": 1.0,
+      "protein": 1.0,
+      "total_fat": 0.5,
+      "saturated_fat": 0.1,
+      "cholesterol": 0.0
+    }
+  },
+  "SP026": {
+    "serving": "1 pack",
+    "size": 40.0,
+    "nutrients": {
+      "carbohydrate": 13.0,
+      "dietary_fibre": 3.0,
+      "protein": 8.0,
+      "total_fat": 16.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP027": {
+    "serving": "1 pack",
+    "size": 40.0,
+    "nutrients": {
+      "carbohydrate": 13.0,
+      "dietary_fibre": 3.0,
+      "protein": 8.0,
+      "total_fat": 16.0,
+      "saturated_fat": 3.5,
+      "cholesterol": 0.0
+    }
+  },
+  "SP028": {
+    "serving": "1 bag",
+    "size": 56.0,
+    "nutrients": {
+      "carbohydrate": 38.0,
+      "dietary_fibre": 0.0,
+      "protein": 2.0,
+      "total_fat": 14.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 10.0
+    }
+  },
+  "SP029": {
+    "serving": "1 bag",
+    "size": 40.0,
+    "nutrients": {
+      "carbohydrate": 26.0,
+      "dietary_fibre": 0.5,
+      "protein": 2.0,
+      "total_fat": 11.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP030": {
+    "serving": "1 bag",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 40.0,
+      "dietary_fibre": 0.5,
+      "protein": 1.0,
+      "total_fat": 15.0,
+      "saturated_fat": 7.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP031": {
+    "serving": "1 bag",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 31.0,
+      "dietary_fibre": 2.0,
+      "protein": 3.0,
+      "total_fat": 13.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 2.0
+    }
+  },
+  "SP032": {
+    "serving": "1 pack",
+    "size": 20.0,
+    "nutrients": {
+      "carbohydrate": 9.0,
+      "dietary_fibre": 0.0,
+      "protein": 6.0,
+      "total_fat": 1.0,
+      "saturated_fat": 0.3,
+      "cholesterol": 25.0
+    }
+  },
+  "SP033": {
+    "serving": "1 pack",
+    "size": 30.0,
+    "nutrients": {
+      "carbohydrate": 6.0,
+      "dietary_fibre": 3.0,
+      "protein": 6.0,
+      "total_fat": 15.0,
+      "saturated_fat": 1.5,
+      "cholesterol": 0.0
+    }
+  },
+  "SP034": {
+    "serving": "1 pack",
+    "size": 55.0,
+    "nutrients": {
+      "carbohydrate": 33.0,
+      "dietary_fibre": 1.5,
+      "protein": 3.0,
+      "total_fat": 16.0,
+      "saturated_fat": 7.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP035": {
+    "serving": "1 bag",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 31.0,
+      "dietary_fibre": 1.0,
+      "protein": 3.0,
+      "total_fat": 14.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP036": {
+    "serving": "1 bag",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 37.0,
+      "dietary_fibre": 1.0,
+      "protein": 4.0,
+      "total_fat": 16.0,
+      "saturated_fat": 8.0,
+      "cholesterol": 2.0
+    }
+  },
+  "SP037": {
+    "serving": "1 pack (9 pcs)",
+    "size": 133.0,
+    "nutrients": {
+      "carbohydrate": 94.0,
+      "dietary_fibre": 4.0,
+      "protein": 6.0,
+      "total_fat": 27.0,
+      "saturated_fat": 13.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP038": {
+    "serving": "1 pack",
+    "size": 31.0,
+    "nutrients": {
+      "carbohydrate": 21.0,
+      "dietary_fibre": 1.0,
+      "protein": 3.0,
+      "total_fat": 5.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 0.0
+    }
+  },
+  "SP039": {
+    "serving": "1 pack",
+    "size": 90.0,
+    "nutrients": {
+      "carbohydrate": 63.0,
+      "dietary_fibre": 2.0,
+      "protein": 4.0,
+      "total_fat": 18.0,
+      "saturated_fat": 9.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP040": {
+    "serving": "1 box",
+    "size": 43.0,
+    "nutrients": {
+      "carbohydrate": 29.0,
+      "dietary_fibre": 1.0,
+      "protein": 3.0,
+      "total_fat": 10.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 2.0
+    }
+  },
+  "SP041": {
+    "serving": "1 pack",
+    "size": 56.0,
+    "nutrients": {
+      "carbohydrate": 40.0,
+      "dietary_fibre": 0.5,
+      "protein": 3.0,
+      "total_fat": 9.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP042": {
+    "serving": "1 pack",
+    "size": 30.0,
+    "nutrients": {
+      "carbohydrate": 19.0,
+      "dietary_fibre": 0.5,
+      "protein": 2.0,
+      "total_fat": 9.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP043": {
+    "serving": "1 pack",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 33.0,
+      "dietary_fibre": 1.0,
+      "protein": 3.0,
+      "total_fat": 11.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP044": {
+    "serving": "1 pack",
+    "size": 30.0,
+    "nutrients": {
+      "carbohydrate": 20.0,
+      "dietary_fibre": 0.5,
+      "protein": 2.0,
+      "total_fat": 5.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 0.0
+    }
+  },
+  "SP045": {
+    "serving": "1 pack",
+    "size": 30.0,
+    "nutrients": {
+      "carbohydrate": 20.0,
+      "dietary_fibre": 1.0,
+      "protein": 3.0,
+      "total_fat": 5.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 0.0
+    }
+  },
+  "SP046": {
+    "serving": "2 slices",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 25.0,
+      "dietary_fibre": 1.0,
+      "protein": 4.0,
+      "total_fat": 1.5,
+      "saturated_fat": 0.7,
+      "cholesterol": 0.0
+    }
+  },
+  "SP047": {
+    "serving": "2 slices",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 22.0,
+      "dietary_fibre": 3.0,
+      "protein": 5.0,
+      "total_fat": 1.5,
+      "saturated_fat": 0.6,
+      "cholesterol": 0.0
+    }
+  },
+  "SP048": {
+    "serving": "1 bun",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 32.0,
+      "dietary_fibre": 1.0,
+      "protein": 5.0,
+      "total_fat": 7.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 40.0
+    }
+  },
+  "SP049": {
+    "serving": "1 bun",
+    "size": 65.0,
+    "nutrients": {
+      "carbohydrate": 30.0,
+      "dietary_fibre": 1.0,
+      "protein": 9.0,
+      "total_fat": 9.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 25.0
+    }
+  },
+  "SP050": {
+    "serving": "1 pack",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 28.0,
+      "dietary_fibre": 1.0,
+      "protein": 10.0,
+      "total_fat": 13.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 25.0
+    }
+  },
+  "SP051": {
+    "serving": "1 pack",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 29.0,
+      "dietary_fibre": 1.0,
+      "protein": 12.0,
+      "total_fat": 13.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 35.0
+    }
+  },
+  "SP052": {
+    "serving": "1 box",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 60.0,
+      "dietary_fibre": 1.5,
+      "protein": 18.0,
+      "total_fat": 13.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 60.0
+    }
+  },
+  "SP053": {
+    "serving": "1 box",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 65.0,
+      "dietary_fibre": 1.5,
+      "protein": 13.0,
+      "total_fat": 12.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 110.0
+    }
+  },
+  "SP054": {
+    "serving": "1 box",
+    "size": 220.0,
+    "nutrients": {
+      "carbohydrate": 60.0,
+      "dietary_fibre": 1.0,
+      "protein": 16.0,
+      "total_fat": 15.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 50.0
+    }
+  },
+  "SP055": {
+    "serving": "1 box",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 58.0,
+      "dietary_fibre": 2.0,
+      "protein": 17.0,
+      "total_fat": 13.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 55.0
+    }
+  },
+  "SP056": {
+    "serving": "1 box",
+    "size": 220.0,
+    "nutrients": {
+      "carbohydrate": 55.0,
+      "dietary_fibre": 0.5,
+      "protein": 16.0,
+      "total_fat": 18.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 250.0
+    }
+  },
+  "SP057": {
+    "serving": "1 box",
+    "size": 240.0,
+    "nutrients": {
+      "carbohydrate": 65.0,
+      "dietary_fibre": 2.0,
+      "protein": 14.0,
+      "total_fat": 14.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 100.0
+    }
+  },
+  "SP058": {
+    "serving": "1 box",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 58.0,
+      "dietary_fibre": 3.0,
+      "protein": 18.0,
+      "total_fat": 14.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 50.0
+    }
+  },
+  "SP059": {
+    "serving": "1 cup",
+    "size": 300.0,
+    "nutrients": {
+      "carbohydrate": 30.0,
+      "dietary_fibre": 0.5,
+      "protein": 10.0,
+      "total_fat": 4.0,
+      "saturated_fat": 1.5,
+      "cholesterol": 30.0
+    }
+  },
+  "SP060": {
+    "serving": "1 bun",
+    "size": 80.0,
+    "nutrients": {
+      "carbohydrate": 30.0,
+      "dietary_fibre": 1.0,
+      "protein": 8.0,
+      "total_fat": 6.0,
+      "saturated_fat": 2.0,
+      "cholesterol": 20.0
+    }
+  },
+  "SP061": {
+    "serving": "1 bun",
+    "size": 80.0,
+    "nutrients": {
+      "carbohydrate": 34.0,
+      "dietary_fibre": 1.0,
+      "protein": 7.0,
+      "total_fat": 6.0,
+      "saturated_fat": 2.0,
+      "cholesterol": 20.0
+    }
+  },
+  "SP062": {
+    "serving": "1 bun",
+    "size": 70.0,
+    "nutrients": {
+      "carbohydrate": 34.0,
+      "dietary_fibre": 1.0,
+      "protein": 4.0,
+      "total_fat": 5.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 30.0
+    }
+  },
+  "SP063": {
+    "serving": "1 piece",
+    "size": 70.0,
+    "nutrients": {
+      "carbohydrate": 4.0,
+      "dietary_fibre": 0.0,
+      "protein": 10.0,
+      "total_fat": 16.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 45.0
+    }
+  },
+  "SP064": {
+    "serving": "1 pack",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 13.0,
+      "dietary_fibre": 0.5,
+      "protein": 17.0,
+      "total_fat": 16.0,
+      "saturated_fat": 3.5,
+      "cholesterol": 70.0
+    }
+  },
+  "SP065": {
+    "serving": "5 pcs",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 24.0,
+      "dietary_fibre": 2.0,
+      "protein": 9.0,
+      "total_fat": 9.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 25.0
+    }
+  },
+  "SP066": {
+    "serving": "1 piece",
+    "size": 110.0,
+    "nutrients": {
+      "carbohydrate": 35.0,
+      "dietary_fibre": 0.5,
+      "protein": 6.0,
+      "total_fat": 5.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 10.0
+    }
+  },
+  "SP067": {
+    "serving": "1 pack",
+    "size": 150.0,
+    "nutrients": {
+      "carbohydrate": 55.0,
+      "dietary_fibre": 0.5,
+      "protein": 15.0,
+      "total_fat": 15.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 45.0
+    }
+  },
+  "SP068": {
+    "serving": "1 pack",
+    "size": 150.0,
+    "nutrients": {
+      "carbohydrate": 30.0,
+      "dietary_fibre": 1.5,
+      "protein": 14.0,
+      "total_fat": 9.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 80.0
+    }
+  },
+  "SP069": {
+    "serving": "1 serving",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 18.0,
+      "dietary_fibre": 1.0,
+      "protein": 14.0,
+      "total_fat": 16.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 45.0
+    }
+  },
+  "SP070": {
+    "serving": "5 pcs",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 16.0,
+      "dietary_fibre": 1.0,
+      "protein": 13.0,
+      "total_fat": 15.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 40.0
+    }
+  },
+  "SP071": {
+    "serving": "5 balls",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 8.0,
+      "dietary_fibre": 0.0,
+      "protein": 13.0,
+      "total_fat": 9.0,
+      "saturated_fat": 3.5,
+      "cholesterol": 40.0
+    }
+  },
+  "SP072": {
+    "serving": "5 balls",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 12.0,
+      "dietary_fibre": 0.0,
+      "protein": 10.0,
+      "total_fat": 1.0,
+      "saturated_fat": 0.3,
+      "cholesterol": 25.0
+    }
+  },
+  "SP073": {
+    "serving": "3 pcs",
+    "size": 90.0,
+    "nutrients": {
+      "carbohydrate": 6.0,
+      "dietary_fibre": 0.0,
+      "protein": 10.0,
+      "total_fat": 13.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 40.0
+    }
+  },
+  "SP074": {
+    "serving": "5 pcs",
+    "size": 80.0,
+    "nutrients": {
+      "carbohydrate": 5.0,
+      "dietary_fibre": 0.0,
+      "protein": 9.0,
+      "total_fat": 15.0,
+      "saturated_fat": 5.5,
+      "cholesterol": 40.0
+    }
+  },
+  "SP075": {
+    "serving": "3 slices",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 2.0,
+      "dietary_fibre": 0.0,
+      "protein": 11.0,
+      "total_fat": 3.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 30.0
+    }
+  },
+  "SP076": {
+    "serving": "3 slices",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 4.0,
+      "dietary_fibre": 0.0,
+      "protein": 8.0,
+      "total_fat": 7.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 30.0
+    }
+  },
+  "SP077": {
+    "serving": "1 pack",
+    "size": 80.0,
+    "nutrients": {
+      "carbohydrate": 5.0,
+      "dietary_fibre": 0.0,
+      "protein": 13.0,
+      "total_fat": 7.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 40.0
+    }
+  },
+  "SP078": {
+    "serving": "1 can",
+    "size": 155.0,
+    "nutrients": {
+      "carbohydrate": 8.0,
+      "dietary_fibre": 0.5,
+      "protein": 22.0,
+      "total_fat": 14.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 80.0
+    }
+  },
+  "SP079": {
+    "serving": "1 can",
+    "size": 155.0,
+    "nutrients": {
+      "carbohydrate": 8.0,
+      "dietary_fibre": 0.5,
+      "protein": 22.0,
+      "total_fat": 13.0,
+      "saturated_fat": 3.5,
+      "cholesterol": 80.0
+    }
+  },
+  "SP080": {
+    "serving": "1 can",
+    "size": 185.0,
+    "nutrients": {
+      "carbohydrate": 0.0,
+      "dietary_fibre": 0.0,
+      "protein": 32.0,
+      "total_fat": 26.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 60.0
+    }
+  },
+  "SP081": {
+    "serving": "1 can",
+    "size": 185.0,
+    "nutrients": {
+      "carbohydrate": 0.0,
+      "dietary_fibre": 0.0,
+      "protein": 32.0,
+      "total_fat": 2.0,
+      "saturated_fat": 0.5,
+      "cholesterol": 60.0
+    }
+  },
+  "SP082": {
+    "serving": "1 can",
+    "size": 185.0,
+    "nutrients": {
+      "carbohydrate": 8.0,
+      "dietary_fibre": 0.5,
+      "protein": 28.0,
+      "total_fat": 20.0,
+      "saturated_fat": 3.0,
+      "cholesterol": 55.0
+    }
+  },
+  "SP083": {
+    "serving": "1 can",
+    "size": 230.0,
+    "nutrients": {
+      "carbohydrate": 40.0,
+      "dietary_fibre": 10.0,
+      "protein": 12.0,
+      "total_fat": 1.0,
+      "saturated_fat": 0.2,
+      "cholesterol": 0.0
+    }
+  },
+  "SP084": {
+    "serving": "1 can drained",
+    "size": 200.0,
+    "nutrients": {
+      "carbohydrate": 34.0,
+      "dietary_fibre": 4.0,
+      "protein": 5.0,
+      "total_fat": 2.0,
+      "saturated_fat": 0.3,
+      "cholesterol": 0.0
+    }
+  },
+  "SP085": {
+    "serving": "1/4 can",
+    "size": 100.0,
+    "nutrients": {
+      "carbohydrate": 3.0,
+      "dietary_fibre": 0.0,
+      "protein": 2.0,
+      "total_fat": 18.0,
+      "saturated_fat": 16.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP086": {
+    "serving": "1/4 pack",
+    "size": 62.0,
+    "nutrients": {
+      "carbohydrate": 2.0,
+      "dietary_fibre": 0.0,
+      "protein": 1.0,
+      "total_fat": 11.0,
+      "saturated_fat": 10.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP087": {
+    "serving": "1 can",
+    "size": 325.0,
+    "nutrients": {
+      "carbohydrate": 35.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP088": {
+    "serving": "1 can",
+    "size": 325.0,
+    "nutrients": {
+      "carbohydrate": 0.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP089": {
+    "serving": "1 can",
+    "size": 325.0,
+    "nutrients": {
+      "carbohydrate": 35.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP090": {
+    "serving": "1 bottle",
+    "size": 500.0,
+    "nutrients": {
+      "carbohydrate": 50.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP091": {
+    "serving": "1 can",
+    "size": 325.0,
+    "nutrients": {
+      "carbohydrate": 32.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP092": {
+    "serving": "1 bottle",
+    "size": 360.0,
+    "nutrients": {
+      "carbohydrate": 38.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP093": {
+    "serving": "1 bottle",
+    "size": 42.0,
+    "nutrients": {
+      "carbohydrate": 0.5,
+      "dietary_fibre": 0.0,
+      "protein": 4.5,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP096": {
+    "serving": "1 bottle",
+    "size": 420.0,
+    "nutrients": {
+      "carbohydrate": 37.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP097": {
+    "serving": "1 bottle",
+    "size": 420.0,
+    "nutrients": {
+      "carbohydrate": 35.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP098": {
+    "serving": "1 bottle",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 32.0,
+      "dietary_fibre": 0.0,
+      "protein": 2.0,
+      "total_fat": 7.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP099": {
+    "serving": "1 can",
+    "size": 180.0,
+    "nutrients": {
+      "carbohydrate": 17.0,
+      "dietary_fibre": 0.0,
+      "protein": 2.0,
+      "total_fat": 3.5,
+      "saturated_fat": 2.5,
+      "cholesterol": 5.0
+    }
+  },
+  "SP100": {
+    "serving": "1 can",
+    "size": 180.0,
+    "nutrients": {
+      "carbohydrate": 17.0,
+      "dietary_fibre": 0.0,
+      "protein": 1.5,
+      "total_fat": 3.0,
+      "saturated_fat": 2.5,
+      "cholesterol": 3.0
+    }
+  },
+  "SP101": {
+    "serving": "1 sachet",
+    "size": 17.5,
+    "nutrients": {
+      "carbohydrate": 13.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.5,
+      "total_fat": 2.5,
+      "saturated_fat": 2.5,
+      "cholesterol": 0.0
+    }
+  },
+  "SP102": {
+    "serving": "1 can",
+    "size": 180.0,
+    "nutrients": {
+      "carbohydrate": 22.0,
+      "dietary_fibre": 0.5,
+      "protein": 4.0,
+      "total_fat": 3.0,
+      "saturated_fat": 1.5,
+      "cholesterol": 5.0
+    }
+  },
+  "SP103": {
+    "serving": "1 pack",
+    "size": 180.0,
+    "nutrients": {
+      "carbohydrate": 22.0,
+      "dietary_fibre": 0.5,
+      "protein": 4.0,
+      "total_fat": 3.0,
+      "saturated_fat": 2.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP104": {
+    "serving": "1 bottle",
+    "size": 180.0,
+    "nutrients": {
+      "carbohydrate": 22.0,
+      "dietary_fibre": 0.0,
+      "protein": 3.0,
+      "total_fat": 0.5,
+      "saturated_fat": 0.3,
+      "cholesterol": 2.0
+    }
+  },
+  "SP105": {
+    "serving": "1 pack",
+    "size": 230.0,
+    "nutrients": {
+      "carbohydrate": 15.0,
+      "dietary_fibre": 1.5,
+      "protein": 6.0,
+      "total_fat": 6.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP106": {
+    "serving": "1 bottle",
+    "size": 300.0,
+    "nutrients": {
+      "carbohydrate": 22.0,
+      "dietary_fibre": 2.0,
+      "protein": 8.0,
+      "total_fat": 7.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP107": {
+    "serving": "1 bottle",
+    "size": 300.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 2.0,
+      "protein": 8.0,
+      "total_fat": 6.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP108": {
+    "serving": "1 pack",
+    "size": 250.0,
+    "nutrients": {
+      "carbohydrate": 18.0,
+      "dietary_fibre": 1.0,
+      "protein": 6.0,
+      "total_fat": 6.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP109": {
+    "serving": "1 pack",
+    "size": 225.0,
+    "nutrients": {
+      "carbohydrate": 11.0,
+      "dietary_fibre": 0.0,
+      "protein": 7.0,
+      "total_fat": 7.5,
+      "saturated_fat": 5.0,
+      "cholesterol": 25.0
+    }
+  },
+  "SP110": {
+    "serving": "1 pack",
+    "size": 225.0,
+    "nutrients": {
+      "carbohydrate": 27.0,
+      "dietary_fibre": 0.5,
+      "protein": 6.0,
+      "total_fat": 6.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 20.0
+    }
+  },
+  "SP111": {
+    "serving": "1 bottle",
+    "size": 200.0,
+    "nutrients": {
+      "carbohydrate": 10.0,
+      "dietary_fibre": 0.0,
+      "protein": 6.5,
+      "total_fat": 7.0,
+      "saturated_fat": 4.5,
+      "cholesterol": 20.0
+    }
+  },
+  "SP112": {
+    "serving": "1 bottle",
+    "size": 80.0,
+    "nutrients": {
+      "carbohydrate": 12.0,
+      "dietary_fibre": 0.0,
+      "protein": 1.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP113": {
+    "serving": "1 cup",
+    "size": 135.0,
+    "nutrients": {
+      "carbohydrate": 9.0,
+      "dietary_fibre": 0.0,
+      "protein": 6.0,
+      "total_fat": 5.0,
+      "saturated_fat": 3.5,
+      "cholesterol": 15.0
+    }
+  },
+  "SP114": {
+    "serving": "1 cup",
+    "size": 135.0,
+    "nutrients": {
+      "carbohydrate": 25.0,
+      "dietary_fibre": 0.0,
+      "protein": 5.0,
+      "total_fat": 3.0,
+      "saturated_fat": 2.0,
+      "cholesterol": 10.0
+    }
+  },
+  "SP115": {
+    "serving": "1 bottle",
+    "size": 420.0,
+    "nutrients": {
+      "carbohydrate": 28.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP116": {
+    "serving": "1 bottle",
+    "size": 150.0,
+    "nutrients": {
+      "carbohydrate": 25.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP117": {
+    "serving": "1 bottle",
+    "size": 150.0,
+    "nutrients": {
+      "carbohydrate": 25.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP118": {
+    "serving": "1 bottle",
+    "size": 150.0,
+    "nutrients": {
+      "carbohydrate": 24.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP119": {
+    "serving": "1 bottle",
+    "size": 140.0,
+    "nutrients": {
+      "carbohydrate": 16.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP120": {
+    "serving": "1 bottle",
+    "size": 320.0,
+    "nutrients": {
+      "carbohydrate": 32.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP121": {
+    "serving": "1 pack",
+    "size": 200.0,
+    "nutrients": {
+      "carbohydrate": 21.0,
+      "dietary_fibre": 0.5,
+      "protein": 1.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP122": {
+    "serving": "1 pack",
+    "size": 330.0,
+    "nutrients": {
+      "carbohydrate": 16.0,
+      "dietary_fibre": 0.0,
+      "protein": 1.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP123": {
+    "serving": "1 bottle",
+    "size": 600.0,
+    "nutrients": {
+      "carbohydrate": 0.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP124": {
+    "serving": "1 bottle",
+    "size": 280.0,
+    "nutrients": {
+      "carbohydrate": 28.0,
+      "dietary_fibre": 0.0,
+      "protein": 4.0,
+      "total_fat": 6.0,
+      "saturated_fat": 4.0,
+      "cholesterol": 10.0
+    }
+  },
+  "SP125": {
+    "serving": "1 cup",
+    "size": 35.0,
+    "nutrients": {
+      "carbohydrate": 26.0,
+      "dietary_fibre": 1.5,
+      "protein": 3.0,
+      "total_fat": 1.5,
+      "saturated_fat": 0.4,
+      "cholesterol": 0.0
+    }
+  },
+  "SP126": {
+    "serving": "1 cup cooked (dry 75g)",
+    "size": 75.0,
+    "nutrients": {
+      "carbohydrate": 60.0,
+      "dietary_fibre": 1.0,
+      "protein": 5.0,
+      "total_fat": 0.5,
+      "saturated_fat": 0.2,
+      "cholesterol": 0.0
+    }
+  },
+  "SP127": {
+    "serving": "dry 75g",
+    "size": 75.0,
+    "nutrients": {
+      "carbohydrate": 56.0,
+      "dietary_fibre": 3.0,
+      "protein": 6.0,
+      "total_fat": 2.0,
+      "saturated_fat": 0.4,
+      "cholesterol": 0.0
+    }
+  },
+  "SP128": {
+    "serving": "dry 75g",
+    "size": 75.0,
+    "nutrients": {
+      "carbohydrate": 55.0,
+      "dietary_fibre": 3.5,
+      "protein": 6.0,
+      "total_fat": 2.0,
+      "saturated_fat": 0.5,
+      "cholesterol": 0.0
+    }
+  },
+  "SP129": {
+    "serving": "dry 50g",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 41.0,
+      "dietary_fibre": 0.5,
+      "protein": 3.0,
+      "total_fat": 0.3,
+      "saturated_fat": 0.1,
+      "cholesterol": 0.0
+    }
+  },
+  "SP130": {
+    "serving": "dry 40g",
+    "size": 40.0,
+    "nutrients": {
+      "carbohydrate": 34.0,
+      "dietary_fibre": 0.5,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP131": {
+    "serving": "1 egg",
+    "size": 60.0,
+    "nutrients": {
+      "carbohydrate": 0.5,
+      "dietary_fibre": 0.0,
+      "protein": 7.0,
+      "total_fat": 5.0,
+      "saturated_fat": 1.6,
+      "cholesterol": 210.0
+    }
+  },
+  "SP132": {
+    "serving": "1 tube",
+    "size": 120.0,
+    "nutrients": {
+      "carbohydrate": 3.0,
+      "dietary_fibre": 0.0,
+      "protein": 8.0,
+      "total_fat": 5.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 100.0
+    }
+  },
+  "SP133": {
+    "serving": "1 pack",
+    "size": 200.0,
+    "nutrients": {
+      "carbohydrate": 4.0,
+      "dietary_fibre": 1.5,
+      "protein": 16.0,
+      "total_fat": 9.0,
+      "saturated_fat": 1.3,
+      "cholesterol": 0.0
+    }
+  },
+  "SP134": {
+    "serving": "1 tsp",
+    "size": 5.0,
+    "nutrients": {
+      "carbohydrate": 1.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.3,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP135": {
+    "serving": "1 tsp",
+    "size": 5.0,
+    "nutrients": {
+      "carbohydrate": 1.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.3,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP136": {
+    "serving": "1 tbsp",
+    "size": 15.0,
+    "nutrients": {
+      "carbohydrate": 1.0,
+      "dietary_fibre": 0.0,
+      "protein": 1.5,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP137": {
+    "serving": "1 tbsp",
+    "size": 15.0,
+    "nutrients": {
+      "carbohydrate": 1.0,
+      "dietary_fibre": 0.0,
+      "protein": 1.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP138": {
+    "serving": "1 tbsp",
+    "size": 18.0,
+    "nutrients": {
+      "carbohydrate": 5.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.5,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP139": {
+    "serving": "1 tbsp",
+    "size": 15.0,
+    "nutrients": {
+      "carbohydrate": 4.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP140": {
+    "serving": "1 tbsp",
+    "size": 20.0,
+    "nutrients": {
+      "carbohydrate": 11.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP141": {
+    "serving": "1 tbsp",
+    "size": 20.0,
+    "nutrients": {
+      "carbohydrate": 6.0,
+      "dietary_fibre": 0.5,
+      "protein": 0.5,
+      "total_fat": 6.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP142": {
+    "serving": "1 tbsp",
+    "size": 15.0,
+    "nutrients": {
+      "carbohydrate": 4.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP143": {
+    "serving": "1 tbsp",
+    "size": 14.0,
+    "nutrients": {
+      "carbohydrate": 0.5,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 11.0,
+      "saturated_fat": 1.7,
+      "cholesterol": 7.0
+    }
+  },
+  "SP144": {
+    "serving": "1 tbsp",
+    "size": 15.0,
+    "nutrients": {
+      "carbohydrate": 2.0,
+      "dietary_fibre": 1.0,
+      "protein": 0.5,
+      "total_fat": 0.5,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP145": {
+    "serving": "1 serving (25g)",
+    "size": 25.0,
+    "nutrients": {
+      "carbohydrate": 17.0,
+      "dietary_fibre": 1.0,
+      "protein": 2.5,
+      "total_fat": 2.0,
+      "saturated_fat": 1.2,
+      "cholesterol": 0.0
+    }
+  },
+  "SP146": {
+    "serving": "1 tsp",
+    "size": 4.0,
+    "nutrients": {
+      "carbohydrate": 2.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 1.5,
+      "saturated_fat": 1.4,
+      "cholesterol": 0.0
+    }
+  },
+  "SP147": {
+    "serving": "1 tbsp",
+    "size": 20.0,
+    "nutrients": {
+      "carbohydrate": 11.0,
+      "dietary_fibre": 0.0,
+      "protein": 1.0,
+      "total_fat": 2.0,
+      "saturated_fat": 1.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP148": {
+    "serving": "1 cone",
+    "size": 73.0,
+    "nutrients": {
+      "carbohydrate": 28.0,
+      "dietary_fibre": 1.0,
+      "protein": 3.0,
+      "total_fat": 12.0,
+      "saturated_fat": 8.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP149": {
+    "serving": "1 cup",
+    "size": 70.0,
+    "nutrients": {
+      "carbohydrate": 17.0,
+      "dietary_fibre": 0.5,
+      "protein": 1.0,
+      "total_fat": 6.0,
+      "saturated_fat": 5.0,
+      "cholesterol": 2.0
+    }
+  },
+  "SP150": {
+    "serving": "5 pcs",
+    "size": 15.0,
+    "nutrients": {
+      "carbohydrate": 15.0,
+      "dietary_fibre": 0.0,
+      "protein": 0.0,
+      "total_fat": 0.0,
+      "saturated_fat": 0.0,
+      "cholesterol": 0.0
+    }
+  },
+  "SP151": {
+    "serving": "1 bar",
+    "size": 35.0,
+    "nutrients": {
+      "carbohydrate": 22.0,
+      "dietary_fibre": 0.5,
+      "protein": 2.0,
+      "total_fat": 9.0,
+      "saturated_fat": 6.0,
+      "cholesterol": 3.0
+    }
+  },
+  "SP152": {
+    "serving": "1 bar",
+    "size": 40.0,
+    "nutrients": {
+      "carbohydrate": 23.0,
+      "dietary_fibre": 1.0,
+      "protein": 3.0,
+      "total_fat": 13.0,
+      "saturated_fat": 8.0,
+      "cholesterol": 5.0
+    }
+  },
+  "SP153": {
+    "serving": "1 pack",
+    "size": 4.0,
+    "nutrients": {
+      "carbohydrate": 1.0,
+      "dietary_fibre": 1.0,
+      "protein": 1.0,
+      "total_fat": 2.0,
+      "saturated_fat": 0.3,
+      "cholesterol": 0.0
+    }
+  },
+  "SP154": {
+    "serving": "1 pack",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 38.0,
+      "dietary_fibre": 3.0,
+      "protein": 1.5,
+      "total_fat": 0.5,
+      "saturated_fat": 0.1,
+      "cholesterol": 0.0
+    }
+  },
+  "SP155": {
+    "serving": "1 pack",
+    "size": 50.0,
+    "nutrients": {
+      "carbohydrate": 41.0,
+      "dietary_fibre": 1.5,
+      "protein": 1.0,
+      "total_fat": 0.5,
+      "saturated_fat": 0.1,
+      "cholesterol": 0.0
+    }
+  },
+  "SP156": {
+    "serving": "1 pack",
+    "size": 30.0,
+    "nutrients": {
+      "carbohydrate": 6.0,
+      "dietary_fibre": 3.5,
+      "protein": 6.0,
+      "total_fat": 15.0,
+      "saturated_fat": 1.2,
+      "cholesterol": 0.0
+    }
+  },
+  "SP157": {
+    "serving": "1 bar (2 pcs)",
+    "size": 42.0,
+    "nutrients": {
+      "carbohydrate": 29.0,
+      "dietary_fibre": 2.0,
+      "protein": 4.0,
+      "total_fat": 7.0,
+      "saturated_fat": 0.7,
+      "cholesterol": 0.0
+    }
+  },
+  "SP158": {
+    "serving": "1 serving",
+    "size": 40.0,
+    "nutrients": {
+      "carbohydrate": 27.0,
+      "dietary_fibre": 4.0,
+      "protein": 5.0,
+      "total_fat": 3.0,
+      "saturated_fat": 0.5,
+      "cholesterol": 0.0
+    }
+  },
+  "SP159": {
+    "serving": "1 serving",
+    "size": 30.0,
+    "nutrients": {
+      "carbohydrate": 26.0,
+      "dietary_fibre": 1.0,
+      "protein": 2.0,
+      "total_fat": 0.3,
+      "saturated_fat": 0.1,
+      "cholesterol": 0.0
+    }
+  },
+  "SP160": {
+    "serving": "1 serving",
+    "size": 30.0,
+    "nutrients": {
+      "carbohydrate": 24.0,
+      "dietary_fibre": 2.0,
+      "protein": 2.0,
+      "total_fat": 1.5,
+      "saturated_fat": 0.6,
+      "cholesterol": 0.0
+    }
+  }
 }
