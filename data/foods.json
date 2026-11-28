@@ -2011,7 +2011,10 @@
     "id": "SP087",
     "nameTh": "โค้ก",
     "nameEn": "Coca-Cola",
-    "aliases": [],
+    "aliases": [
+      "coca cola",
+      "coke"
+    ],
     "category": "Beverages",
     "family": "product-sp087",
     "serving": "1 can",
@@ -2027,8 +2030,7 @@
     "nameTh": "โค้ก ไม่มีน้ำตาล",
     "nameEn": "Coke Zero Sugar",
     "aliases": [
-      "coke",
-      "โค้ก"
+      "coke zero"
     ],
     "category": "Beverages",
     "family": "product-sp088",
