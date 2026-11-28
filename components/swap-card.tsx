@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { foodById, foods, mealTotals } from "../lib/catalogue";
-import { foodName, nutrientAmounts } from "../lib/i18n";
+import { foodName, nutrientAmounts, type Labels } from "../lib/i18n";
 import { useLanguage } from "./language";
 import { PRICE_CAP_PERCENT, rankSwaps } from "../lib/swaps";
 import type { MealItem } from "../lib/types";
@@ -17,7 +17,13 @@ function optionKey(swap: Swap) {
   return `${swap.original.id}:${swap.food.id}:${swap.servings}`;
 }
 
-export function SwapCard({ items }: { items: MealItem[] }) {
+type ScoreScope = "day" | "items";
+
+export function projectionLabel(labels: Labels, scope: ScoreScope) {
+  return scope === "items" ? labels.projectedItems : labels.projectedScore;
+}
+
+export function SwapCard({ items, scope = "day" }: { items: MealItem[]; scope?: ScoreScope }) {
   const { language, labels } = useLanguage();
   const [selected, setSelected] = useState<string | null>(null);
   const totals = mealTotals(items);
@@ -46,7 +52,7 @@ export function SwapCard({ items }: { items: MealItem[] }) {
         <button className="primary" aria-expanded={preview} onClick={() => setSelected(preview ? null : key)}>{preview ? labels.closePreview : labels.swapIt}</button>
         {preview && <div className="preview" role="status">
           <h3>{labels.swapPreview}</h3>
-          <p>{labels.projectedScore} · {swap.projected}/100</p>
+          <p>{projectionLabel(labels, scope)} · {swap.projected}/100</p>
           <p>{labels.estimatedReduction} · {nutrientAmounts(labels,
             Number(((swap.original.sodiumMg - swap.food.sodiumMg) * swap.servings).toFixed(2)),
             Number(((swap.original.sugarG - swap.food.sugarG) * swap.servings).toFixed(2)))}</p>

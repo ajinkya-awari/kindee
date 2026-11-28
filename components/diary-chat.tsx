@@ -24,7 +24,7 @@ function Answer({ turn, mode, confirmed, onReview }: Omit<ChatProps, "today"> & 
   const { language, labels } = useLanguage();
   const reply = replyForTurn(turn.id, turn.reply, confirmed);
   if (reply.kind === "help") return <p>{mode === "grocery" ? labels.groceryHelp : labels.chatHelp}</p>;
-  if (reply.kind === "swaps") return <SwapCard items={reply.items} />;
+  if (reply.kind === "swaps") return <SwapCard items={reply.items} scope="items" />;
   if (reply.kind === "score" || reply.kind === "today") {
     const totals = reply.kind === "today" ? reply.totals : mealTotals(reply.items);
     if (!totals) return <p>{labels.emptyDiary}</p>;

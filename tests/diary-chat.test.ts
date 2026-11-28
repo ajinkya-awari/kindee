@@ -45,3 +45,12 @@ test("Thai score questions resolve the previous meal or a named dish", () => {
   expect(chatReply("คะแนนมื้อนี้", "meal", "th", null, [tea])).toEqual({ kind: "score", items: [tea] });
   expect(chatReply("คะแนนของชาไทย", "meal", "th", null)).toEqual({ kind: "score", items: [tea] });
 });
+
+test("chat swap projections are labelled for the selected servings in both languages", async () => {
+  const { projectionLabel } = await import("../components/swap-card");
+  const { dictionary } = await import("../lib/i18n");
+  expect(projectionLabel(dictionary.en, "items")).toBe("Projected score for these servings");
+  expect(projectionLabel(dictionary.th, "items")).toBe("คะแนนตามจำนวนที่เลือกหากเปลี่ยนเมนู");
+  expect(projectionLabel(dictionary.en, "day")).toBe(dictionary.en.projectedScore);
+  expect(projectionLabel(dictionary.th, "day")).toBe(dictionary.th.projectedScore);
+});
