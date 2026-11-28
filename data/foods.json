@@ -318,7 +318,10 @@
     "id": "SP001",
     "nameTh": "มาม่า รสหมูสับ",
     "nameEn": "MAMA Instant Noodles Minced Pork",
-    "aliases": [],
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
     "category": "Instant noodles",
     "family": "mama-instant-noodle-soup",
     "serving": "1 pack",
@@ -334,7 +337,10 @@
     "id": "SP002",
     "nameTh": "มาม่า ต้มยำกุ้ง",
     "nameEn": "MAMA Tom Yum Shrimp",
-    "aliases": [],
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
     "category": "Instant noodles",
     "family": "mama-instant-noodle-soup",
     "serving": "1 pack",
@@ -350,7 +356,10 @@
     "id": "SP003",
     "nameTh": "มาม่า ต้มยำกุ้งน้ำข้น",
     "nameEn": "MAMA Creamy Tom Yum",
-    "aliases": [],
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
     "category": "Instant noodles",
     "family": "mama-instant-noodle-soup",
     "serving": "1 pack",
@@ -366,7 +375,10 @@
     "id": "SP004",
     "nameTh": "มาม่า หมูน้ำตก",
     "nameEn": "MAMA Moo Nam Tok",
-    "aliases": [],
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
     "category": "Instant noodles",
     "family": "SP004",
     "serving": "1 pack",
@@ -382,7 +394,10 @@
     "id": "SP005",
     "nameTh": "มาม่า ผัดขี้เมา",
     "nameEn": "MAMA Pad Kee Mao (dry)",
-    "aliases": [],
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
     "category": "Instant noodles",
     "family": "SP005",
     "serving": "1 pack",
@@ -432,7 +447,10 @@
     "id": "SP094",
     "nameTh": "โออิชิ กรีนที น้ำผึ้งมะนาว",
     "nameEn": "Oishi Green Tea Honey Lemon",
-    "aliases": [],
+    "aliases": [
+      "oishi",
+      "โออิชิ"
+    ],
     "category": "Beverages",
     "family": "oishi-bottled-green-tea",
     "serving": "1 bottle",
@@ -447,7 +465,10 @@
     "id": "SP095",
     "nameTh": "โออิชิ กรีนที ไม่มีน้ำตาล",
     "nameEn": "Oishi Green Tea Unsweetened",
-    "aliases": [],
+    "aliases": [
+      "oishi",
+      "โออิชิ"
+    ],
     "category": "Beverages",
     "family": "oishi-bottled-green-tea",
     "serving": "1 bottle",
@@ -491,5 +512,2790 @@
     "sugarG": 16,
     "kcal": 194,
     "source": "Price: Sale Here listing dated 7 Sep 2026 (฿110, 16 oz). Sugar estimate: proportional estimate (40% of 40 g). Sodium estimate from TH005; energy estimated using its non-sugar calories plus 4 kcal/g sugar. See docs/kindee/EVIDENCE.md §§1–2."
+  },
+  {
+    "id": "SP006",
+    "nameTh": "มาม่า ต้มโคล้ง",
+    "nameEn": "MAMA Tom Klong",
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp006",
+    "serving": "1 pack",
+    "servingSize": 55.0,
+    "priceSatang": 700,
+    "sodiumMg": 1200.0,
+    "sugarG": 3.0,
+    "kcal": 250.0,
+    "source": "products.csv SP006 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP007",
+    "nameTh": "มาม่า รสเป็ดพะโล้",
+    "nameEn": "MAMA Duck Palo",
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp007",
+    "serving": "1 pack",
+    "servingSize": 55.0,
+    "priceSatang": 700,
+    "sodiumMg": 1100.0,
+    "sugarG": 3.0,
+    "kcal": 250.0,
+    "source": "products.csv SP007 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP008",
+    "nameTh": "มาม่า OK ฮอตแอนด์สไปซี่",
+    "nameEn": "MAMA OK Hot & Spicy",
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp008",
+    "serving": "1 pack",
+    "servingSize": 85.0,
+    "priceSatang": 1500,
+    "sodiumMg": 1400.0,
+    "sugarG": 8.0,
+    "kcal": 400.0,
+    "source": "products.csv SP008 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP009",
+    "nameTh": "มาม่า เส้นจันท์",
+    "nameEn": "MAMA Rice Vermicelli Clear Soup",
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp009",
+    "serving": "1 pack",
+    "servingSize": 55.0,
+    "priceSatang": 800,
+    "sodiumMg": 1000.0,
+    "sugarG": 1.0,
+    "kcal": 200.0,
+    "source": "products.csv SP009 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP010",
+    "nameTh": "ไวไว รสหมูสับต้มยำ",
+    "nameEn": "Wai Wai Minced Pork Tom Yum",
+    "aliases": [
+      "wai",
+      "ไวไว"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp010",
+    "serving": "1 pack",
+    "servingSize": 60.0,
+    "priceSatang": 700,
+    "sodiumMg": 1200.0,
+    "sugarG": 3.0,
+    "kcal": 270.0,
+    "source": "products.csv SP010 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP011",
+    "nameTh": "ไวไว ควิก รสต้มยำ",
+    "nameEn": "Wai Wai Quick Tom Yum",
+    "aliases": [
+      "wai",
+      "ไวไว"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp011",
+    "serving": "1 pack",
+    "servingSize": 60.0,
+    "priceSatang": 700,
+    "sodiumMg": 1150.0,
+    "sugarG": 3.0,
+    "kcal": 270.0,
+    "source": "products.csv SP011 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP012",
+    "nameTh": "ยำยำ รสต้มยำกุ้ง",
+    "nameEn": "YumYum Tom Yum Shrimp",
+    "aliases": [
+      "yumyum",
+      "ยำยำ"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp012",
+    "serving": "1 pack",
+    "servingSize": 63.0,
+    "priceSatang": 700,
+    "sodiumMg": 1250.0,
+    "sugarG": 3.0,
+    "kcal": 290.0,
+    "source": "products.csv SP012 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP013",
+    "nameTh": "ยำยำ จัมโบ้ หมูสับ",
+    "nameEn": "YumYum Jumbo Minced Pork",
+    "aliases": [
+      "yumyum",
+      "ยำยำ"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp013",
+    "serving": "1 pack",
+    "servingSize": 67.0,
+    "priceSatang": 900,
+    "sodiumMg": 1300.0,
+    "sugarG": 3.0,
+    "kcal": 310.0,
+    "source": "products.csv SP013 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP014",
+    "nameTh": "นิสชิน คัพ ต้มยำกุ้ง",
+    "nameEn": "Nissin Cup Noodles Tom Yum",
+    "aliases": [
+      "nissin",
+      "นิสชิน"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp014",
+    "serving": "1 cup",
+    "servingSize": 60.0,
+    "priceSatang": 1500,
+    "sodiumMg": 1300.0,
+    "sugarG": 3.0,
+    "kcal": 270.0,
+    "source": "products.csv SP014 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP015",
+    "nameTh": "มาม่า คัพ หมูสับ",
+    "nameEn": "MAMA Cup Minced Pork",
+    "aliases": [
+      "mama",
+      "มาม่า"
+    ],
+    "category": "Instant noodles",
+    "family": "product-sp015",
+    "serving": "1 cup",
+    "servingSize": 60.0,
+    "priceSatang": 1300,
+    "sodiumMg": 1200.0,
+    "sugarG": 3.0,
+    "kcal": 270.0,
+    "source": "products.csv SP015 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP016",
+    "nameTh": "ซื่อสัตย์ โจ๊กคัพ รสหมู",
+    "nameEn": "Jok Cup Instant Rice Porridge Pork",
+    "aliases": [
+      "jok",
+      "ซื่อสัตย์"
+    ],
+    "category": "Instant porridge",
+    "family": "product-sp016",
+    "serving": "1 cup",
+    "servingSize": 35.0,
+    "priceSatang": 1500,
+    "sodiumMg": 900.0,
+    "sugarG": 1.0,
+    "kcal": 130.0,
+    "source": "products.csv SP016 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP017",
+    "nameTh": "คนอร์ โจ๊กซอง รสหมู",
+    "nameEn": "Knorr Instant Jok Pork",
+    "aliases": [
+      "knorr",
+      "คนอร์"
+    ],
+    "category": "Instant porridge",
+    "family": "product-sp017",
+    "serving": "1 sachet",
+    "servingSize": 35.0,
+    "priceSatang": 1000,
+    "sodiumMg": 950.0,
+    "sugarG": 1.0,
+    "kcal": 130.0,
+    "source": "products.csv SP017 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP018",
+    "nameTh": "เลย์ รสคลาสสิก",
+    "nameEn": "Lay's Classic",
+    "aliases": [
+      "lay's",
+      "lays",
+      "lays classic",
+      "เลย์"
+    ],
+    "category": "Snacks",
+    "family": "product-sp018",
+    "serving": "1 bag",
+    "servingSize": 50.0,
+    "priceSatang": 2000,
+    "sodiumMg": 250.0,
+    "sugarG": 0.5,
+    "kcal": 270.0,
+    "source": "products.csv SP018 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP019",
+    "nameTh": "เลย์ รสโนริสาหร่าย",
+    "nameEn": "Lay's Nori Seaweed",
+    "aliases": [
+      "lay's",
+      "lays",
+      "lays nori seaweed",
+      "เลย์"
+    ],
+    "category": "Snacks",
+    "family": "product-sp019",
+    "serving": "1 bag",
+    "servingSize": 50.0,
+    "priceSatang": 2000,
+    "sodiumMg": 330.0,
+    "sugarG": 2.0,
+    "kcal": 270.0,
+    "source": "products.csv SP019 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP020",
+    "nameTh": "เลย์ รสต้มยำกุ้ง",
+    "nameEn": "Lay's Tom Yum Kung",
+    "aliases": [
+      "lay's",
+      "lays",
+      "lays tom yum kung",
+      "เลย์"
+    ],
+    "category": "Snacks",
+    "family": "product-sp020",
+    "serving": "1 bag",
+    "servingSize": 50.0,
+    "priceSatang": 2000,
+    "sodiumMg": 350.0,
+    "sugarG": 2.0,
+    "kcal": 270.0,
+    "source": "products.csv SP020 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP021",
+    "nameTh": "เลย์ สแต็คซ์ ซาวครีม",
+    "nameEn": "Lay's Stax Sour Cream & Onion",
+    "aliases": [
+      "lay's",
+      "lays",
+      "lays stax sour cream & onion",
+      "เลย์"
+    ],
+    "category": "Snacks",
+    "family": "product-sp021",
+    "serving": "1 can",
+    "servingSize": 100.0,
+    "priceSatang": 4500,
+    "sodiumMg": 550.0,
+    "sugarG": 3.0,
+    "kcal": 530.0,
+    "source": "products.csv SP021 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP022",
+    "nameTh": "ปาปริก้า โปเต้",
+    "nameEn": "Pote Potato Snack",
+    "aliases": [
+      "pote",
+      "ปาปริก้า"
+    ],
+    "category": "Snacks",
+    "family": "product-sp022",
+    "serving": "1 bag",
+    "servingSize": 50.0,
+    "priceSatang": 2000,
+    "sodiumMg": 380.0,
+    "sugarG": 3.0,
+    "kcal": 260.0,
+    "source": "products.csv SP022 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP023",
+    "nameTh": "ทาโร่ ปลาเส้น",
+    "nameEn": "Taro Fish Snack",
+    "aliases": [
+      "taro",
+      "ทาโร่"
+    ],
+    "category": "Snacks",
+    "family": "product-sp023",
+    "serving": "1 pack",
+    "servingSize": 25.0,
+    "priceSatang": 2000,
+    "sodiumMg": 450.0,
+    "sugarG": 4.0,
+    "kcal": 80.0,
+    "source": "products.csv SP023 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP024",
+    "nameTh": "เถ้าแก่น้อย สาหร่ายทอด",
+    "nameEn": "Tao Kae Noi Crispy Seaweed Original",
+    "aliases": [
+      "tao",
+      "เถ้าแก่น้อย"
+    ],
+    "category": "Snacks",
+    "family": "product-sp024",
+    "serving": "1 pack",
+    "servingSize": 32.0,
+    "priceSatang": 3500,
+    "sodiumMg": 450.0,
+    "sugarG": 4.0,
+    "kcal": 170.0,
+    "source": "products.csv SP024 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP025",
+    "nameTh": "เถ้าแก่น้อย บิ๊กโรล",
+    "nameEn": "Tao Kae Noi Big Roll",
+    "aliases": [
+      "tao",
+      "เถ้าแก่น้อย"
+    ],
+    "category": "Snacks",
+    "family": "product-sp025",
+    "serving": "1 pack",
+    "servingSize": 3.6,
+    "priceSatang": 1000,
+    "sodiumMg": 120.0,
+    "sugarG": 1.0,
+    "kcal": 15.0,
+    "source": "products.csv SP025 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP026",
+    "nameTh": "โก๋แก่ ถั่วลิสง กะทิ",
+    "nameEn": "Koh Kae Peanuts Coconut Cream",
+    "aliases": [
+      "koh",
+      "โก๋แก่"
+    ],
+    "category": "Snacks",
+    "family": "product-sp026",
+    "serving": "1 pack",
+    "servingSize": 40.0,
+    "priceSatang": 1500,
+    "sodiumMg": 110.0,
+    "sugarG": 4.0,
+    "kcal": 230.0,
+    "source": "products.csv SP026 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP027",
+    "nameTh": "โก๋แก่ ถั่วลิสง รสบาร์บีคิว",
+    "nameEn": "Koh Kae Peanuts BBQ",
+    "aliases": [
+      "koh",
+      "โก๋แก่"
+    ],
+    "category": "Snacks",
+    "family": "product-sp027",
+    "serving": "1 pack",
+    "servingSize": 40.0,
+    "priceSatang": 1500,
+    "sodiumMg": 200.0,
+    "sugarG": 3.0,
+    "kcal": 230.0,
+    "source": "products.csv SP027 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP028",
+    "nameTh": "ปาร์ตี้ ข้าวเกรียบกุ้ง",
+    "nameEn": "Party Prawn Crackers",
+    "aliases": [
+      "party",
+      "ปาร์ตี้"
+    ],
+    "category": "Snacks",
+    "family": "product-sp028",
+    "serving": "1 bag",
+    "servingSize": 56.0,
+    "priceSatang": 2000,
+    "sodiumMg": 450.0,
+    "sugarG": 3.0,
+    "kcal": 290.0,
+    "source": "products.csv SP028 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP029",
+    "nameTh": "ฮานามิ ข้าวเกรียบกุ้ง",
+    "nameEn": "Hanami Prawn Crackers",
+    "aliases": [
+      "hanami",
+      "ฮานามิ"
+    ],
+    "category": "Snacks",
+    "family": "product-sp029",
+    "serving": "1 bag",
+    "servingSize": 40.0,
+    "priceSatang": 2000,
+    "sodiumMg": 350.0,
+    "sugarG": 3.0,
+    "kcal": 210.0,
+    "source": "products.csv SP029 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP030",
+    "nameTh": "ตะวัน ข้าวเกรียบ",
+    "nameEn": "Tawan Cassava Crackers",
+    "aliases": [
+      "tawan",
+      "ตะวัน"
+    ],
+    "category": "Snacks",
+    "family": "product-sp030",
+    "serving": "1 bag",
+    "servingSize": 60.0,
+    "priceSatang": 2000,
+    "sodiumMg": 400.0,
+    "sugarG": 3.0,
+    "kcal": 300.0,
+    "source": "products.csv SP030 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP031",
+    "nameTh": "โดริโทส นาโชชีส",
+    "nameEn": "Doritos Nacho Cheese",
+    "aliases": [
+      "doritos",
+      "โดริโทส"
+    ],
+    "category": "Snacks",
+    "family": "product-sp031",
+    "serving": "1 bag",
+    "servingSize": 50.0,
+    "priceSatang": 2500,
+    "sodiumMg": 320.0,
+    "sugarG": 1.0,
+    "kcal": 250.0,
+    "source": "products.csv SP031 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP032",
+    "nameTh": "เบนโตะ หมึกรสเผ็ด",
+    "nameEn": "Bento Squid Snack Spicy",
+    "aliases": [
+      "bento",
+      "เบนโตะ"
+    ],
+    "category": "Snacks",
+    "family": "product-sp032",
+    "serving": "1 pack",
+    "servingSize": 20.0,
+    "priceSatang": 2000,
+    "sodiumMg": 550.0,
+    "sugarG": 5.0,
+    "kcal": 70.0,
+    "source": "products.csv SP032 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP033",
+    "nameTh": "ซันสแนค เมล็ดทานตะวัน",
+    "nameEn": "Sunsnack Sunflower Seeds",
+    "aliases": [
+      "sunsnack",
+      "ซันสแนค"
+    ],
+    "category": "Snacks",
+    "family": "product-sp033",
+    "serving": "1 pack",
+    "servingSize": 30.0,
+    "priceSatang": 1500,
+    "sodiumMg": 120.0,
+    "sugarG": 1.0,
+    "kcal": 170.0,
+    "source": "products.csv SP033 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP034",
+    "nameTh": "แจ็กซ์ มันฝรั่งแท่ง",
+    "nameEn": "Jaxx Potato Sticks",
+    "aliases": [
+      "jaxx",
+      "แจ็กซ์"
+    ],
+    "category": "Snacks",
+    "family": "product-sp034",
+    "serving": "1 pack",
+    "servingSize": 55.0,
+    "priceSatang": 2000,
+    "sodiumMg": 350.0,
+    "sugarG": 2.0,
+    "kcal": 290.0,
+    "source": "products.csv SP034 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP035",
+    "nameTh": "ข้าวโพดอบกรอบ ปาปริก้า",
+    "nameEn": "Corn snack (puffed)",
+    "aliases": [
+      "corn",
+      "corn snack",
+      "ข้าวโพดอบกรอบ"
+    ],
+    "category": "Snacks",
+    "family": "product-sp035",
+    "serving": "1 bag",
+    "servingSize": 50.0,
+    "priceSatang": 1000,
+    "sodiumMg": 350.0,
+    "sugarG": 4.0,
+    "kcal": 260.0,
+    "source": "products.csv SP035 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP036",
+    "nameTh": "ทวิสตี้",
+    "nameEn": "Twisties Cheese",
+    "aliases": [
+      "twisties"
+    ],
+    "category": "Snacks",
+    "family": "product-sp036",
+    "serving": "1 bag",
+    "servingSize": 60.0,
+    "priceSatang": 2000,
+    "sodiumMg": 480.0,
+    "sugarG": 3.0,
+    "kcal": 310.0,
+    "source": "products.csv SP036 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP037",
+    "nameTh": "โอรีโอ",
+    "nameEn": "Oreo Original",
+    "aliases": [
+      "oreo"
+    ],
+    "category": "Biscuits",
+    "family": "product-sp037",
+    "serving": "1 pack (9 pcs)",
+    "servingSize": 133.0,
+    "priceSatang": 2500,
+    "sodiumMg": 560.0,
+    "sugarG": 50.0,
+    "kcal": 640.0,
+    "source": "products.csv SP037 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP038",
+    "nameTh": "ยูเอฟซี แครกเกอร์",
+    "nameEn": "Hup Seng Cream Crackers",
+    "aliases": [
+      "hup",
+      "ยูเอฟซี"
+    ],
+    "category": "Biscuits",
+    "family": "product-sp038",
+    "serving": "1 pack",
+    "servingSize": 31.0,
+    "priceSatang": 1000,
+    "sodiumMg": 210.0,
+    "sugarG": 1.0,
+    "kcal": 140.0,
+    "source": "products.csv SP038 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP039",
+    "nameTh": "ฟันโอ",
+    "nameEn": "Fun-O Vanilla Cream Sandwich",
+    "aliases": [
+      "fun-o"
+    ],
+    "category": "Biscuits",
+    "family": "product-sp039",
+    "serving": "1 pack",
+    "servingSize": 90.0,
+    "priceSatang": 2000,
+    "sodiumMg": 300.0,
+    "sugarG": 30.0,
+    "kcal": 430.0,
+    "source": "products.csv SP039 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP040",
+    "nameTh": "ป๊อกกี้ ช็อกโกแลต",
+    "nameEn": "Pocky Chocolate",
+    "aliases": [
+      "pocky",
+      "ป๊อกกี้"
+    ],
+    "category": "Biscuits",
+    "family": "product-sp040",
+    "serving": "1 box",
+    "servingSize": 43.0,
+    "priceSatang": 2500,
+    "sodiumMg": 90.0,
+    "sugarG": 13.0,
+    "kcal": 220.0,
+    "source": "products.csv SP040 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP041",
+    "nameTh": "แครกเกอร์ ไรซ์",
+    "nameEn": "Rice Crackers (Want Want)",
+    "aliases": [
+      "rice",
+      "rice crackers",
+      "แครกเกอร์"
+    ],
+    "category": "Biscuits",
+    "family": "product-sp041",
+    "serving": "1 pack",
+    "servingSize": 56.0,
+    "priceSatang": 2500,
+    "sodiumMg": 280.0,
+    "sugarG": 6.0,
+    "kcal": 250.0,
+    "source": "products.csv SP041 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP042",
+    "nameTh": "เวเฟอร์ ทิวลี่",
+    "nameEn": "Tivoli Wafer Chocolate",
+    "aliases": [
+      "tivoli",
+      "เวเฟอร์"
+    ],
+    "category": "Biscuits",
+    "family": "product-sp042",
+    "serving": "1 pack",
+    "servingSize": 30.0,
+    "priceSatang": 1000,
+    "sodiumMg": 30.0,
+    "sugarG": 10.0,
+    "kcal": 160.0,
+    "source": "products.csv SP042 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP043",
+    "nameTh": "บิสชิน",
+    "nameEn": "Bissin Biscuits",
+    "aliases": [
+      "bissin"
+    ],
+    "category": "Biscuits",
+    "family": "product-sp043",
+    "serving": "1 pack",
+    "servingSize": 50.0,
+    "priceSatang": 1000,
+    "sodiumMg": 180.0,
+    "sugarG": 12.0,
+    "kcal": 240.0,
+    "source": "products.csv SP043 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP044",
+    "nameTh": "ปาปาบิสกิต",
+    "nameEn": "Malkist Crackers Sugar",
+    "aliases": [
+      "malkist"
+    ],
+    "category": "Biscuits",
+    "family": "product-sp044",
+    "serving": "1 pack",
+    "servingSize": 30.0,
+    "priceSatang": 1000,
+    "sodiumMg": 120.0,
+    "sugarG": 6.0,
+    "kcal": 140.0,
+    "source": "products.csv SP044 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP045",
+    "nameTh": "โกลเด้น ฟรายส์",
+    "nameEn": "Lexus Cream Crackers",
+    "aliases": [
+      "lexus",
+      "โกลเด้น"
+    ],
+    "category": "Biscuits",
+    "family": "product-sp045",
+    "serving": "1 pack",
+    "servingSize": 30.0,
+    "priceSatang": 1000,
+    "sodiumMg": 200.0,
+    "sugarG": 2.0,
+    "kcal": 140.0,
+    "source": "products.csv SP045 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP046",
+    "nameTh": "ขนมปังฟาร์มเฮ้าส์ แซนวิช",
+    "nameEn": "Farmhouse Sandwich Bread",
+    "aliases": [
+      "farmhouse",
+      "ขนมปังฟาร์มเฮ้าส์"
+    ],
+    "category": "Bakery",
+    "family": "product-sp046",
+    "serving": "2 slices",
+    "servingSize": 50.0,
+    "priceSatang": 800,
+    "sodiumMg": 220.0,
+    "sugarG": 3.0,
+    "kcal": 130.0,
+    "source": "products.csv SP046 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP047",
+    "nameTh": "ฟาร์มเฮ้าส์ โฮลวีท",
+    "nameEn": "Farmhouse Whole Wheat Bread",
+    "aliases": [
+      "farmhouse",
+      "ฟาร์มเฮ้าส์"
+    ],
+    "category": "Bakery",
+    "family": "product-sp047",
+    "serving": "2 slices",
+    "servingSize": 50.0,
+    "priceSatang": 900,
+    "sodiumMg": 220.0,
+    "sugarG": 3.0,
+    "kcal": 120.0,
+    "source": "products.csv SP047 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP048",
+    "nameTh": "ฟาร์มเฮ้าส์ ขนมปังไส้สังขยา",
+    "nameEn": "Farmhouse Pandan Custard Bun",
+    "aliases": [
+      "farmhouse",
+      "ฟาร์มเฮ้าส์"
+    ],
+    "category": "Bakery",
+    "family": "product-sp048",
+    "serving": "1 bun",
+    "servingSize": 60.0,
+    "priceSatang": 1500,
+    "sodiumMg": 170.0,
+    "sugarG": 14.0,
+    "kcal": 210.0,
+    "source": "products.csv SP048 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP049",
+    "nameTh": "ฟาร์มเฮ้าส์ ขนมปังไส้หมูหยอง",
+    "nameEn": "Farmhouse Pork Floss Bun",
+    "aliases": [
+      "farmhouse",
+      "ฟาร์มเฮ้าส์"
+    ],
+    "category": "Bakery",
+    "family": "product-sp049",
+    "serving": "1 bun",
+    "servingSize": 65.0,
+    "priceSatang": 1700,
+    "sodiumMg": 450.0,
+    "sugarG": 9.0,
+    "kcal": 240.0,
+    "source": "products.csv SP049 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP050",
+    "nameTh": "เซเว่น แซนวิชทูน่า",
+    "nameEn": "7-Eleven Tuna Mayo Sandwich",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp050",
+    "serving": "1 pack",
+    "servingSize": 100.0,
+    "priceSatang": 3000,
+    "sodiumMg": 500.0,
+    "sugarG": 4.0,
+    "kcal": 270.0,
+    "source": "products.csv SP050 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP051",
+    "nameTh": "เซเว่น แซนวิชแฮมชีส",
+    "nameEn": "7-Eleven Ham & Cheese Sandwich",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp051",
+    "serving": "1 pack",
+    "servingSize": 100.0,
+    "priceSatang": 3000,
+    "sodiumMg": 700.0,
+    "sugarG": 5.0,
+    "kcal": 280.0,
+    "source": "products.csv SP051 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP052",
+    "nameTh": "เซเว่น ข้าวกะเพราไก่ไข่ดาว",
+    "nameEn": "7-Eleven Frozen Kra Pao Chicken Rice",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp052",
+    "serving": "1 box",
+    "servingSize": 250.0,
+    "priceSatang": 4900,
+    "sodiumMg": 1100.0,
+    "sugarG": 5.0,
+    "kcal": 430.0,
+    "source": "products.csv SP052 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP053",
+    "nameTh": "เซเว่น ข้าวผัดกุ้ง",
+    "nameEn": "7-Eleven Frozen Shrimp Fried Rice",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp053",
+    "serving": "1 box",
+    "servingSize": 250.0,
+    "priceSatang": 4900,
+    "sodiumMg": 950.0,
+    "sugarG": 3.0,
+    "kcal": 420.0,
+    "source": "products.csv SP053 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP054",
+    "nameTh": "เซเว่น ข้าวหมูกระเทียม",
+    "nameEn": "7-Eleven Frozen Garlic Pork Rice",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp054",
+    "serving": "1 box",
+    "servingSize": 220.0,
+    "priceSatang": 4500,
+    "sodiumMg": 900.0,
+    "sugarG": 5.0,
+    "kcal": 440.0,
+    "source": "products.csv SP054 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP055",
+    "nameTh": "เซเว่น ข้าวผัดพริกแกงไก่",
+    "nameEn": "7-Eleven Frozen Chicken Prik Gaeng Rice",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp055",
+    "serving": "1 box",
+    "servingSize": 250.0,
+    "priceSatang": 4500,
+    "sodiumMg": 1050.0,
+    "sugarG": 6.0,
+    "kcal": 420.0,
+    "source": "products.csv SP055 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP056",
+    "nameTh": "เซเว่น ข้าวไข่เจียวหมูสับ",
+    "nameEn": "7-Eleven Frozen Minced Pork Omelette Rice",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp056",
+    "serving": "1 box",
+    "servingSize": 220.0,
+    "priceSatang": 3900,
+    "sodiumMg": 800.0,
+    "sugarG": 2.0,
+    "kcal": 450.0,
+    "source": "products.csv SP056 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP057",
+    "nameTh": "เซเว่น ผัดไทยกุ้งสด",
+    "nameEn": "7-Eleven Frozen Pad Thai Shrimp",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp057",
+    "serving": "1 box",
+    "servingSize": 240.0,
+    "priceSatang": 4900,
+    "sodiumMg": 1000.0,
+    "sugarG": 18.0,
+    "kcal": 450.0,
+    "source": "products.csv SP057 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP058",
+    "nameTh": "เซเว่น สปาเก็ตตี้ขี้เมา",
+    "nameEn": "7-Eleven Spaghetti Kee Mao",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp058",
+    "serving": "1 box",
+    "servingSize": 250.0,
+    "priceSatang": 4900,
+    "sodiumMg": 1150.0,
+    "sugarG": 7.0,
+    "kcal": 440.0,
+    "source": "products.csv SP058 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP059",
+    "nameTh": "เซเว่น ข้าวต้มหมู",
+    "nameEn": "7-Eleven Rice Porridge with Pork",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp059",
+    "serving": "1 cup",
+    "servingSize": 300.0,
+    "priceSatang": 3500,
+    "sodiumMg": 850.0,
+    "sugarG": 1.0,
+    "kcal": 200.0,
+    "source": "products.csv SP059 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP060",
+    "nameTh": "เซเว่น ซาลาเปาหมูสับ",
+    "nameEn": "7-Eleven Steamed Bun Minced Pork",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp060",
+    "serving": "1 bun",
+    "servingSize": 80.0,
+    "priceSatang": 2000,
+    "sodiumMg": 350.0,
+    "sugarG": 8.0,
+    "kcal": 210.0,
+    "source": "products.csv SP060 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP061",
+    "nameTh": "เซเว่น ซาลาเปาหมูแดง",
+    "nameEn": "7-Eleven Steamed Bun BBQ Pork",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp061",
+    "serving": "1 bun",
+    "servingSize": 80.0,
+    "priceSatang": 2000,
+    "sodiumMg": 330.0,
+    "sugarG": 12.0,
+    "kcal": 220.0,
+    "source": "products.csv SP061 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP062",
+    "nameTh": "เซเว่น ซาลาเปาครีม",
+    "nameEn": "7-Eleven Steamed Bun Custard",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp062",
+    "serving": "1 bun",
+    "servingSize": 70.0,
+    "priceSatang": 1500,
+    "sodiumMg": 80.0,
+    "sugarG": 15.0,
+    "kcal": 200.0,
+    "source": "products.csv SP062 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP063",
+    "nameTh": "เซเว่น ไส้กรอกหมูจัมโบ้",
+    "nameEn": "7-Eleven Jumbo Pork Sausage",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp063",
+    "serving": "1 piece",
+    "servingSize": 70.0,
+    "priceSatang": 2500,
+    "sodiumMg": 650.0,
+    "sugarG": 2.0,
+    "kcal": 200.0,
+    "source": "products.csv SP063 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP064",
+    "nameTh": "เซเว่น ไก่ทอดคาราเกะ",
+    "nameEn": "7-Eleven Chicken Karaage",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp064",
+    "serving": "1 pack",
+    "servingSize": 100.0,
+    "priceSatang": 3500,
+    "sodiumMg": 650.0,
+    "sugarG": 1.0,
+    "kcal": 260.0,
+    "source": "products.csv SP064 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP065",
+    "nameTh": "เซเว่น เกี๊ยวซ่า",
+    "nameEn": "7-Eleven Gyoza (frozen)",
+    "aliases": [
+      "7-eleven",
+      "7-eleven gyoza",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp065",
+    "serving": "5 pcs",
+    "servingSize": 100.0,
+    "priceSatang": 3500,
+    "sodiumMg": 600.0,
+    "sugarG": 3.0,
+    "kcal": 220.0,
+    "source": "products.csv SP065 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP066",
+    "nameTh": "เซเว่น ข้าวปั้นทูน่า",
+    "nameEn": "7-Eleven Onigiri Tuna Mayo",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp066",
+    "serving": "1 piece",
+    "servingSize": 110.0,
+    "priceSatang": 2500,
+    "sodiumMg": 450.0,
+    "sugarG": 2.0,
+    "kcal": 210.0,
+    "source": "products.csv SP066 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP067",
+    "nameTh": "เซเว่น ข้าวเหนียวหมูทอด",
+    "nameEn": "7-Eleven Sticky Rice & Fried Pork",
+    "aliases": [
+      "7-eleven",
+      "เซเว่น"
+    ],
+    "category": "Ready-to-eat",
+    "family": "product-sp067",
+    "serving": "1 pack",
+    "servingSize": 150.0,
+    "priceSatang": 3000,
+    "sodiumMg": 650.0,
+    "sugarG": 8.0,
+    "kcal": 420.0,
+    "source": "products.csv SP067 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP068",
+    "nameTh": "ซีพี เกี๊ยวกุ้ง",
+    "nameEn": "CP Shrimp Wonton (frozen)",
+    "aliases": [
+      "cp",
+      "cp shrimp wonton",
+      "ซีพี"
+    ],
+    "category": "Frozen",
+    "family": "product-sp068",
+    "serving": "1 pack",
+    "servingSize": 150.0,
+    "priceSatang": 4500,
+    "sodiumMg": 700.0,
+    "sugarG": 3.0,
+    "kcal": 260.0,
+    "source": "products.csv SP068 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP069",
+    "nameTh": "ซีพี ไก่ป๊อป",
+    "nameEn": "CP Chicken Pop (frozen)",
+    "aliases": [
+      "cp",
+      "cp chicken pop",
+      "ซีพี"
+    ],
+    "category": "Frozen",
+    "family": "product-sp069",
+    "serving": "1 serving",
+    "servingSize": 100.0,
+    "priceSatang": 4000,
+    "sodiumMg": 600.0,
+    "sugarG": 1.0,
+    "kcal": 270.0,
+    "source": "products.csv SP069 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP070",
+    "nameTh": "ซีพี นักเก็ตไก่",
+    "nameEn": "CP Chicken Nuggets",
+    "aliases": [
+      "cp",
+      "ซีพี"
+    ],
+    "category": "Frozen",
+    "family": "product-sp070",
+    "serving": "5 pcs",
+    "servingSize": 100.0,
+    "priceSatang": 4000,
+    "sodiumMg": 550.0,
+    "sugarG": 1.0,
+    "kcal": 250.0,
+    "source": "products.csv SP070 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP071",
+    "nameTh": "ซีพี ลูกชิ้นหมู",
+    "nameEn": "CP Pork Balls",
+    "aliases": [
+      "cp",
+      "ซีพี"
+    ],
+    "category": "Frozen",
+    "family": "product-sp071",
+    "serving": "5 balls",
+    "servingSize": 100.0,
+    "priceSatang": 3000,
+    "sodiumMg": 700.0,
+    "sugarG": 2.0,
+    "kcal": 160.0,
+    "source": "products.csv SP071 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP072",
+    "nameTh": "ลูกชิ้นปลา",
+    "nameEn": "Fish Balls (packaged)",
+    "aliases": [
+      "fish",
+      "fish balls"
+    ],
+    "category": "Frozen",
+    "family": "product-sp072",
+    "serving": "5 balls",
+    "servingSize": 100.0,
+    "priceSatang": 2500,
+    "sodiumMg": 750.0,
+    "sugarG": 2.0,
+    "kcal": 100.0,
+    "source": "products.csv SP072 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP073",
+    "nameTh": "ซีพี ไส้กรอกไก่",
+    "nameEn": "CP Chicken Sausage",
+    "aliases": [
+      "cp",
+      "ซีพี"
+    ],
+    "category": "Chilled",
+    "family": "product-sp073",
+    "serving": "3 pcs",
+    "servingSize": 90.0,
+    "priceSatang": 3000,
+    "sodiumMg": 700.0,
+    "sugarG": 2.0,
+    "kcal": 180.0,
+    "source": "products.csv SP073 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP074",
+    "nameTh": "เบทาโกร ไส้กรอกคอกเทล",
+    "nameEn": "Betagro Cocktail Sausage",
+    "aliases": [
+      "betagro",
+      "เบทาโกร"
+    ],
+    "category": "Chilled",
+    "family": "product-sp074",
+    "serving": "5 pcs",
+    "servingSize": 80.0,
+    "priceSatang": 3000,
+    "sodiumMg": 650.0,
+    "sugarG": 2.0,
+    "kcal": 190.0,
+    "source": "products.csv SP074 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP075",
+    "nameTh": "เบทาโกร แฮมหมู",
+    "nameEn": "Betagro Pork Ham",
+    "aliases": [
+      "betagro",
+      "เบทาโกร"
+    ],
+    "category": "Chilled",
+    "family": "product-sp075",
+    "serving": "3 slices",
+    "servingSize": 60.0,
+    "priceSatang": 3000,
+    "sodiumMg": 600.0,
+    "sugarG": 1.0,
+    "kcal": 80.0,
+    "source": "products.csv SP075 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP076",
+    "nameTh": "ซีพี หมูยอ",
+    "nameEn": "CP Moo Yor (Vietnamese sausage)",
+    "aliases": [
+      "cp",
+      "cp moo yor",
+      "ซีพี"
+    ],
+    "category": "Chilled",
+    "family": "product-sp076",
+    "serving": "3 slices",
+    "servingSize": 60.0,
+    "priceSatang": 2500,
+    "sodiumMg": 500.0,
+    "sugarG": 1.0,
+    "kcal": 110.0,
+    "source": "products.csv SP076 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP077",
+    "nameTh": "แหนมสด",
+    "nameEn": "Naem (packaged fermented pork)",
+    "aliases": [
+      "naem"
+    ],
+    "category": "Chilled",
+    "family": "product-sp077",
+    "serving": "1 pack",
+    "servingSize": 80.0,
+    "priceSatang": 2500,
+    "sodiumMg": 850.0,
+    "sugarG": 1.0,
+    "kcal": 140.0,
+    "source": "products.csv SP077 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP078",
+    "nameTh": "ปลากระป๋อง ปุ้มปุ้ย ในซอสมะเขือเทศ",
+    "nameEn": "Pumpui Sardines in Tomato Sauce",
+    "aliases": [
+      "pumpui",
+      "ปลากระป๋อง"
+    ],
+    "category": "Canned",
+    "family": "product-sp078",
+    "serving": "1 can",
+    "servingSize": 155.0,
+    "priceSatang": 2500,
+    "sodiumMg": 650.0,
+    "sugarG": 5.0,
+    "kcal": 250.0,
+    "source": "products.csv SP078 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP079",
+    "nameTh": "สามแม่ครัว ปลาซาร์ดีน",
+    "nameEn": "Sam Mae Krua Sardines in Tomato Sauce",
+    "aliases": [
+      "sam",
+      "สามแม่ครัว"
+    ],
+    "category": "Canned",
+    "family": "product-sp079",
+    "serving": "1 can",
+    "servingSize": 155.0,
+    "priceSatang": 2300,
+    "sodiumMg": 700.0,
+    "sugarG": 5.0,
+    "kcal": 240.0,
+    "source": "products.csv SP079 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP080",
+    "nameTh": "ซีเล็ค ทูน่าในน้ำมันพืช",
+    "nameEn": "Sealect Tuna in Soybean Oil",
+    "aliases": [
+      "sealect",
+      "ซีเล็ค"
+    ],
+    "category": "Canned",
+    "family": "product-sp080",
+    "serving": "1 can",
+    "servingSize": 185.0,
+    "priceSatang": 4500,
+    "sodiumMg": 550.0,
+    "sugarG": 0.0,
+    "kcal": 360.0,
+    "source": "products.csv SP080 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP081",
+    "nameTh": "ซีเล็ค ทูน่าในน้ำแร่",
+    "nameEn": "Sealect Tuna in Spring Water",
+    "aliases": [
+      "sealect",
+      "ซีเล็ค"
+    ],
+    "category": "Canned",
+    "family": "product-sp081",
+    "serving": "1 can",
+    "servingSize": 185.0,
+    "priceSatang": 4500,
+    "sodiumMg": 500.0,
+    "sugarG": 0.0,
+    "kcal": 150.0,
+    "source": "products.csv SP081 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP082",
+    "nameTh": "ซีเล็ค ทูน่าผัดพริก",
+    "nameEn": "Sealect Tuna Chilli",
+    "aliases": [
+      "sealect",
+      "ซีเล็ค"
+    ],
+    "category": "Canned",
+    "family": "product-sp082",
+    "serving": "1 can",
+    "servingSize": 185.0,
+    "priceSatang": 4000,
+    "sodiumMg": 850.0,
+    "sugarG": 6.0,
+    "kcal": 320.0,
+    "source": "products.csv SP082 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP083",
+    "nameTh": "โรซ่า ถั่วอบซอส",
+    "nameEn": "Roza Baked Beans",
+    "aliases": [
+      "roza",
+      "โรซ่า"
+    ],
+    "category": "Canned",
+    "family": "product-sp083",
+    "serving": "1 can",
+    "servingSize": 230.0,
+    "priceSatang": 3000,
+    "sodiumMg": 850.0,
+    "sugarG": 12.0,
+    "kcal": 220.0,
+    "source": "products.csv SP083 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP084",
+    "nameTh": "ข้าวโพดหวานกระป๋อง",
+    "nameEn": "Canned Sweet Corn Kernels",
+    "aliases": [
+      "canned"
+    ],
+    "category": "Canned",
+    "family": "product-sp084",
+    "serving": "1 can drained",
+    "servingSize": 200.0,
+    "priceSatang": 3000,
+    "sodiumMg": 450.0,
+    "sugarG": 8.0,
+    "kcal": 160.0,
+    "source": "products.csv SP084 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP085",
+    "nameTh": "ชาวเกาะ กะทิ",
+    "nameEn": "Chaokoh Coconut Milk",
+    "aliases": [
+      "chaokoh",
+      "ชาวเกาะ"
+    ],
+    "category": "Canned",
+    "family": "product-sp085",
+    "serving": "1/4 can",
+    "servingSize": 100.0,
+    "priceSatang": 1200,
+    "sodiumMg": 20.0,
+    "sugarG": 2.0,
+    "kcal": 180.0,
+    "source": "products.csv SP085 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP086",
+    "nameTh": "กะทิอัมพวา",
+    "nameEn": "Ampawa Coconut Milk UHT",
+    "aliases": [
+      "ampawa"
+    ],
+    "category": "Canned",
+    "family": "product-sp086",
+    "serving": "1/4 pack",
+    "servingSize": 62.0,
+    "priceSatang": 1000,
+    "sodiumMg": 15.0,
+    "sugarG": 1.0,
+    "kcal": 110.0,
+    "source": "products.csv SP086 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP087",
+    "nameTh": "โค้ก",
+    "nameEn": "Coca-Cola",
+    "aliases": [],
+    "category": "Beverages",
+    "family": "product-sp087",
+    "serving": "1 can",
+    "servingSize": 325.0,
+    "priceSatang": 1700,
+    "sodiumMg": 10.0,
+    "sugarG": 35.0,
+    "kcal": 140.0,
+    "source": "products.csv SP087 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP088",
+    "nameTh": "โค้ก ไม่มีน้ำตาล",
+    "nameEn": "Coke Zero Sugar",
+    "aliases": [
+      "coke",
+      "โค้ก"
+    ],
+    "category": "Beverages",
+    "family": "product-sp088",
+    "serving": "1 can",
+    "servingSize": 325.0,
+    "priceSatang": 1700,
+    "sodiumMg": 30.0,
+    "sugarG": 0.0,
+    "kcal": 1.0,
+    "source": "products.csv SP088 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP089",
+    "nameTh": "เป๊ปซี่",
+    "nameEn": "Pepsi",
+    "aliases": [],
+    "category": "Beverages",
+    "family": "product-sp089",
+    "serving": "1 can",
+    "servingSize": 325.0,
+    "priceSatang": 1500,
+    "sodiumMg": 15.0,
+    "sugarG": 35.0,
+    "kcal": 140.0,
+    "source": "products.csv SP089 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP090",
+    "nameTh": "แฟนต้า น้ำแดง",
+    "nameEn": "Fanta Strawberry (red soda)",
+    "aliases": [
+      "fanta",
+      "fanta strawberry",
+      "แฟนต้า"
+    ],
+    "category": "Beverages",
+    "family": "product-sp090",
+    "serving": "1 bottle",
+    "servingSize": 500.0,
+    "priceSatang": 1500,
+    "sodiumMg": 20.0,
+    "sugarG": 50.0,
+    "kcal": 200.0,
+    "source": "products.csv SP090 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP091",
+    "nameTh": "สไปรท์",
+    "nameEn": "Sprite",
+    "aliases": [],
+    "category": "Beverages",
+    "family": "product-sp091",
+    "serving": "1 can",
+    "servingSize": 325.0,
+    "priceSatang": 1700,
+    "sodiumMg": 20.0,
+    "sugarG": 32.0,
+    "kcal": 130.0,
+    "source": "products.csv SP091 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP092",
+    "nameTh": "เอส โคล่า",
+    "nameEn": "Est Cola",
+    "aliases": [
+      "est",
+      "เอส"
+    ],
+    "category": "Beverages",
+    "family": "product-sp092",
+    "serving": "1 bottle",
+    "servingSize": 360.0,
+    "priceSatang": 1500,
+    "sodiumMg": 15.0,
+    "sugarG": 38.0,
+    "kcal": 150.0,
+    "source": "products.csv SP092 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP093",
+    "nameTh": "แบรนด์ ซุปไก่สกัด",
+    "nameEn": "Brand's Essence of Chicken",
+    "aliases": [
+      "brand's",
+      "brands",
+      "brands essence of chicken",
+      "แบรนด์"
+    ],
+    "category": "Beverages",
+    "family": "product-sp093",
+    "serving": "1 bottle",
+    "servingSize": 42.0,
+    "priceSatang": 4000,
+    "sodiumMg": 60.0,
+    "sugarG": 0.0,
+    "kcal": 20.0,
+    "source": "products.csv SP093 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP096",
+    "nameTh": "อิชิตัน กรีนที",
+    "nameEn": "Ichitan Green Tea Original",
+    "aliases": [
+      "ichitan",
+      "อิชิตัน"
+    ],
+    "category": "Beverages",
+    "family": "product-sp096",
+    "serving": "1 bottle",
+    "servingSize": 420.0,
+    "priceSatang": 2000,
+    "sodiumMg": 30.0,
+    "sugarG": 35.0,
+    "kcal": 150.0,
+    "source": "products.csv SP096 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP097",
+    "nameTh": "อิชิตัน เย็นเย็น",
+    "nameEn": "Ichitan Yen Yen Chrysanthemum",
+    "aliases": [
+      "ichitan",
+      "อิชิตัน"
+    ],
+    "category": "Beverages",
+    "family": "product-sp097",
+    "serving": "1 bottle",
+    "servingSize": 420.0,
+    "priceSatang": 2000,
+    "sodiumMg": 25.0,
+    "sugarG": 34.0,
+    "kcal": 140.0,
+    "source": "products.csv SP097 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP098",
+    "nameTh": "ชาตรามือ ชาไทยกระป๋อง",
+    "nameEn": "ChaTraMue Thai Tea RTD",
+    "aliases": [
+      "chatramue",
+      "ชาตรามือ"
+    ],
+    "category": "Beverages",
+    "family": "product-sp098",
+    "serving": "1 bottle",
+    "servingSize": 250.0,
+    "priceSatang": 2500,
+    "sodiumMg": 90.0,
+    "sugarG": 30.0,
+    "kcal": 200.0,
+    "source": "products.csv SP098 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP099",
+    "nameTh": "เนสกาแฟ กระป๋อง",
+    "nameEn": "Nescafé Latte Can",
+    "aliases": [
+      "nescafé",
+      "เนสกาแฟ"
+    ],
+    "category": "Beverages",
+    "family": "product-sp099",
+    "serving": "1 can",
+    "servingSize": 180.0,
+    "priceSatang": 1700,
+    "sodiumMg": 90.0,
+    "sugarG": 16.0,
+    "kcal": 110.0,
+    "source": "products.csv SP099 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP100",
+    "nameTh": "เบอร์ดี้ โรบัสต้า",
+    "nameEn": "Birdy Robusta Can Coffee",
+    "aliases": [
+      "birdy",
+      "เบอร์ดี้"
+    ],
+    "category": "Beverages",
+    "family": "product-sp100",
+    "serving": "1 can",
+    "servingSize": 180.0,
+    "priceSatang": 1500,
+    "sodiumMg": 80.0,
+    "sugarG": 16.0,
+    "kcal": 100.0,
+    "source": "products.csv SP100 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP101",
+    "nameTh": "กาแฟ 3in1 เนสกาแฟ",
+    "nameEn": "Nescafé 3in1 Original sachet",
+    "aliases": [
+      "nescafé",
+      "กาแฟ"
+    ],
+    "category": "Beverages",
+    "family": "product-sp101",
+    "serving": "1 sachet",
+    "servingSize": 17.5,
+    "priceSatang": 500,
+    "sodiumMg": 20.0,
+    "sugarG": 10.0,
+    "kcal": 80.0,
+    "source": "products.csv SP101 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP102",
+    "nameTh": "ไมโล กระป๋อง",
+    "nameEn": "Milo RTD Can",
+    "aliases": [
+      "milo",
+      "ไมโล"
+    ],
+    "category": "Beverages",
+    "family": "product-sp102",
+    "serving": "1 can",
+    "servingSize": 180.0,
+    "priceSatang": 1700,
+    "sodiumMg": 90.0,
+    "sugarG": 18.0,
+    "kcal": 130.0,
+    "source": "products.csv SP102 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP103",
+    "nameTh": "โอวัลติน ยูเอชที",
+    "nameEn": "Ovaltine UHT",
+    "aliases": [
+      "ovaltine",
+      "โอวัลติน"
+    ],
+    "category": "Beverages",
+    "family": "product-sp103",
+    "serving": "1 pack",
+    "servingSize": 180.0,
+    "priceSatang": 1200,
+    "sodiumMg": 90.0,
+    "sugarG": 18.0,
+    "kcal": 130.0,
+    "source": "products.csv SP103 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP104",
+    "nameTh": "ดัชมิลล์ นมเปรี้ยว",
+    "nameEn": "Dutchmill Drinking Yoghurt",
+    "aliases": [
+      "dutchmill",
+      "ดัชมิลล์"
+    ],
+    "category": "Dairy",
+    "family": "product-sp104",
+    "serving": "1 bottle",
+    "servingSize": 180.0,
+    "priceSatang": 1200,
+    "sodiumMg": 60.0,
+    "sugarG": 20.0,
+    "kcal": 110.0,
+    "source": "products.csv SP104 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP105",
+    "nameTh": "ดีน่า นมถั่วเหลือง",
+    "nameEn": "Dna Soy Milk",
+    "aliases": [
+      "dna",
+      "ดีน่า"
+    ],
+    "category": "Beverages",
+    "family": "product-sp105",
+    "serving": "1 pack",
+    "servingSize": 230.0,
+    "priceSatang": 1200,
+    "sodiumMg": 85.0,
+    "sugarG": 11.0,
+    "kcal": 140.0,
+    "source": "products.csv SP105 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP106",
+    "nameTh": "ไวตามิ้ลค์ ออริจินัล",
+    "nameEn": "Vitamilk Original",
+    "aliases": [
+      "vitamilk",
+      "ไวตามิ้ลค์"
+    ],
+    "category": "Beverages",
+    "family": "product-sp106",
+    "serving": "1 bottle",
+    "servingSize": 300.0,
+    "priceSatang": 1500,
+    "sodiumMg": 90.0,
+    "sugarG": 15.0,
+    "kcal": 190.0,
+    "source": "products.csv SP106 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP107",
+    "nameTh": "ไวตามิ้ลค์ น้ำตาลน้อย",
+    "nameEn": "Vitamilk Less Sugar",
+    "aliases": [
+      "vitamilk",
+      "ไวตามิ้ลค์"
+    ],
+    "category": "Beverages",
+    "family": "product-sp107",
+    "serving": "1 bottle",
+    "servingSize": 300.0,
+    "priceSatang": 1500,
+    "sodiumMg": 90.0,
+    "sugarG": 5.0,
+    "kcal": 130.0,
+    "source": "products.csv SP107 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP108",
+    "nameTh": "แลคตาซอย",
+    "nameEn": "Lactasoy Soy Milk",
+    "aliases": [
+      "lactasoy"
+    ],
+    "category": "Beverages",
+    "family": "product-sp108",
+    "serving": "1 pack",
+    "servingSize": 250.0,
+    "priceSatang": 1200,
+    "sodiumMg": 90.0,
+    "sugarG": 12.0,
+    "kcal": 150.0,
+    "source": "products.csv SP108 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP109",
+    "nameTh": "โฟร์โมสต์ นมจืด UHT",
+    "nameEn": "Foremost Plain UHT Milk",
+    "aliases": [
+      "foremost",
+      "โฟร์โมสต์"
+    ],
+    "category": "Dairy",
+    "family": "product-sp109",
+    "serving": "1 pack",
+    "servingSize": 225.0,
+    "priceSatang": 1200,
+    "sodiumMg": 110.0,
+    "sugarG": 11.0,
+    "kcal": 140.0,
+    "source": "products.csv SP109 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP110",
+    "nameTh": "โฟร์โมสต์ นมช็อกโกแลต",
+    "nameEn": "Foremost Chocolate UHT",
+    "aliases": [
+      "foremost",
+      "โฟร์โมสต์"
+    ],
+    "category": "Dairy",
+    "family": "product-sp110",
+    "serving": "1 pack",
+    "servingSize": 225.0,
+    "priceSatang": 1200,
+    "sodiumMg": 130.0,
+    "sugarG": 25.0,
+    "kcal": 190.0,
+    "source": "products.csv SP110 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP111",
+    "nameTh": "เมจิ นมพาสเจอร์ไรส์",
+    "nameEn": "Meiji Pasteurised Milk",
+    "aliases": [
+      "meiji",
+      "เมจิ"
+    ],
+    "category": "Dairy",
+    "family": "product-sp111",
+    "serving": "1 bottle",
+    "servingSize": 200.0,
+    "priceSatang": 1500,
+    "sodiumMg": 100.0,
+    "sugarG": 10.0,
+    "kcal": 130.0,
+    "source": "products.csv SP111 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP112",
+    "nameTh": "ยาคูลท์",
+    "nameEn": "Yakult",
+    "aliases": [],
+    "category": "Dairy",
+    "family": "product-sp112",
+    "serving": "1 bottle",
+    "servingSize": 80.0,
+    "priceSatang": 1000,
+    "sodiumMg": 15.0,
+    "sugarG": 11.0,
+    "kcal": 50.0,
+    "source": "products.csv SP112 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP113",
+    "nameTh": "โยเกิร์ต เมจิ รสธรรมชาติ",
+    "nameEn": "Meiji Plain Yoghurt",
+    "aliases": [
+      "meiji",
+      "โยเกิร์ต"
+    ],
+    "category": "Dairy",
+    "family": "product-sp113",
+    "serving": "1 cup",
+    "servingSize": 135.0,
+    "priceSatang": 1800,
+    "sodiumMg": 80.0,
+    "sugarG": 9.0,
+    "kcal": 110.0,
+    "source": "products.csv SP113 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP114",
+    "nameTh": "โยเกิร์ต ดัชชี่ สตรอเบอร์รี่",
+    "nameEn": "Dutchie Strawberry Yoghurt",
+    "aliases": [
+      "dutchie",
+      "โยเกิร์ต"
+    ],
+    "category": "Dairy",
+    "family": "product-sp114",
+    "serving": "1 cup",
+    "servingSize": 135.0,
+    "priceSatang": 1700,
+    "sodiumMg": 70.0,
+    "sugarG": 22.0,
+    "kcal": 150.0,
+    "source": "products.csv SP114 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP115",
+    "nameTh": "สปอนเซอร์",
+    "nameEn": "Sponsor Electrolyte Drink",
+    "aliases": [
+      "sponsor"
+    ],
+    "category": "Beverages",
+    "family": "product-sp115",
+    "serving": "1 bottle",
+    "servingSize": 420.0,
+    "priceSatang": 1500,
+    "sodiumMg": 200.0,
+    "sugarG": 26.0,
+    "kcal": 110.0,
+    "source": "products.csv SP115 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP116",
+    "nameTh": "เอ็มร้อยห้าสิบ",
+    "nameEn": "M-150 Energy Drink",
+    "aliases": [
+      "m-150"
+    ],
+    "category": "Beverages",
+    "family": "product-sp116",
+    "serving": "1 bottle",
+    "servingSize": 150.0,
+    "priceSatang": 1200,
+    "sodiumMg": 35.0,
+    "sugarG": 25.0,
+    "kcal": 100.0,
+    "source": "products.csv SP116 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP117",
+    "nameTh": "กระทิงแดง",
+    "nameEn": "Krating Daeng (Red Bull TH)",
+    "aliases": [
+      "krating",
+      "krating daeng"
+    ],
+    "category": "Beverages",
+    "family": "product-sp117",
+    "serving": "1 bottle",
+    "servingSize": 150.0,
+    "priceSatang": 1200,
+    "sodiumMg": 40.0,
+    "sugarG": 25.0,
+    "kcal": 100.0,
+    "source": "products.csv SP117 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP118",
+    "nameTh": "คาราบาวแดง",
+    "nameEn": "Carabao Dang Energy Drink",
+    "aliases": [
+      "carabao"
+    ],
+    "category": "Beverages",
+    "family": "product-sp118",
+    "serving": "1 bottle",
+    "servingSize": 150.0,
+    "priceSatang": 1200,
+    "sodiumMg": 35.0,
+    "sugarG": 24.0,
+    "kcal": 95.0,
+    "source": "products.csv SP118 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP119",
+    "nameTh": "ซี-วิต",
+    "nameEn": "C-vitt Vitamin C Drink",
+    "aliases": [
+      "c-vitt"
+    ],
+    "category": "Beverages",
+    "family": "product-sp119",
+    "serving": "1 bottle",
+    "servingSize": 140.0,
+    "priceSatang": 1500,
+    "sodiumMg": 10.0,
+    "sugarG": 15.0,
+    "kcal": 65.0,
+    "source": "products.csv SP119 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP120",
+    "nameTh": "มินิทเมด สปลิช ส้ม",
+    "nameEn": "Minute Maid Splash Orange",
+    "aliases": [
+      "minute",
+      "มินิทเมด"
+    ],
+    "category": "Beverages",
+    "family": "product-sp120",
+    "serving": "1 bottle",
+    "servingSize": 320.0,
+    "priceSatang": 1500,
+    "sodiumMg": 20.0,
+    "sugarG": 30.0,
+    "kcal": 130.0,
+    "source": "products.csv SP120 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP121",
+    "nameTh": "ทิปโก้ น้ำส้ม 100%",
+    "nameEn": "Tipco 100% Orange Juice",
+    "aliases": [
+      "tipco",
+      "ทิปโก้"
+    ],
+    "category": "Beverages",
+    "family": "product-sp121",
+    "serving": "1 pack",
+    "servingSize": 200.0,
+    "priceSatang": 2000,
+    "sodiumMg": 10.0,
+    "sugarG": 19.0,
+    "kcal": 90.0,
+    "source": "products.csv SP121 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP122",
+    "nameTh": "มาลี น้ำมะพร้าว",
+    "nameEn": "Malee Coconut Water",
+    "aliases": [
+      "malee",
+      "มาลี"
+    ],
+    "category": "Beverages",
+    "family": "product-sp122",
+    "serving": "1 pack",
+    "servingSize": 330.0,
+    "priceSatang": 2500,
+    "sodiumMg": 80.0,
+    "sugarG": 14.0,
+    "kcal": 70.0,
+    "source": "products.csv SP122 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP123",
+    "nameTh": "น้ำดื่ม สิงห์",
+    "nameEn": "Singha Drinking Water",
+    "aliases": [
+      "singha",
+      "น้ำดื่ม"
+    ],
+    "category": "Beverages",
+    "family": "product-sp123",
+    "serving": "1 bottle",
+    "servingSize": 600.0,
+    "priceSatang": 700,
+    "sodiumMg": 0.0,
+    "sugarG": 0.0,
+    "kcal": 0,
+    "source": "products.csv SP123 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP124",
+    "nameTh": "ชาเขียวมัทฉะลาเต้ เซเว่น",
+    "nameEn": "7-Eleven Matcha Latte RTD",
+    "aliases": [
+      "7-eleven",
+      "ชาเขียวมัทฉะลาเต้"
+    ],
+    "category": "Beverages",
+    "family": "product-sp124",
+    "serving": "1 bottle",
+    "servingSize": 280.0,
+    "priceSatang": 2500,
+    "sodiumMg": 100.0,
+    "sugarG": 26.0,
+    "kcal": 180.0,
+    "source": "products.csv SP124 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP125",
+    "nameTh": "โจ๊กคัพ ข้าวกล้อง",
+    "nameEn": "Instant Brown Rice Porridge",
+    "aliases": [
+      "instant",
+      "โจ๊กคัพ"
+    ],
+    "category": "Instant porridge",
+    "family": "product-sp125",
+    "serving": "1 cup",
+    "servingSize": 35.0,
+    "priceSatang": 1500,
+    "sodiumMg": 700.0,
+    "sugarG": 1.0,
+    "kcal": 130.0,
+    "source": "products.csv SP125 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP126",
+    "nameTh": "ข้าวหอมมะลิ ตราฉัตร",
+    "nameEn": "Chatra Jasmine Rice (dry)",
+    "aliases": [
+      "chatra",
+      "chatra jasmine rice",
+      "ข้าวหอมมะลิ"
+    ],
+    "category": "Staples",
+    "family": "product-sp126",
+    "serving": "1 cup cooked (dry 75g)",
+    "servingSize": 75.0,
+    "priceSatang": 400,
+    "sodiumMg": 5.0,
+    "sugarG": 0.0,
+    "kcal": 270.0,
+    "source": "products.csv SP126 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP127",
+    "nameTh": "ข้าวกล้องหอมมะลิ",
+    "nameEn": "Brown Jasmine Rice (dry)",
+    "aliases": [
+      "brown",
+      "brown jasmine rice"
+    ],
+    "category": "Staples",
+    "family": "product-sp127",
+    "serving": "dry 75g",
+    "servingSize": 75.0,
+    "priceSatang": 500,
+    "sodiumMg": 5.0,
+    "sugarG": 0.5,
+    "kcal": 265.0,
+    "source": "products.csv SP127 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP128",
+    "nameTh": "ข้าวไรซ์เบอร์รี่",
+    "nameEn": "Riceberry Rice (dry)",
+    "aliases": [
+      "riceberry",
+      "riceberry rice"
+    ],
+    "category": "Staples",
+    "family": "product-sp128",
+    "serving": "dry 75g",
+    "servingSize": 75.0,
+    "priceSatang": 600,
+    "sodiumMg": 5.0,
+    "sugarG": 0.5,
+    "kcal": 265.0,
+    "source": "products.csv SP128 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP129",
+    "nameTh": "เส้นหมี่ข้าว",
+    "nameEn": "Rice Vermicelli (dry)",
+    "aliases": [
+      "rice",
+      "rice vermicelli"
+    ],
+    "category": "Staples",
+    "family": "product-sp129",
+    "serving": "dry 50g",
+    "servingSize": 50.0,
+    "priceSatang": 400,
+    "sodiumMg": 10.0,
+    "sugarG": 0.0,
+    "kcal": 180.0,
+    "source": "products.csv SP129 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP130",
+    "nameTh": "วุ้นเส้น ตราต้นสน",
+    "nameEn": "Glass Noodles (dry)",
+    "aliases": [
+      "glass",
+      "glass noodles",
+      "วุ้นเส้น"
+    ],
+    "category": "Staples",
+    "family": "product-sp130",
+    "serving": "dry 40g",
+    "servingSize": 40.0,
+    "priceSatang": 500,
+    "sodiumMg": 5.0,
+    "sugarG": 0.0,
+    "kcal": 140.0,
+    "source": "products.csv SP130 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP131",
+    "nameTh": "ไข่ไก่",
+    "nameEn": "Chicken Egg (size 2)",
+    "aliases": [
+      "chicken",
+      "chicken egg"
+    ],
+    "category": "Fresh",
+    "family": "product-sp131",
+    "serving": "1 egg",
+    "servingSize": 60.0,
+    "priceSatang": 500,
+    "sodiumMg": 70.0,
+    "sugarG": 0.5,
+    "kcal": 80.0,
+    "source": "products.csv SP131 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP132",
+    "nameTh": "เต้าหู้ไข่",
+    "nameEn": "Egg Tofu (tube)",
+    "aliases": [
+      "egg",
+      "egg tofu"
+    ],
+    "category": "Chilled",
+    "family": "product-sp132",
+    "serving": "1 tube",
+    "servingSize": 120.0,
+    "priceSatang": 1200,
+    "sodiumMg": 250.0,
+    "sugarG": 1.0,
+    "kcal": 90.0,
+    "source": "products.csv SP132 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP133",
+    "nameTh": "เต้าหู้แข็ง",
+    "nameEn": "Firm Tofu",
+    "aliases": [
+      "firm"
+    ],
+    "category": "Chilled",
+    "family": "product-sp133",
+    "serving": "1 pack",
+    "servingSize": 200.0,
+    "priceSatang": 2000,
+    "sodiumMg": 15.0,
+    "sugarG": 1.0,
+    "kcal": 160.0,
+    "source": "products.csv SP133 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP134",
+    "nameTh": "ฟ้าไทย ผงปรุงรส",
+    "nameEn": "Fa Thai Seasoning Powder",
+    "aliases": [
+      "fa",
+      "ฟ้าไทย"
+    ],
+    "category": "Condiments",
+    "family": "product-sp134",
+    "serving": "1 tsp",
+    "servingSize": 5.0,
+    "priceSatang": 100,
+    "sodiumMg": 950.0,
+    "sugarG": 0.5,
+    "kcal": 10.0,
+    "source": "products.csv SP134 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP135",
+    "nameTh": "รสดี ผงปรุงรสหมู",
+    "nameEn": "RosDee Pork Seasoning",
+    "aliases": [
+      "rosdee",
+      "รสดี"
+    ],
+    "category": "Condiments",
+    "family": "product-sp135",
+    "serving": "1 tsp",
+    "servingSize": 5.0,
+    "priceSatang": 100,
+    "sodiumMg": 950.0,
+    "sugarG": 0.5,
+    "kcal": 10.0,
+    "source": "products.csv SP135 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP136",
+    "nameTh": "น้ำปลา ทิพรส",
+    "nameEn": "Tiparos Fish Sauce",
+    "aliases": [
+      "tiparos",
+      "น้ำปลา"
+    ],
+    "category": "Condiments",
+    "family": "product-sp136",
+    "serving": "1 tbsp",
+    "servingSize": 15.0,
+    "priceSatang": 100,
+    "sodiumMg": 1400.0,
+    "sugarG": 1.0,
+    "kcal": 10.0,
+    "source": "products.csv SP136 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP137",
+    "nameTh": "ซีอิ๊วขาว ตราเด็กสมบูรณ์",
+    "nameEn": "Healthy Boy Thin Soy Sauce",
+    "aliases": [
+      "healthy",
+      "ซีอิ๊วขาว"
+    ],
+    "category": "Condiments",
+    "family": "product-sp137",
+    "serving": "1 tbsp",
+    "servingSize": 15.0,
+    "priceSatang": 100,
+    "sodiumMg": 950.0,
+    "sugarG": 0.5,
+    "kcal": 10.0,
+    "source": "products.csv SP137 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP138",
+    "nameTh": "ซอสหอยนางรม แม่ครัว",
+    "nameEn": "Maekrua Oyster Sauce",
+    "aliases": [
+      "maekrua",
+      "ซอสหอยนางรม"
+    ],
+    "category": "Condiments",
+    "family": "product-sp138",
+    "serving": "1 tbsp",
+    "servingSize": 18.0,
+    "priceSatang": 100,
+    "sodiumMg": 800.0,
+    "sugarG": 3.0,
+    "kcal": 20.0,
+    "source": "products.csv SP138 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
+  },
+  {
+    "id": "SP139",
+    "nameTh": "ซอสพริก ศรีราชาพานิช",
+    "nameEn": "Sriraja Panich Chilli Sauce",
+    "aliases": [
+      "sriraja",
+      "ซอสพริก"
+    ],
+    "category": "Condiments",
+    "family": "product-sp139",
+    "serving": "1 tbsp",
+    "servingSize": 15.0,
+    "priceSatang": 100,
+    "sodiumMg": 300.0,
+    "sugarG": 4.0,
+    "kcal": 20.0,
+    "source": "products.csv SP139 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP140",
+    "nameTh": "น้ำจิ้มไก่ แม่ประนอม",
+    "nameEn": "Mae Pranom Sweet Chilli Sauce",
+    "aliases": [
+      "mae",
+      "น้ำจิ้มไก่"
+    ],
+    "category": "Condiments",
+    "family": "product-sp140",
+    "serving": "1 tbsp",
+    "servingSize": 20.0,
+    "priceSatang": 100,
+    "sodiumMg": 250.0,
+    "sugarG": 10.0,
+    "kcal": 45.0,
+    "source": "products.csv SP140 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP141",
+    "nameTh": "น้ำพริกเผา แม่ประนอม",
+    "nameEn": "Mae Pranom Chilli Paste in Oil",
+    "aliases": [
+      "mae",
+      "น้ำพริกเผา"
+    ],
+    "category": "Condiments",
+    "family": "product-sp141",
+    "serving": "1 tbsp",
+    "servingSize": 20.0,
+    "priceSatang": 200,
+    "sodiumMg": 250.0,
+    "sugarG": 5.0,
+    "kcal": 80.0,
+    "source": "products.csv SP141 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP142",
+    "nameTh": "ซอสมะเขือเทศ ไฮนซ์",
+    "nameEn": "Heinz Tomato Ketchup",
+    "aliases": [
+      "heinz",
+      "ซอสมะเขือเทศ"
+    ],
+    "category": "Condiments",
+    "family": "product-sp142",
+    "serving": "1 tbsp",
+    "servingSize": 15.0,
+    "priceSatang": 100,
+    "sodiumMg": 150.0,
+    "sugarG": 3.5,
+    "kcal": 15.0,
+    "source": "products.csv SP142 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP143",
+    "nameTh": "มายองเนส เบสท์ฟู้ดส์",
+    "nameEn": "Best Foods Mayonnaise",
+    "aliases": [
+      "best",
+      "มายองเนส"
+    ],
+    "category": "Condiments",
+    "family": "product-sp143",
+    "serving": "1 tbsp",
+    "servingSize": 14.0,
+    "priceSatang": 200,
+    "sodiumMg": 90.0,
+    "sugarG": 0.5,
+    "kcal": 100.0,
+    "source": "products.csv SP143 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP144",
+    "nameTh": "พริกแกงเขียวหวาน แม่พลอย",
+    "nameEn": "Mae Ploy Green Curry Paste",
+    "aliases": [
+      "mae",
+      "พริกแกงเขียวหวาน"
+    ],
+    "category": "Condiments",
+    "family": "product-sp144",
+    "serving": "1 tbsp",
+    "servingSize": 15.0,
+    "priceSatang": 200,
+    "sodiumMg": 600.0,
+    "sugarG": 1.0,
+    "kcal": 15.0,
+    "source": "products.csv SP144 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP145",
+    "nameTh": "ไมโล ผง",
+    "nameEn": "Milo Powder",
+    "aliases": [
+      "milo",
+      "ไมโล"
+    ],
+    "category": "Beverages",
+    "family": "product-sp145",
+    "serving": "1 serving (25g)",
+    "servingSize": 25.0,
+    "priceSatang": 600,
+    "sodiumMg": 40.0,
+    "sugarG": 12.0,
+    "kcal": 100.0,
+    "source": "products.csv SP145 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP146",
+    "nameTh": "คอฟฟี่เมต",
+    "nameEn": "Coffee-mate Creamer",
+    "aliases": [
+      "coffee-mate"
+    ],
+    "category": "Condiments",
+    "family": "product-sp146",
+    "serving": "1 tsp",
+    "servingSize": 4.0,
+    "priceSatang": 100,
+    "sodiumMg": 5.0,
+    "sugarG": 0.0,
+    "kcal": 20.0,
+    "source": "products.csv SP146 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP147",
+    "nameTh": "นมข้นหวาน มะลิ",
+    "nameEn": "Mali Sweetened Condensed Creamer",
+    "aliases": [
+      "mali",
+      "นมข้นหวาน"
+    ],
+    "category": "Condiments",
+    "family": "product-sp147",
+    "serving": "1 tbsp",
+    "servingSize": 20.0,
+    "priceSatang": 200,
+    "sodiumMg": 20.0,
+    "sugarG": 11.0,
+    "kcal": 65.0,
+    "source": "products.csv SP147 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP148",
+    "nameTh": "ไอศกรีม วอลล์ คอร์นเนตโต",
+    "nameEn": "Wall's Cornetto Chocolate",
+    "aliases": [
+      "wall's",
+      "walls",
+      "walls cornetto chocolate",
+      "ไอศกรีม"
+    ],
+    "category": "Frozen desserts",
+    "family": "product-sp148",
+    "serving": "1 cone",
+    "servingSize": 73.0,
+    "priceSatang": 2500,
+    "sodiumMg": 70.0,
+    "sugarG": 18.0,
+    "kcal": 230.0,
+    "source": "products.csv SP148 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP149",
+    "nameTh": "ไอศกรีม วอลล์ กะทิ",
+    "nameEn": "Wall's Coconut Ice Cream Cup",
+    "aliases": [
+      "wall's",
+      "walls",
+      "walls coconut ice cream cup",
+      "ไอศกรีม"
+    ],
+    "category": "Frozen desserts",
+    "family": "product-sp149",
+    "serving": "1 cup",
+    "servingSize": 70.0,
+    "priceSatang": 1500,
+    "sodiumMg": 40.0,
+    "sugarG": 15.0,
+    "kcal": 130.0,
+    "source": "products.csv SP149 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP150",
+    "nameTh": "ลูกอม ฮาร์ทบีท",
+    "nameEn": "Heartbeat Candy",
+    "aliases": [
+      "heartbeat",
+      "ลูกอม"
+    ],
+    "category": "Confectionery",
+    "family": "product-sp150",
+    "serving": "5 pcs",
+    "servingSize": 15.0,
+    "priceSatang": 500,
+    "sodiumMg": 0.0,
+    "sugarG": 12.0,
+    "kcal": 60.0,
+    "source": "products.csv SP150 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP151",
+    "nameTh": "คิทแคท",
+    "nameEn": "KitKat 4 finger",
+    "aliases": [
+      "kitkat"
+    ],
+    "category": "Confectionery",
+    "family": "product-sp151",
+    "serving": "1 bar",
+    "servingSize": 35.0,
+    "priceSatang": 2000,
+    "sodiumMg": 20.0,
+    "sugarG": 17.0,
+    "kcal": 180.0,
+    "source": "products.csv SP151 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP152",
+    "nameTh": "เมจิ ช็อกโกแลตนม",
+    "nameEn": "Meiji Milk Chocolate",
+    "aliases": [
+      "meiji",
+      "เมจิ"
+    ],
+    "category": "Confectionery",
+    "family": "product-sp152",
+    "serving": "1 bar",
+    "servingSize": 40.0,
+    "priceSatang": 2500,
+    "sodiumMg": 30.0,
+    "sugarG": 21.0,
+    "kcal": 220.0,
+    "source": "products.csv SP152 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP153",
+    "nameTh": "ปาปริก้าสาหร่าย มาชิตะ",
+    "nameEn": "Masita Seaweed Snack",
+    "aliases": [
+      "masita",
+      "ปาปริก้าสาหร่าย"
+    ],
+    "category": "Snacks",
+    "family": "product-sp153",
+    "serving": "1 pack",
+    "servingSize": 4.0,
+    "priceSatang": 1000,
+    "sodiumMg": 90.0,
+    "sugarG": 0.0,
+    "kcal": 25.0,
+    "source": "products.csv SP153 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP154",
+    "nameTh": "กล้วยตาก",
+    "nameEn": "Dried Banana (packaged)",
+    "aliases": [
+      "dried",
+      "dried banana"
+    ],
+    "category": "Snacks",
+    "family": "product-sp154",
+    "serving": "1 pack",
+    "servingSize": 50.0,
+    "priceSatang": 2000,
+    "sodiumMg": 5.0,
+    "sugarG": 26.0,
+    "kcal": 160.0,
+    "source": "products.csv SP154 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP155",
+    "nameTh": "มะม่วงอบแห้ง",
+    "nameEn": "Dried Mango (sweetened)",
+    "aliases": [
+      "dried",
+      "dried mango"
+    ],
+    "category": "Snacks",
+    "family": "product-sp155",
+    "serving": "1 pack",
+    "servingSize": 50.0,
+    "priceSatang": 3000,
+    "sodiumMg": 30.0,
+    "sugarG": 34.0,
+    "kcal": 170.0,
+    "source": "products.csv SP155 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP156",
+    "nameTh": "ถั่วอัลมอนด์อบ",
+    "nameEn": "Roasted Almonds (unsalted)",
+    "aliases": [
+      "roasted",
+      "roasted almonds"
+    ],
+    "category": "Snacks",
+    "family": "product-sp156",
+    "serving": "1 pack",
+    "servingSize": 30.0,
+    "priceSatang": 3000,
+    "sodiumMg": 0.0,
+    "sugarG": 1.3,
+    "kcal": 175.0,
+    "source": "products.csv SP156 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP157",
+    "nameTh": "กราโนล่า บาร์ เนเจอร์วัลเลย์",
+    "nameEn": "Nature Valley Oats & Honey Bar",
+    "aliases": [
+      "nature",
+      "กราโนล่า"
+    ],
+    "category": "Snacks",
+    "family": "product-sp157",
+    "serving": "1 bar (2 pcs)",
+    "servingSize": 42.0,
+    "priceSatang": 2500,
+    "sodiumMg": 160.0,
+    "sugarG": 12.0,
+    "kcal": 190.0,
+    "source": "products.csv SP157 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP158",
+    "nameTh": "ข้าวโอ๊ต เควกเกอร์",
+    "nameEn": "Quaker Instant Oats",
+    "aliases": [
+      "quaker",
+      "ข้าวโอ๊ต"
+    ],
+    "category": "Staples",
+    "family": "product-sp158",
+    "serving": "1 serving",
+    "servingSize": 40.0,
+    "priceSatang": 800,
+    "sodiumMg": 0.0,
+    "sugarG": 0.5,
+    "kcal": 150.0,
+    "source": "products.csv SP158 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP159",
+    "nameTh": "ซีเรียล คอร์นเฟลกส์ เคลล็อกส์",
+    "nameEn": "Kellogg's Corn Flakes",
+    "aliases": [
+      "kellogg's",
+      "kelloggs",
+      "kelloggs corn flakes",
+      "ซีเรียล"
+    ],
+    "category": "Staples",
+    "family": "product-sp159",
+    "serving": "1 serving",
+    "servingSize": 30.0,
+    "priceSatang": 1000,
+    "sodiumMg": 200.0,
+    "sugarG": 2.5,
+    "kcal": 115.0,
+    "source": "products.csv SP159 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+  },
+  {
+    "id": "SP160",
+    "nameTh": "ซีเรียล โกโก้ครั้นช์ เนสท์เล่",
+    "nameEn": "Nestlé Koko Krunch",
+    "aliases": [
+      "nestlé",
+      "ซีเรียล"
+    ],
+    "category": "Staples",
+    "family": "product-sp160",
+    "serving": "1 serving",
+    "servingSize": 30.0,
+    "priceSatang": 1000,
+    "sodiumMg": 70.0,
+    "sugarG": 7.0,
+    "kcal": 120.0,
+    "source": "products.csv SP160 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
   }
 ]

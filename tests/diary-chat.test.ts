@@ -10,7 +10,7 @@ test("local chat uses the Thai parser, keeps unmatched phrases and limits grocer
   const packaged = findFoods("มาม่า", "grocery");
   expect(packaged.length).toBeGreaterThan(0);
   expect(packaged.every((food) => food.id.startsWith("SP"))).toBe(true);
-  expect(findFoods("thai tea", "grocery")).toEqual([]);
+  expect(findFoods("thai tea", "grocery").every((food) => food.id.startsWith("SP"))).toBe(true); // Kartika's bottled Thai tea, never the cafe drink
 });
 
 test("score and swap questions return read-only answers", () => {
