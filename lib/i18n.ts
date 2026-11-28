@@ -3,6 +3,9 @@ import type { Food, Nutrients } from "./types";
 export type Language = "th" | "en";
 
 const en = {
+  bouquetLog: "Log a meal to grow your bouquet.",
+  bouquetMeaning: "Each 20 points grows one Thai flower.",
+  howScoringWorks: "How scoring works",
   food: "Food",
   health: "Health",
   rewards: "Rewards",
@@ -164,6 +167,9 @@ const en = {
 export type Labels = typeof en;
 
 const th: Labels = {
+  bouquetLog: "บันทึกมื้ออาหารเพื่อให้ช่อดอกไม้เติบโต",
+  bouquetMeaning: "ทุก 20 คะแนนจะทำให้ดอกไม้ไทยบานหนึ่งดอก",
+  howScoringWorks: "วิธีคำนวณคะแนน",
   food: "อาหาร",
   health: "สุขภาพ",
   rewards: "รางวัล",

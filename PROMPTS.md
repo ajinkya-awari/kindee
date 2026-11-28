@@ -210,3 +210,11 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Result** — Prateek’s elephant, score ring, appearance choices and calendar frame the existing confirmed meal flow. The Home ring and Health calendar use the same Sodium & Sugar Score as the diary and MCP. Food preserves drafts across navigation, keeps groceries separate and previews swaps before any change. Sample scores are labelled in history. The garden uses recorded activities, and the share card includes the score only when selected.
 
 **Verification** — New tests first failed on the missing dashboard navigation, nightly date refresh and Thai source notes. Mobile checks caught a Next.js dev indicator covering Home and a narrow share panel. All 103 tests passed with Redis on Node 24, along with typecheck, lint and production build. At 375 px, English and Thai Playwright runs covered the score ring, food confirmation, inline preview, calendar, Rewards, grocery exclusion, appearance, share controls and browser back. The streak and dictation regressions also passed.
+
+## 28 Nov 2026 — Prateek’s Thai bouquet and water progress (T12b)
+
+**Prompt** — Integrate the teammate’s new bouquet and hydration progress bar from `dc7c3b3` into the released dashboard.
+
+**Result** — Home grows the five original Thai flowers from the existing provisional Sodium & Sugar Score. Every 20 points completes a flower. A confirmed lunch scoring 75 grows three blooms and half of the fourth. An empty diary shows the planter with a link to Food. Health keeps its date-specific ring. The same artwork is available in the share editor.
+
+**Verification** — Three new dashboard tests first failed on the missing bouquet, flower growth and score meter. All 108 tests passed with Redis, followed by typecheck, lint and a production build on Node 24.

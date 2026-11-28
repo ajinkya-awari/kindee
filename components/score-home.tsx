@@ -1,4 +1,5 @@
-import type { CSSProperties } from "react";
+import { type CSSProperties, type RefObject } from "react";
+import { ThaiBouquet } from "./thai-bouquet";
 import { useLanguage } from "./language";
 import { foodName, servingLabel, sourceNote } from "../lib/i18n";
 import { foodById, mealTotals } from "../lib/catalogue";
@@ -10,7 +11,7 @@ import type { DiaryEntry } from "../lib/types";
 
 type DayProps = { entries: DiaryEntry[]; day: string };
 
-export function ScoreCard({ entries, day, title }: DayProps & { title: string }) {
+export function ScoreCard({ entries, day, title, home = false, previousHomeScoreRef }: DayProps & { title: string; home?: boolean; previousHomeScoreRef?: RefObject<number | null> }) {
   const { labels } = useLanguage();
   const intake = todaysIntake(entries, day);
   const points = intake ? score(intake) : null;
@@ -19,10 +20,15 @@ export function ScoreCard({ entries, day, title }: DayProps & { title: string })
       <small>{title} · {points === null ? labels.noScore : labels.scoreProvisional}</small>
       <h2>{labels.scoreTitle}</h2>
     </div>
-    <div className="score-ring" style={{ "--score": `${points ?? 0}%` } as CSSProperties}>
+    {home ? <div className="bouquet-display" role={points === null ? undefined : "meter"} aria-label={points === null ? undefined : labels.scoreTitle}
+      aria-valuemin={points === null ? undefined : 0} aria-valuemax={points === null ? undefined : 100} aria-valuenow={points ?? undefined}>
+      <ThaiBouquet score={points} previousHomeScoreRef={previousHomeScoreRef} /><div className="bouquet-score">{points ?? "—"}<small>/100</small></div>
+    </div> : <div className="score-ring" style={{ "--score": `${points ?? 0}%` } as CSSProperties}>
       <span>{points ?? "—"}<small>/100</small></span>
-    </div>
-    <p className="score-basis">{labels.scoreBasis}</p>
+    </div>}
+    {home ? <>{points === null && <a href="#food">{labels.bouquetLog}</a>}
+      <details className="score-basis"><summary>{labels.howScoringWorks}</summary><p>{labels.scoreBasis} {labels.bouquetMeaning}</p></details>
+    </> : <p className="score-basis">{labels.scoreBasis}</p>}
   </section>;
 }
 
