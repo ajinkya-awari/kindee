@@ -63,7 +63,7 @@ export function ThaiBouquet({ score, previousHomeScoreRef }: {
     })}</defs>
   <ellipse cx="323" cy="230" rx="237" ry="171" fill="#ecf1dc"/>
   <path d="M110 136q9 15 24 23-15 7-24 23-8-16-24-23 16-8 24-23m411-3q6 9 16 15-10 6-16 16-5-10-15-16 10-6 15-15M97 257q10 13 22 18-12 4-22 18-7-14-20-18 13-5 20-18" fill="none" stroke="#86a483" strokeWidth="2" opacity=".55"/>
-  
+
     {plants.map((plant, i) => <g key={plant.id} data-flower={plant.id}
       data-stage={growth[i].bloom === 1 ? "bloom" : growth[i].stem > 0 ? "growing" : "seed"}
       clipPath={`url(#${key}${plant.id})`}>

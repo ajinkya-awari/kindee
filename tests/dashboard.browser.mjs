@@ -14,8 +14,8 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(process.argv[2] ?? "http://localhost:3000");
     await page.locator(".welcome-banner > .elephant").waitFor();
-    const ringBox = await page.locator(".home-summary .thai-bouquet").boundingBox();
-    assert.ok(ringBox.width >= 165 && Math.abs(ringBox.x + ringBox.width / 2 - 187.5) < 4, "Home centers the Thai bouquet.");
+    const bouquetBox = await page.locator(".home-summary .thai-bouquet").boundingBox();
+    assert.ok(bouquetBox.width >= 165 && Math.abs(bouquetBox.x + bouquetBox.width / 2 - 187.5) < 4, "Home centers the Thai bouquet.");
     const yAt = async (name) => (await page.getByRole("heading", { name, exact: true }).boundingBox()).y;
     assert.ok(await yAt(label("Score history", "ประวัติคะแนน")) < await yAt(label("Nutrition focus", "สารอาหารที่ติดตาม")));
     const share = button(label("Create share card", "สร้างการ์ดแชร์"));
