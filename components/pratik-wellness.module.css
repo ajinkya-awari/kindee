@@ -19,7 +19,8 @@
 .waterButtons button:disabled { color: #8a9188; background: #f2f2e9; }
 .waterButtons .add { background: #2e5b49; color: #fff; border-color: transparent; }
 .goal { display: grid; gap: 3px; margin: 0 0 10px; }
-.goal progress { width: 100%; height: 6px; accent-color: #43867d; }
+.progress { width: min(100%, 28rem); height: .65rem; overflow: hidden; border-radius: 99px; background: #dcecf1; }
+.progress > span { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #398fb0, #65c1d6); transform-origin: left center; }
 .goal small { font-size: .78rem; }
 .settings { border-top: 1px solid var(--line, #d8d8c7); }
 .settings summary { padding: 10px 0 2px; cursor: pointer; font-size: .9rem; font-weight: 650; }

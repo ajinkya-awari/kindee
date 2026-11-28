@@ -54,6 +54,12 @@ export function logDisplayedWater(storage: LocalStore, selectedDay: string, dire
   if (live || selectedDay === today) changeWater(storage, today, direction);
 }
 
+export function waterGoalProgress(volume: number, goal: number | null) {
+  if (!goal) return null;
+  const ratio = volume / goal;
+  return { fraction: Math.min(1, ratio), percent: Math.round(100 * ratio), now: Math.min(volume, goal) };
+}
+
 export function configureWater(storage: LocalStore, size: number, goal: number | null) {
   if (!isVolume(size) || (goal !== null && !isVolume(goal))) throw new Error("Invalid glass size or goal");
   storage.setItem(waterSettingsKey, JSON.stringify({ size, goal }));
@@ -148,10 +154,12 @@ export function gardenSummary(entries: DiaryEntry[], day: string, garden: Garden
 
 export type ShareFormat = "story" | "feed";
 
-export function shareCardModel(score: number | null, day: string, format: ShareFormat, includeScore: boolean) {
+export function shareCardModel(score: number | null, day: string, format: ShareFormat, includeScore: boolean, includeBouquet = false) {
+  const value = score !== null && Number.isFinite(score) ? Math.max(0, Math.min(100, Math.round(score))) : null;
   return {
     width: 1080, height: format === "story" ? 1920 : 1350,
-    score: includeScore && score !== null && Number.isFinite(score) ? Math.max(0, Math.min(100, Math.round(score))) : null,
+    score: includeScore ? value : null,
+    bouquet: includeBouquet ? { value } : null,
     url: "https://kindee-gamma.vercel.app", day,
   };
 }
