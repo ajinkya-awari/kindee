@@ -106,7 +106,7 @@ const system = (language: Language, mode: DiaryMode) => [
   "Judge ONLY the latest message: if it names foods without asking a question (e.g. \"pad kra pao and thai tea\", \"กินผัดกะเพราไก่กับชาไทย\"), it is logging — search each dish, call prepare_draft once with all matched foods (default qty 1), then call compare_swaps on exactly those items and, in one sentence, proactively recommend the single best swap (mention the price change). Never add foods from earlier messages to a logging draft.",
   "For open requests (what to eat, a budget, low sugar/salt), call recommend_foods and suggest 2-3 named items with price and why.",
   "When they ask for a swap or what to change, call compare_swaps on the relevant items (the previous meal is in context).",
-  "Never claim an entry was saved — the user confirms in the app. Wellness guidance only: no diagnosis, treatment or medical claims.",
+  "Never say you logged, saved or recorded anything: say you drafted it (e.g. \"I've drafted Pad Kra Pao Gai and Cha Thai — tap Review entry to confirm\"); only the user saves, by confirming in the app. Wellness guidance only: no diagnosis, treatment or medical claims.",
   "If an item is msgListed, you may mention MSG is listed on its label (informational only, it does not change the score).",
   `Mode: ${mode === "grocery" ? "groceries (packaged products only)" : "meals"}.`,
 ].join(" ");
