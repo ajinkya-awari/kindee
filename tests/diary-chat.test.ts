@@ -29,3 +29,19 @@ test("daily chat questions use confirmed consumed meals only and keep an empty d
   expect(chatReply("วันนี้ได้รับน้ำตาลเท่าไหร่", "meal", "en", totals)).toEqual({ kind: "today", totals });
   expect(chatReply("What is my score today?", "meal", "en", null)).toEqual({ kind: "today", totals: null });
 });
+
+test("a confirmed turn and its follow-up use the edited servings and omit removed dishes", async () => {
+  const { replyForTurn } = await import("../lib/diary-chat");
+  const original = chatReply("thai tea and pad kra pao", "meal", "en", null);
+  const edited = [{ foodId: "TH005", servings: 2 }];
+  const confirmed = new Map([["turn-1", edited]]);
+  const reply = replyForTurn("turn-1", original, confirmed);
+  expect(reply).toMatchObject({ kind: "draft", items: edited });
+  expect(replyForTurn("different-turn", original, confirmed)).toEqual(original);
+  expect(chatReply("swap this", "meal", "en", null, "items" in reply ? reply.items : [])).toEqual({ kind: "swaps", items: edited });
+});
+
+test("Thai score questions resolve the previous meal or a named dish", () => {
+  expect(chatReply("คะแนนมื้อนี้", "meal", "th", null, [tea])).toEqual({ kind: "score", items: [tea] });
+  expect(chatReply("คะแนนของชาไทย", "meal", "th", null)).toEqual({ kind: "score", items: [tea] });
+});

@@ -13,6 +13,11 @@ export type ChatReply =
   | { kind: "today"; totals: ReturnType<typeof mealTotals> | null }
   | { kind: "help" };
 
+export function replyForTurn(id: string, reply: ChatReply, confirmed: ReadonlyMap<string, MealItem[]>): ChatReply {
+  const items = confirmed.get(id);
+  return reply.kind === "draft" && items ? { ...reply, items, ambiguous: [] } : reply;
+}
+
 function availableInMode(id: string, mode: DiaryMode) {
   return mode === "meal" || id.startsWith("SP");
 }
@@ -57,7 +62,7 @@ export function chatReply(message: string, mode: DiaryMode, language: Language,
   const swap = /(?:\bswaps?\b|ทดแทน|เปลี่ยนเมนู|เปลี่ยนเป็น)/iu.test(message);
   const score = /(?:\bscore\b|คะแนน)/iu.test(message);
   if (swap || score) {
-    const subject = message.replace(/^.*?(?:\bswaps?\b|\bscore\b|ทดแทน|เปลี่ยนเมนู|เปลี่ยนเป็น)\s*(?:for\s+|of\s+|ของ|สำหรับ)?/iu, "").replace(/[?？!]+$/u, "").trim();
+    const subject = message.replace(/^.*?(?:\bswaps?\b|\bscore\b|คะแนน|ทดแทน|เปลี่ยนเมนู|เปลี่ยนเป็น)\s*(?:for\s+|of\s+|ของ|สำหรับ)?/iu, "").replace(/[?？!]+$/u, "").trim();
     const matched = interpretForMode(subject, mode, language);
     const items = matched.items.length && !matched.unknown.length && !matched.ambiguous.length ? matched.items
       : /^(this|it|that|มื้อนี้|รายการนี้|นี้)?$/iu.test(subject) ? context : undefined;

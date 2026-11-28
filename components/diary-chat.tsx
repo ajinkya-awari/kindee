@@ -2,10 +2,11 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import {
-  chatReply, type ChatReply, type DiaryMode, type DraftMatch,
+  chatReply, replyForTurn, type ChatReply, type DiaryMode, type DraftMatch,
 } from "../lib/diary-chat";
 import { foodById, mealTotals } from "../lib/catalogue";
 import { foodName, mealAmounts } from "../lib/i18n";
+import type { MealItem } from "../lib/types";
 import { score } from "../lib/scoring";
 import { useLanguage } from "./language";
 import { SwapCard } from "./swap-card";
@@ -15,13 +16,13 @@ type Turn = { id: string; message: string; reply: ChatReply };
 type ChatProps = {
   mode: DiaryMode;
   today: ReturnType<typeof mealTotals> | null;
-  savedIds: Set<string>;
+  confirmed: ReadonlyMap<string, MealItem[]>;
   onReview: (review: Review) => void;
 };
 
-function Answer({ turn, mode, savedIds, onReview }: Omit<ChatProps, "today"> & { turn: Turn }) {
+function Answer({ turn, mode, confirmed, onReview }: Omit<ChatProps, "today"> & { turn: Turn }) {
   const { language, labels } = useLanguage();
-  const reply = turn.reply;
+  const reply = replyForTurn(turn.id, turn.reply, confirmed);
   if (reply.kind === "help") return <p>{mode === "grocery" ? labels.groceryHelp : labels.chatHelp}</p>;
   if (reply.kind === "swaps") return <SwapCard items={reply.items} />;
   if (reply.kind === "score" || reply.kind === "today") {
@@ -35,15 +36,15 @@ function Answer({ turn, mode, savedIds, onReview }: Omit<ChatProps, "today"> & {
       <li key={i}>{foodName(foodById.get(foodId)!, language)} × {servings}</li>)}</ul>}
     {reply.unknown.length > 0 && <p>{labels.unmatched.replace("{items}", () => reply.unknown.join(", "))}</p>}
     {reply.items.length > 0 || reply.ambiguous.length > 0 ? <>
-      <p>{savedIds.has(turn.id) ? labels.savedEntry : labels.draftReady}</p>
-      {!savedIds.has(turn.id) && <button type="button" onClick={() => onReview({ id: turn.id, match: reply, mode })}>
+      <p>{confirmed.has(turn.id) ? labels.savedEntry : labels.draftReady}</p>
+      {!confirmed.has(turn.id) && <button type="button" onClick={() => onReview({ id: turn.id, match: reply, mode })}>
         {labels.reviewEntry} <span aria-hidden="true">→</span>
       </button>}
     </> : <p>{mode === "grocery" ? labels.groceryHelp : labels.chatHelp}</p>}
   </>;
 }
 
-export function DiaryChat({ mode, today, savedIds, onReview }: ChatProps) {
+export function DiaryChat({ mode, today, confirmed, onReview }: ChatProps) {
   const { language, labels } = useLanguage();
   const [threads, setThreads] = useState<Record<DiaryMode, Turn[]>>({ meal: [], grocery: [] });
   const [texts, setTexts] = useState({ meal: "", grocery: "" });
@@ -57,7 +58,8 @@ export function DiaryChat({ mode, today, savedIds, onReview }: ChatProps) {
   function send() {
     const message = texts[mode].trim();
     if (!message) return;
-    const previous = turns.at(-1)?.reply;
+    const last = turns.at(-1);
+    const previous = last && replyForTurn(last.id, last.reply, confirmed);
     const context = previous && "items" in previous ? previous.items : undefined;
     const reply = chatReply(message, mode, language, today, context);
     const turn = { id: crypto.randomUUID(), message, reply };
@@ -74,7 +76,7 @@ export function DiaryChat({ mode, today, savedIds, onReview }: ChatProps) {
       {turns.map((turn) => <Fragment key={turn.id}>
         <article className="turn user-turn"><small>{labels.you}</small><div className="bubble">{turn.message}</div></article>
         <article className="turn"><small>KinDee</small><div className="bubble">
-          <Answer turn={turn} mode={mode} savedIds={savedIds} onReview={onReview} />
+          <Answer turn={turn} mode={mode} confirmed={confirmed} onReview={onReview} />
         </div></article>
       </Fragment>)}
     </div>

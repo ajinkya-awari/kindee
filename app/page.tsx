@@ -80,7 +80,7 @@ export default function Home() {
         {(["meal", "grocery"] as const).map((value) => <button key={value} aria-pressed={mode === value}
           onClick={() => setMode(value)}>{value === "meal" ? labels.meals : labels.groceries}</button>)}
       </div>
-      <DiaryChat mode={mode} savedIds={new Set(entries.map((entry) => entry.id))} today={todaysIntake(entries, today)} onReview={setReview} />
+      <DiaryChat mode={mode} confirmed={new Map(entries.map((entry) => [entry.id, entry.items]))} today={todaysIntake(entries, today)} onReview={setReview} />
       <CatalogueBrowser key={mode} mode={mode} onReview={setReview} />
       <section className="card entries"><h2>{labels.todayEntries}</h2>
         {visibleEntries.length ? <ul>{visibleEntries.toReversed().flatMap((entry) => entry.items.map((item, index) => {
