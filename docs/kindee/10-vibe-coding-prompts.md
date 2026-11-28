@@ -112,7 +112,7 @@ with a screenshot description.
 
 **14. Pre-deploy hardening**
 ```
-Prepare for deploy: run the security checklist in docs/hackathon-kit/06-security-checklist.md, remove placeholder
+Prepare for deploy: run the security checklist in docs/kindee/06-security-checklist.md, remove placeholder
 code and narrating comments, replace weak types, make sure build passes on a clean checkout. Show the output.
 ```
 

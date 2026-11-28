@@ -36,7 +36,7 @@ Point it at the same rules so both agents agree:
 # KinDee
 Read AGENTS.md first — it is the source of truth for build commands and code rules.
 - Codex does most of the implementation (it is judged). Claude helps with setup, git, deploys, debugging and the deck.
-- Before deploying: run the checklist in docs/hackathon-kit/06-security-checklist.md.
+- Before deploying: run the checklist in docs/kindee/06-security-checklist.md.
 ```
 
 ## PROMPTS.md (for the "Use of Codex" score)

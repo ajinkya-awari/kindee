@@ -20,7 +20,7 @@
 
 **Team (write access):** `ajinkya-awari` (admin), `skarthika567`, `PratikChakrabortyaz`, `sankygit`.
 
-## Decide in the first 30 minutes
+## Decide in the first 30 minutes (also read design/DESIGN-SUMMARY.md → "Mismatches")
 
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
@@ -28,6 +28,7 @@
 | 2 | **Python vs TypeScript** | A: Codex ports scoring to `lib/scoring.ts` · B: separate Python API | A — simpler deploy, and a clear Codex task with the existing tests as the spec |
 | 3 | **Pre-event work** | FAQ: work must happen during the event; disclose prior ideas | Ask at check-in. Disclose the plan, data and 26 Nov scoring code in the submission, or rebuild scoring with Codex today |
 | 4 | **Swap engine** | Not built yet (candidate search, same dish family, 10% cap) | Top priority after manual logging |
+| 6 | **Price cap** — deck says 5%, AGENTS.md says 10%, brief says "open" | 5% · 10% | Pick one; make deck, tests and code match (see design/DESIGN-SUMMARY.md) |
 | 5 | **Who integrates** | One person merges to `main`, one backup | Agree at 11:00 |
 
 ## Data notes
