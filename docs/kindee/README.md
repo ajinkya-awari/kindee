@@ -9,6 +9,7 @@ Skempton 164, Imperial College London.
 
 | File | What's inside | When | Open it with |
 |---|---|---|---|
+| [setup/](setup/README.md) | **One-command laptop setup** (Windows + Mac), Codex setup prompt, start shortcuts | Before 11:00 | `bash docs/kindee/setup/setup-mac.sh` · `powershell -ExecutionPolicy Bypass -File docs\kindee\setup\setup-windows.ps1` |
 | [TEAM-TASKS.md](TEAM-TASKS.md) | 4 roles, file ownership, branches, exact commands per role | 11:00 | `open docs/kindee/TEAM-TASKS.md` |
 | [design/DESIGN-SUMMARY.md](design/DESIGN-SUMMARY.md) | Look, 4 screens, architecture, score, swaps, MVP scope, **mismatches to settle** | 10:30 | `open docs/kindee/design/DESIGN-SUMMARY.md` |
 | [03-kindee-project.md](03-kindee-project.md) | Idea, repos, team, decisions to make first, data, risks | 09:30 | `open docs/kindee/03-kindee-project.md` |

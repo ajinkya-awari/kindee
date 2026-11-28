@@ -21,23 +21,18 @@ ask its owner, or put it in your PR description for the integrator.
 
 ## Everyone: one-time setup (first 10 minutes)
 
+Follow **[setup/README.md](setup/README.md)** — it is automated:
+
 ```bash
-# 1. Get the code (accept the GitHub invite first)
-git clone https://github.com/ajinkya-awari/kindee.git
-cd kindee
-
-# 2. Sign in to Codex with YOUR OWN account and check your usage
-npm install -g @openai/codex        # if not installed
-codex login
-codex                               # then type /status to see your limits
-
-# 3. After Role A pushes the scaffold (~11:30)
-git switch main && git pull --ff-only
-npm ci
-npm run dev                         # opens http://localhost:3000
+# Windows (PowerShell, inside the kindee folder)
+powershell -ExecutionPolicy Bypass -File docs\kindee\setup\setup-windows.ps1
+# Mac (Terminal, inside the kindee folder)
+bash docs/kindee/setup/setup-mac.sh
 ```
 
-Mac and Windows use the same commands (Windows: run them in PowerShell or Git Bash).
+Or paste [setup/CODEX-SETUP-PROMPT.md](setup/CODEX-SETUP-PROMPT.md) into your own Codex and let it do the setup.
+
+Start every session with the **"KinDee - codex"** Desktop shortcut (Windows) or `kindee-codex` (Mac).
 
 ## Everyone: the loop for every task
 
