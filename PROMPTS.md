@@ -120,3 +120,19 @@ All 56 tests, typecheck, lint and build passed. Using the real Upstash preview
 namespace with npm run dev, Playwright at 375 px submitted test@example.com on
 /pilot (HTTP 200). The count went from 0 to 1. Removing only the synthetic
 record and its limiter member restored the GET response to `{"count":0}`.
+
+## T2 · Offer swaps across four food families
+
+**Prompt** — Add comparable options for a third and fourth family, label estimates,
+and verify the catalogue through the existing eligibility and ranking logic.
+
+**Result** — Three new assertions failed against the two-family catalogue.
+All 42 tests, typecheck, lint and build then passed. At 375 px, a single Oishi
+Honey Lemon entry offered an equal-price 380 ml unsweetened bottle. The preview
+showed an estimated 30 g sugar reduction and preserved the saved meal on reload.
+[Catalogue and tests](https://github.com/ajinkya-awari/kindee/commit/f10d72b901d614d52acac8b6b664f4186fa5b94a)
+
+**Evidence handoff** — Added both 16 oz Karun drinks from the dated price listing
+in EVIDENCE.md. The regression test failed before the records existed and then
+verified a 0% price change and an estimated 24 g sugar reduction. On the rebased
+branch all 60 tests, typecheck, lint and build passed.
