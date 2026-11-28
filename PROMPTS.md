@@ -1,5 +1,15 @@
 # Codex prompt log
 
+## T3 · Two ranked swap ideas and app icon
+
+**Prompt** — Display the two highest-ranked swaps and add a KinDee favicon.
+
+**Verification** — At 375 px, the original Swaps screen offered only one idea
+when the diary supported two. The updated screen passed zero-, one- and two-option
+checks, served the icon with HTTP 200, and preserved the diary through both previews.
+All 56 tests, typecheck, lint and build passed.
+[Implementation commit](https://github.com/ajinkya-awari/kindee/commit/68f6bda40483ccf2e7af1c230bcc1a4f1e2608a4)
+
 ## 2026-11-28 · Role A · Next.js scaffold
 
 **Prompt**
