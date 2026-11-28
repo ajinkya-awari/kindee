@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BrandHeader, useLanguage } from "./language";
 import { Elephant, MarketBoat } from "./dashboard-art";
+import { ProfileMenu } from "./profile-menu";
 
 export const dashboardViews = ["home", "food", "health", "rewards"] as const;
 export type DashboardView = (typeof dashboardViews)[number];
@@ -64,7 +65,7 @@ export function DashboardHeader({ view, appearance, onChange, identity }: {
   const [open, setOpen] = useState(false);
   const { labels } = useLanguage();
   return <>
-    <BrandHeader identity={identity}><button type="button" onClick={() => setOpen(true)}>{labels.appearance}</button></BrandHeader>
+    <BrandHeader identity={identity}><ProfileMenu /><button type="button" onClick={() => setOpen(true)}>{labels.appearance}</button></BrandHeader>
     <nav className="site-nav" aria-label={labels.screens}>
       {dashboardViews.map((name) => <a key={name} href={'#' + name} aria-current={view === name ? "page" : undefined}>{labels[name]}</a>)}
     </nav>

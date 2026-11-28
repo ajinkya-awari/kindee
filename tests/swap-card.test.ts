@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
-import { SwapCard } from "../components/swap-card";
+import { bestSwapsPerItem, SwapCard } from "../components/swap-card";
 import { useLanguage } from "../components/language";
 import { dictionary, type Language } from "../lib/i18n";
 import type { MealItem } from "../lib/types";
@@ -33,4 +33,29 @@ test.each([
 
 test("a small sugar reduction still displays a nonzero amount", () => {
   expect(chips("en", [{ foodId: "TH005", servings: 0.0001 }])).toContain("−0.002 g sugar");
+});
+
+function headings(items: MealItem[], maxPriceSatang?: number) {
+  vi.mocked(useLanguage).mockReturnValue({ language: "en", labels: dictionary.en });
+  const html = renderToStaticMarkup(createElement(SwapCard, { items, maxPriceSatang }));
+  return Array.from(html.matchAll(/<h3 class="swap-original">([^<]*)<\/h3>/g), (match) => match[1]);
+}
+
+const lunch: MealItem[] = [{ foodId: "TH001", servings: 1 }, { foodId: "TH005", servings: 1 }];
+
+test("kra pao and Thai tea each get their own swap group", () => {
+  expect(headings(lunch).toSorted()).toEqual(["Cha Thai", "Pad Kra Pao Gai"]);
+  expect(Object.fromEntries(bestSwapsPerItem(lunch).map((swap) => [swap.original.id, swap.food.id])))
+    .toEqual({ TH001: "TH001-variant", TH005: "TH005-variant" });
+});
+
+test("duplicate foods merge into one group with summed servings", () => {
+  const items = [{ foodId: "TH005", servings: 1 }, { foodId: "TH005", servings: 1 }];
+  expect(bestSwapsPerItem(items).map((swap) => [swap.original.id, swap.servings])).toEqual([["TH005", 2]]);
+  expect(headings(items)).toEqual(["Cha Thai"]);
+});
+
+test("a per-item budget excludes swaps priced above it", () => {
+  expect(bestSwapsPerItem(lunch, 6000).map((swap) => swap.food.id)).toEqual(["TH005-variant"]);
+  expect(headings(lunch, 0)).toEqual([]);
 });

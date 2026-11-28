@@ -12,11 +12,18 @@ import { foodName, servingLabel } from "../lib/i18n";
 import type { DiaryEntry, MealItem } from "../lib/types";
 import { MsgBadge } from "./msg-badge";
 
-export function FoodDiary({ entries, today, onPreview, onReview }: {
+const removeLabels = {
+  en: { remove: "Remove", removeItem: (name: string) => `Remove ${name}` },
+  th: { remove: "ลบ", removeItem: (name: string) => `ลบรายการนี้: ${name}` },
+};
+
+export function FoodDiary({ entries, today, onPreview, onReview, onRemove, maxPriceSatang }: {
   entries: DiaryEntry[]; today: string;
   onPreview: (id: string, item: MealItem) => void; onReview: (review: Review) => void;
+  onRemove?: (entryId: string, itemIndex: number) => void; maxPriceSatang?: number;
 }) {
   const { language, labels } = useLanguage();
+  const local = removeLabels[language] ?? removeLabels.en;
   const [mode, setMode] = useState<DiaryMode>("meal");
   const meals = consumedEntries(entries);
   const visibleEntries = entries.filter((entry) => entry.date === today && !entry.sample && (entry.mode ?? "meal") === mode);
@@ -32,14 +39,20 @@ export function FoodDiary({ entries, today, onPreview, onReview }: {
     <section className="card entries"><h2>{labels.todayEntries}</h2>
       {visibleEntries.length ? <ul>{visibleEntries.toReversed().flatMap((entry) => entry.items.map((item, index) => {
         const food = foodById.get(item.foodId)!;
-        return <li key={`${entry.id}-${index}`}><strong>{foodName(food, language)}</strong><MsgBadge food={food} />
-          <small>{item.servings} × {servingLabel(food.serving, labels)}</small></li>;
+        const name = foodName(food, language);
+        return <li key={`${entry.id}-${index}`} className={onRemove ? "entry-item" : undefined}>
+          <div><strong>{name}</strong><MsgBadge food={food} />
+            <small>{item.servings} × {servingLabel(food.serving, labels)}</small></div>
+          {onRemove && <button type="button" className="entry-remove" aria-label={local.removeItem(name)}
+            onClick={() => onRemove(entry.id, index)}>{local.remove}</button>}</li>;
       }))}</ul> : <p>{labels.confirmedHere}</p>}
       {mode === "meal" && todayMeals.length > 0 && <details className="entry-swaps">
         <summary>{labels.swapIdeas}</summary>
-        <SwapCard showHeading={false} items={todayMeals.flatMap((meal) => meal.items)} onPreview={(source) => {
-          const meal = todayMeals.find((entry) => entry.items.some((item) => item.foodId === source.foodId && item.servings === source.servings));
-          if (meal) onPreview(meal.id, source);
+        <SwapCard showHeading={false} maxPriceSatang={maxPriceSatang} items={todayMeals.flatMap((meal) => meal.items)} onPreview={(source) => {
+          // Swaps merge duplicate foods, so match the first logged item of that food.
+          const meal = todayMeals.find((entry) => entry.items.some((item) => item.foodId === source.foodId));
+          const item = meal?.items.find((logged) => logged.foodId === source.foodId);
+          if (meal && item) onPreview(meal.id, item);
         }} />
       </details>}
       <LoggingProgress entries={meals} today={today} />
