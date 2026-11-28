@@ -14,8 +14,14 @@ export type ChatReply =
   | { kind: "help" };
 
 export function replyForTurn(id: string, reply: ChatReply, confirmed: ReadonlyMap<string, MealItem[]>): ChatReply {
-  const items = confirmed.get(id);
-  return reply.kind === "draft" && items ? { ...reply, items, ambiguous: [] } : reply;
+  if (reply.kind === "draft") {
+    const items = confirmed.get(id);
+    if (items) return { ...reply, items, ambiguous: [] };
+  } else if ((reply.kind === "score" || reply.kind === "swaps") && reply.sourceId) {
+    const items = confirmed.get(reply.sourceId);
+    if (items) return { ...reply, items };
+  }
+  return reply;
 }
 
 function availableInMode(id: string, mode: DiaryMode) {

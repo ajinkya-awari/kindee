@@ -29,6 +29,11 @@ try {
     assert.equal(await currentDiary(), null);
     await button(label("Close preview", "ปิดตัวอย่าง")).click();
     await button(label("Review entry", "ตรวจสอบรายการ")).click();
+    if (!thai) {
+      const quantities = page.getByRole("dialog").getByRole("spinbutton");
+      assert.equal(await quantities.count(), 2);
+      for (const quantity of await quantities.all()) await quantity.fill("2");
+    }
     await button(label("Confirm meal", "ยืนยันมื้ออาหาร")).click();
     await page.getByText(label("1-day logging streak", "บันทึกมื้ออาหารต่อเนื่อง 1 วัน")).waitFor();
     const saved = await currentDiary();
@@ -36,7 +41,9 @@ try {
     if (thai) {
       await button(label("Swaps", "ตัวเลือกทดแทน")).click();
     } else {
+      await page.getByText("Cha Thai · ฿80.00", { exact: true }).waitFor();
       await send("score this");
+      await page.locator(".turn").last().getByText("40/100", { exact: true }).waitFor();
       await send("swap this");
     }
     const eligibleOpen = thai ? open : page.locator(".turn").last().getByRole("button", { name: "Swap it", exact: true }).first();
@@ -52,7 +59,7 @@ try {
     });
     await eligibleOpen.click();
     await page.getByText(error, { exact: true }).waitFor();
-    await page.getByText(/100\/100/).waitFor();
+    await page.getByRole("status").getByText(thai ? /100\/100/ : /65\/100/).waitFor();
     assert.deepEqual(await currentDiary(), saved);
     await button(label("Close preview", "ปิดตัวอย่าง")).click();
     await eligibleOpen.click();
@@ -63,7 +70,7 @@ try {
     await page.reload();
     await page.getByText(earned, { exact: true }).waitFor();
     await page.locator(".wellness").click();
-    await page.getByText("75/100", { exact: true }).waitFor();
+    await page.getByText(thai ? "75/100" : "40/100", { exact: true }).last().waitFor();
     assert.deepEqual(await currentDiary(), marked);
     assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ["kindee.diary.v1"]);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 375), true);

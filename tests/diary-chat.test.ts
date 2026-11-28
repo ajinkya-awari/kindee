@@ -63,3 +63,17 @@ test("only contextual meal answers carry their source turn into a swap preview",
   expect(followup("swap for thai tea")).not.toHaveProperty("sourceId");
   expect(followup("swap this", "grocery")).not.toHaveProperty("sourceId");
 });
+
+test("contextual swap and score turns follow serving edits made after the question", async () => {
+  const { replyForTurn } = await import("../lib/diary-chat");
+  const edited = [{ ...tea, servings: 2 }];
+  const confirmed = new Map([["lunch", edited]]);
+  for (const question of ["swap this", "score this"]) {
+    const before = chatReply(question, "meal", "en", null, [tea], "lunch");
+    expect(replyForTurn("question", before, new Map())).toMatchObject({ items: [tea] });
+    const after = replyForTurn("question", before, confirmed);
+    expect(after).toMatchObject({ items: edited, sourceId: "lunch" });
+    const named = chatReply(question.replace("this", "for thai tea"), "meal", "en", null, edited, "lunch");
+    expect(replyForTurn("question", named, confirmed)).toMatchObject({ items: [tea] });
+  }
+});
