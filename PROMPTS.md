@@ -218,3 +218,9 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Result** — Home grows the five original Thai flowers from the existing provisional Sodium & Sugar Score. Every 20 points completes a flower. A confirmed lunch scoring 75 grows three blooms and half of the fourth. An empty diary shows the planter with a link to Food. Health keeps its date-specific ring. The same artwork is available in the share editor.
 
 **Verification** — Three new dashboard tests first failed on the missing bouquet, flower growth and score meter. All 108 tests passed with Redis, followed by typecheck, lint and a production build on Node 24.
+
+## Role A · Judge presentation
+
+**Request.** Use the production dashboard for the pitch, confirm the lunch journey at 375 px in Thai and English, refresh the presentation and make it accessible to judges.
+
+**Result.** Six slides use production screenshots and the confirmed lunch’s 75/100 score. The separately labelled preview rises to 100/100 at the same estimated ฿40. The real Karun menu example cites the dated listing for its two ฿110 drinks. The pilot QR opens the consent form. The PDF is served at `/kindee-pitch.pdf`. [Dashboard release](https://github.com/ajinkya-awari/kindee/pull/29) · [Bouquet release](https://github.com/ajinkya-awari/kindee/pull/30)
