@@ -22,7 +22,6 @@ gh auth login --hostname github.com --git-protocol https --web
 cd ~ && gh repo clone ajinkya-awari/kindee && cd kindee
 ```
 
-> Until PR #1 is merged, also run `git switch docs/hackathon-kit` so the setup files are there.
 
 ## Step 2 — Run the setup script (installs everything, safe to re-run)
 
