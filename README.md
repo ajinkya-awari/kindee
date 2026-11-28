@@ -1,3 +1,48 @@
+# KinDee integration preview
+
+The integration branch runs the Sanky Vite app with the Thai frontend. Use Node 24
+and run these commands from this checkout:
+
+```powershell
+npm ci
+npm run dev -- --host 127.0.0.1
+npm test
+npm run build
+```
+
+Vite serves the local interface and the catalogue fallback. To test the Vercel
+function locally, link the approved project with `vercel link`, configure its
+Development environment, and use `vercel dev`. The function reads
+`OPENAI_API_KEY` and the optional `OPENAI_MODEL` on the server. Keep both out
+of public Vite variables and tracked files.
+
+For a preview after approval, use the team project with the repository root,
+Vite preset, `npm run build`, and `dist` output. Verify that project settings
+agree with `vercel.json`. Set the same server-side variables for Preview, then
+run `vercel deploy` from this checkout. Confirm the resulting URL's access in
+Vercel Deployment Protection before sharing and exercise `/api/interpret` on
+that preview. The public frontend uses hash links such as `/#health` so direct
+visits and refreshes resolve through the same Vite entry point.
+
+The client and function consume the same bundled catalogue. Source CSVs and
+Python are needed only to regenerate it via `python -B scripts/catalogue.py`.
+The daily score uses the existing seven-nutrient rules and bundled Thai
+references. Browser diaries carry no completed-day flag. History scores are
+provisional. Old same-origin diary entries are read from `kindee.diary.v1`;
+confirmed edits use `kindee.sanky.diary.v2` without overwriting the old key.
+Different browser origins do not share diary storage.
+
+Registration awaits Sadhna's shared profile integration. The presentation
+receives optional name, priority keys, eligibility and score weights.
+Unsupported and child profiles must supply an explicit eligibility state and
+use approved age-appropriate configuration before receiving any personalised
+score. Rewards are labelled previews while activity and persistence contracts
+are pending.
+
+---
+
+The original proposal below records the earlier Next.js plan.
+
 # KinDee hackathon proposal
 
 **KinDee helps people log what they eat and find a familiar Thai food swap that costs at most 10% more.** The first user is someone like Nok, a Bangkok office worker buying lunch near work. She wants to see how a small change, such as ordering the same Thai tea less sweet, affects her day and what she will pay.

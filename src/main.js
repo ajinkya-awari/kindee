@@ -1,12 +1,29 @@
 import MarkdownIt from 'markdown-it'
 import './style.css'
+import './experience.css'
+import { readDiary, recordDay, writeDiary } from './diary.js'
+import { dayData, marketMatch } from './experience-data.js'
+import { appearance, copy, dashboard, health, marketScene, nutrition, rewards, shell } from './experience.js'
 import database from './catalogue.json'
 import {nutrients,score,swaps,bangkokDay} from './rules.js'
 const {items,targets}=database
 const byId=new Map(items.map(i=>[i.id,i]))
 const $=id=>document.getElementById(id)
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-let thai=localStorage.kindeeLanguage==='th', mode='meal', draft=[], scanner=null, draftTime='', reviewed=false
+function setting(key, fallback) {
+  try { return localStorage.getItem(key) ?? fallback } catch { return fallback }
+}
+function setSetting(key,value) {
+  try { localStorage.setItem(key,value) } catch { /* Session state remains available. */ }
+}
+const [legacyLanguage,legacyMode,legacyTheme]=setting('kindee:appearance:v1','en:classic:lotus-garden').split(':')
+let thai=setting('kindeeLanguage',legacyLanguage)==='th', mode='meal', draft=[], scanner=null, draftTime='', reviewed=false
+let interfaceMode=setting('kindee.interface',legacyMode||'classic')==='playful'?'playful':'classic'
+let theme=setting('kindee.theme',legacyTheme==='floating-market'?'market':'garden')==='market'?'market':'garden'
+let selectedDate='', calendarMonth='', marketCategory='', cosmetic='', searchText='', catalogueOpen=false
+const view=()=> ['food','health','rewards'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home'
+const profile={} // Shared profile owner supplies identity, eligibility and reference configuration.
+
 const t=(en,th)=>thai?th:en
 const title=i=>thai?i.thai_name:i.name
 const money=v=>'฿'+Number(v.toFixed(2))
@@ -14,29 +31,92 @@ const labels={sodium:['Sodium','โซเดียม'],total_sugar:['Total suga
 const label=k=>t(...labels[k])
 const unit=k=>['sodium','cholesterol'].includes(k)?'mg':'g'
 const num=v=>Number(v.toFixed(1))
-const key='kindee.diary.v1'
-function records(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
-function today(){return records().filter(r=>bangkokDay(new Date(r.at))===bangkokDay())}
+function records(){try{return readDiary(window.localStorage)}catch{return []}}
+function today(){return records().filter(r=>recordDay(r)===bangkokDay())}
 function totals(){
-  const result=Object.fromEntries(nutrients.map(k=>[k,0]))
-  const rows=today().filter(r=>r.mode==='meal' && byId.has(r.id))
-  for(const r of rows)for(const k of nutrients)result[k]+=byId.get(r.id).nutrition[k]*r.qty
-  return {result,points:rows.length?score(result,targets):null}
+  const {totals:result,scoringTotals,points}=dayData(records(),bangkokDay(),byId,targets,profile.ageSupport,profile.weights)
+  return {result,scoringTotals,points}
+}
+function alternatives(item){return swaps(item,items,targets,profile.weights)}
+function recommendation(){
+  if(['unsupported','child'].includes(profile.ageSupport))return undefined
+  return today().filter(row=>row.mode==='meal'&&byId.has(row.id)).flatMap(row=>{
+    const original=byId.get(row.id)
+    const best=alternatives(original)[0]
+    return best?[{...best,original}]:[]
+  }).sort((a,b)=>b.value-a.value)[0]
+}
+function openSwaps(id){
+  const original=byId.get(id)
+  if(!original)return
+  const options=['unsupported','child'].includes(profile.ageSupport)?[]:alternatives(original).slice(0,3)
+  modal('<h2>'+t('Compare food swaps','เปรียบเทียบเมนูทางเลือก')+'</h2><p>'+esc(title(original))+'</p>'+
+    (options.length?options.map(option=>'<div class="entry"><b>'+esc(title(option.item))+'</b><p>'+
+    t('Equivalent-serving estimated price','ราคาโดยประมาณสำหรับปริมาณเท่ากัน')+' · '+money(option.price)+' · +'+num(option.gain)+' '+
+    t('item points','คะแนนอาหาร')+'</p><small>'+nutrients.map(key=>label(key)+' '+num(option.intake[key]-original.nutrition[key])+' '+unit(key)).join(' · ')+
+    '</small><p><small>'+esc(option.item.data_status)+' · '+esc(option.item.source_notes)+'</small></p></div>').join(''):
+    '<p>'+t('No eligible alternative is available.','ไม่มีเมนูทางเลือกที่ตรงตามเงื่อนไข')+'</p>'))
 }
 function modal(html){$('panel').innerHTML=html;if(!$('sheet').open)$('sheet').showModal()}
 $('close').onclick=()=>$('sheet').close()
 $('sheet').onclose=()=>{scanner?.stop();scanner=null}
 function openBreakdown(){
-  const {result}=totals()
-  modal('<h2>'+t('Nutrient breakdown','สารอาหารวันนี้')+'</h2><p>'+t('Consumed today · default Thai reference profile','บริโภควันนี้ · ค่าอ้างอิงไทยทั่วไป')+'</p>'+nutrients.map(k=>'<div class="entry"><div class="row between"><b>'+label(k)+'</b><span>'+num(result[k])+' / '+targets[k]+' '+unit(k)+'</span></div><progress max="'+targets[k]+'" value="'+result[k]+'"></progress>'+(result[k]>targets[k] && !['protein','dietary_fibre'].includes(k)?'<small>'+t('Above reference limit','สูงกว่าเกณฑ์อ้างอิง')+'</small>':'')+'</div>').join(''))
+  const language=thai?'th-TH':'en-GB'
+  const {result,points}=totals()
+  modal(nutrition({totals:result,points},targets,copy(thai),language,profile))
+  $('panel').querySelector('details').open=true
 }
 function render(){
+  const page=view(), ui=copy(thai)
+  document.documentElement.lang=thai?'th':'en'
+  document.documentElement.dataset.mode=interfaceMode
+  document.documentElement.dataset.theme=theme
+  $('close').setAttribute('aria-label',t('Close','ปิด'))
+  const data={records:records(),byId,targets,thai,profile}
   const {points}=totals()
-  $('app').innerHTML='<header><b class="logo">Kin<i>Dee</i> กินดี</b><button id="language">'+t('ภาษาไทย','English')+'</button></header><main><div class="hero"><div><small>'+new Intl.DateTimeFormat(thai?'th-TH':'en-GB',{timeZone:'Asia/Bangkok',dateStyle:'full'}).format(new Date())+'</small><h1>'+t('Your food diary','บันทึกอาหาร')+'</h1></div><button class="score" id="score">'+t('Wellness score','คะแนนสุขภาวะ')+'<strong>'+(points===null?'—':Math.round(points))+'</strong>'+t('Nutrients ↗','สารอาหาร ↗')+'</button></div><div class="row"><button id="meal">'+t('Meals','มื้ออาหาร')+'</button><button id="grocery">'+t('Groceries','ของชำ')+'</button></div>'+chatSection()+'<details class="card catalogue"><summary>'+t('Browse catalogue','เปิดรายการอาหาร')+'</summary><label class="label" for="search">'+t('Search the catalogue','ค้นหารายการอาหาร')+'</label><input type="search" id="search" placeholder="'+t('Dish, product or brand','ชื่ออาหาร สินค้า หรือยี่ห้อ')+'"><div id="results" class="list"></div></details><section class="card"><h2>'+t('Today’s entries','รายการวันนี้')+'</h2><div id="diary"></div></section></main>'
+  const foodContent=()=>'<div class="hero"><div><h1>'+ui.food+'</h1></div><button class="score" id="score">'+ui.score+'<strong>'+
+   (points===null?'—':Math.round(points))+'</strong>'+ui.full+'</button></div>'+
+   (theme==='market'?marketScene(thai,marketCategory):'')+
+   '<div class="row"><button id="meal">'+t('Meals','มื้ออาหาร')+'</button><button id="grocery">'+t('Groceries','ของชำ')+'</button></div>'+
+   '<details class="card catalogue"'+(catalogueOpen?' open':'')+'><summary>'+t('Browse catalogue','เปิดรายการอาหาร')+'</summary><label class="label" for="search">'+t('Search the catalogue','ค้นหารายการอาหาร')+'</label><input type="search" id="search" placeholder="'+t('Dish, product or brand','ชื่ออาหาร สินค้า หรือยี่ห้อ')+'"><div id="results" class="list"></div></details>'+
+   chatSection()+'<section class="card"><h2>'+t('Today’s entries','รายการวันนี้')+'</h2><div id="diary"></div></section>'
+  const content=page==='food'?foodContent():page==='health'?health({...data,selection:selectedDate,month:calendarMonth}):
+    page==='rewards'?rewards(thai,cosmetic):dashboard({...data,recommendation:recommendation()})
+  $('app').innerHTML=shell(content,page,thai)
+  $('language').onclick=()=>{thai=!thai;setSetting('kindeeLanguage',thai?'th':'en');render()}
+  $('appearance').onclick=()=>{
+    modal(appearance(thai,interfaceMode,theme,profile.name))
+    $('choose-mode').onchange=e=>{interfaceMode=e.target.value;setSetting('kindee.interface',interfaceMode);render()}
+    $('choose-theme').onchange=e=>{theme=e.target.value;setSetting('kindee.theme',theme);render()}
+  }
+  $('app').querySelectorAll('[data-feature-swap]').forEach(button=>button.onclick=()=>openSwaps(button.dataset.featureSwap))
+  $('app').querySelectorAll('[data-cosmetic]').forEach(button=>button.onclick=()=>{cosmetic=button.dataset.cosmetic;render();$('app').querySelector('[aria-pressed=true][data-cosmetic]')?.focus()})
+  if(page==='health'){
+    const [year,month]=(calendarMonth||bangkokDay().slice(0,7)).split('-').map(Number)
+    const go=(y,m)=>{calendarMonth=new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);render()}
+    $('calendar-month').onchange=e=>go(year,Number(e.target.value))
+    $('calendar-year').onchange=e=>go(Number(e.target.value),month-1)
+    $('calendar-today').onclick=()=>{selectedDate=bangkokDay();calendarMonth=selectedDate.slice(0,7);render()}
+    $('app').querySelectorAll('[data-month]').forEach(button=>button.onclick=()=>go(year,month-1+Number(button.dataset.month)))
+    $('app').querySelectorAll('[data-day]').forEach(button=>button.onclick=()=>{
+      selectedDate=button.dataset.day
+      render()
+      $('app').querySelector('[aria-pressed=true][data-day]')?.focus()
+    })
+  }
+  if(page!=='food')return
   $(mode).className='active';$('score').onclick=openBreakdown
-  $('language').onclick=()=>{thai=!thai;localStorage.kindeeLanguage=thai?'th':'en';render()}
-  for(const m of ['meal','grocery'])$(m).onclick=()=>{mode=m;render()}
-  $('search').oninput=search;$('composer').onsubmit=e=>{e.preventDefault();interpret()};$('dictate').onclick=dictate;$('scan').onclick=scan
+  $('app').querySelectorAll('[data-market]').forEach(button=>button.onclick=()=>{
+    marketCategory=button.dataset.market;catalogueOpen=true
+    if(marketCategory==='packaged') mode='grocery'
+    else if(marketCategory!=='swaps') mode='meal'
+    render()
+    $('search')?.focus()
+  })
+  $('app').querySelector('.catalogue').ontoggle=e=>{catalogueOpen=e.currentTarget.open}
+  $('search').value=searchText
+  for(const m of ['meal','grocery'])$(m).onclick=()=>{mode=m;marketCategory='';render()}
+  $('search').oninput=()=>{searchText=$('search').value;search()};$('composer').onsubmit=e=>{e.preventDefault();interpret()};$('dictate').onclick=dictate;$('scan').onclick=scan
   $('message').value=unsent[mode]
   $('message').oninput=()=>{unsent[mode]=$('message').value}
   $('message').onkeydown=e=>{
@@ -46,16 +126,16 @@ function render(){
 }
 function diary(){
   const rows=today().filter(r=>r.mode===mode)
-  $('diary').innerHTML=rows.length?rows.slice().reverse().map(r=>'<div class="entry row between"><div><b>'+esc(byId.has(r.id)?title(byId.get(r.id)):r.name)+'</b><br><small>'+r.qty+' × '+esc(byId.get(r.id)?.serving||t('unscored','ไม่มีคะแนน'))+' · '+new Intl.DateTimeFormat(thai?'th-TH':'en-GB',{timeZone:'Asia/Bangkok',timeStyle:'short'}).format(new Date(r.at))+'</small></div><button data-edit="'+esc(r.uid)+'">'+t('Edit','แก้ไข')+'</button></div>').join(''):'<p class="muted empty">'+t('Your confirmed entries appear here.','รายการที่ยืนยันจะแสดงที่นี่')+'</p>'
+  $('diary').innerHTML=rows.length?rows.slice().reverse().map(r=>'<div class="entry row between"><div><b>'+esc(byId.has(r.id)?title(byId.get(r.id)):r.name)+'</b><br><small>'+r.qty+' × '+esc(byId.get(r.id)?.serving||t('unscored','ไม่มีคะแนน'))+' · '+(r.at?new Intl.DateTimeFormat(thai?'th-TH':'en-GB',{timeZone:'Asia/Bangkok',timeStyle:'short'}).format(new Date(r.at)):copy(thai).noTime)+'</small></div><button data-edit="'+esc(r.uid)+'">'+t('Edit','แก้ไข')+'</button></div>').join(''):'<p class="muted empty">'+t('Your confirmed entries appear here.','รายการที่ยืนยันจะแสดงที่นี่')+'</p>'
   $('diary').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>start([rows.find(r=>r.uid===b.dataset.edit)]))
 }
 const pool=()=>mode==='grocery'?items.filter(i=>i.id.startsWith('SP')):items
 const names=i=>[i.name,i.thai_name,...i.aliases.split(';')].map(s=>s.trim().toLowerCase()).filter(Boolean)
 function search(){
   const q=$('search').value.trim().toLowerCase()
-  const matches=pool().filter(i=>!q || [i.id,...names(i)].some(s=>s.toLowerCase().includes(q))).slice(0,q?12:3)
+  const matches=pool().filter(i=>marketMatch(i,theme==='market'?marketCategory:'') && (!q || [i.id,...names(i)].some(s=>s.toLowerCase().includes(q)))).slice(0,q?12:3)
   $('results').innerHTML=matches.map(i=>'<button class="result" data-id="'+i.id+'"><span><b>'+esc(title(i))+'</b><small>'+esc(thai?i.name:i.thai_name)+' · '+esc(i.serving)+'</small></span><span class="price">'+money(i.price_thb)+' ＋</span></button>').join('') || '<p>'+t('No matches. Use the text entry to save an unscored item.','ไม่พบรายการ พิมพ์ชื่อเพื่อบันทึกแบบไม่มีคะแนน')+'</p>'
-  $('results').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>start([{id:b.dataset.id,qty:1}]))
+  $('results').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>theme==='market'&&marketCategory==='swaps'?openSwaps(b.dataset.id):start([{id:b.dataset.id,qty:1}]))
 }
 const markdown=new MarkdownIt('default',{html:false,linkify:false,breaks:true})
 markdown.disable(['image','link','autolink'])
@@ -108,7 +188,7 @@ async function interpret(){
   $('message').value='';$('status').textContent='';drawThread()
   let reply='',entries=[]
   try{
-    const res=await fetch('/api/interpret',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,mode:context,history:previous,totals:totals().result}),signal:AbortSignal.timeout(50000)})
+    const res=await fetch('/api/interpret',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,mode:context,history:previous,totals:totals().scoringTotals}),signal:AbortSignal.timeout(50000)})
     if(!res.ok)throw Error()
     const data=await res.json()
     reply=data.reply||''
@@ -132,7 +212,7 @@ async function interpret(){
   history.push(response)
   pending.delete(context)
   try{sessionStorage.setItem('kindee.chat.'+context,JSON.stringify(history.slice(-80)))}catch{}
-  if(mode===context)drawThread()
+  if(mode===context&&view()==='food')drawThread()
 }
 function dictate(){
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
@@ -146,24 +226,26 @@ function dictate(){
 function start(entries,note=''){
   draft=entries.map(e=>({...e,uid:e.uid||crypto.randomUUID()}));reviewed=false
   const instant=new Date(entries[0]?.at||Date.now())
-  draftTime=new Date(instant.getTime()-instant.getTimezoneOffset()*60000).toISOString().slice(0,16)
+  draftTime=entries[0]?.day&&!entries[0].at?entries[0].day:new Date(instant.getTime()-instant.getTimezoneOffset()*60000).toISOString().slice(0,16)
   review(note)
 }
 function review(note){
   modal('<h2>'+t('Review entry','ตรวจสอบรายการ')+'</h2>'+(note?'<p class="note">'+esc(note)+'</p>':'')+draft.map((d,index)=>{
-    const i=byId.get(d.id),best=i && swaps(i,items,targets)[0]
+    const i=byId.get(d.id),best=i && !['unsupported','child'].includes(profile.ageSupport) && alternatives(i)[0]
     return '<div class="entry"><b>'+esc(i?title(i):d.name)+'</b><p class="muted">'+esc(i?i.serving+' · '+money(i.price_thb)+' · '+i.data_status:t('Unscored entry','รายการไม่มีคะแนน'))+'</p><label>'+t('Servings','จำนวนหน่วยบริโภค')+' <input type="number" min=".01" max="100" step="any" data-qty="'+index+'" value="'+d.qty+'"></label>'+(best?'<details><summary>'+t('Compare a swap','ดูตัวเลือกอื่น')+'</summary><p><b>'+esc(title(best.item))+'</b> · '+money(best.price)+' · +'+num(best.gain)+' '+t('item points','คะแนนอาหาร')+'</p><small>'+t('Equivalent serving','หน่วยเท่ากัน')+' · '+label('sodium')+' '+num(best.intake.sodium-i.nutrition.sodium)+' mg · '+label('total_sugar')+' '+num(best.intake.total_sugar-i.nutrition.total_sugar)+' g</small></details>':'')+(i?'<details><summary>'+t('Source','ที่มา')+'</summary>'+esc(i.source_notes)+'</details>':'')+'</div>'
-  }).join('')+'<label class="label">'+t('Time (device local)','เวลาในเครื่อง')+' <input id="when" type="datetime-local" value="'+draftTime+'"></label><p id="error" role="status"></p><div class="row"><button class="primary" id="save">'+t('Confirm and save','ยืนยันและบันทึก')+'</button>'+(records().some(r=>r.uid===draft[0].uid)?'<button id="remove">'+t('Remove entry','ลบรายการ')+'</button>':'')+'</div>')
+  }).join('')+'<label class="label">'+(draftTime.length===10?t('Consumption date','วันที่รับประทาน'):t('Time (device local)','เวลาในเครื่อง'))+' <input id="when" type="'+(draftTime.length===10?'date':'datetime-local')+'" value="'+draftTime+'"></label><p id="error" role="status"></p><div class="row"><button class="primary" id="save">'+t('Confirm and save','ยืนยันและบันทึก')+'</button>'+(records().some(r=>r.uid===draft[0].uid)?'<button id="remove">'+t('Remove entry','ลบรายการ')+'</button>':'')+'</div>')
   $('save').onclick=()=>{
     if(reviewed)return
-    const at=new Date($('when').value)
+    const requested=$('when').value
+    const dateOnly=$('when').type==='date'
+    const at=new Date(requested)
     const qs=[...$('panel').querySelectorAll('[data-qty]')].map(el=>el.valueAsNumber)
     if(!Number.isFinite(at.getTime())||qs.some(q=>!(q>0&&q<=100))){$('error').textContent=t('Check the time and servings.','ตรวจสอบเวลาและจำนวน');return}
     const ids=new Set(draft.map(d=>d.uid))
-    const next=records().filter(r=>!ids.has(r.uid)).concat(draft.map((d,j)=>({...d,qty:qs[j],mode,at:at.toISOString()})))
-    localStorage.setItem(key,JSON.stringify(next));reviewed=true;$('sheet').close();render()
+    const next=records().filter(r=>!ids.has(r.uid)).concat(draft.map((d,j)=>({...d,qty:qs[j],mode,...(dateOnly?{day:requested,at:undefined}:{day:undefined,at:at.toISOString()})})))
+    try{writeDiary(window.localStorage,next)}catch{$('error').textContent=t('Diary storage is unavailable.','ไม่สามารถบันทึกสมุดอาหารได้');return}reviewed=true;$('sheet').close();render()
   }
-  if($('remove'))$('remove').onclick=()=>{localStorage.setItem(key,JSON.stringify(records().filter(r=>r.uid!==draft[0].uid)));$('sheet').close();render()}
+  if($('remove'))$('remove').onclick=()=>{try{writeDiary(window.localStorage,records().filter(r=>r.uid!==draft[0].uid))}catch{$('error').textContent=t('Diary storage is unavailable.','ไม่สามารถบันทึกสมุดอาหารได้');return}$('sheet').close();render()}
 }
 async function scan(){
   modal('<h2>'+t('Scan a product','สแกนสินค้า')+'</h2><video id="video" muted playsinline></video><p id="camera"></p><form id="lookup"><label>'+t('Barcode or catalogue ID','บาร์โค้ดหรือรหัสสินค้า')+' <input id="digits" required></label> <button>'+t('Look up','ค้นหา')+'</button></form><details><summary>'+t('Sample demo barcode','บาร์โค้ดสาธิต')+'</summary><svg id="sample"></svg><small>'+t('Catalogue demo label · MAMA Minced Pork','ป้ายสาธิต · มาม่าหมูสับ')+'</small></details>')
@@ -177,4 +259,5 @@ async function scan(){
     if(video.isConnected&&$('sheet').open)scanner=ctrl;else ctrl.stop()
   }catch{if($('camera'))$('camera').textContent=t('Camera unavailable. Enter the code below.','เปิดกล้องไม่ได้ กรุณาใส่รหัส')}
 }
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)})
 render()
