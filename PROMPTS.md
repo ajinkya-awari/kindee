@@ -144,3 +144,15 @@ branch all 60 tests, typecheck, lint and build passed.
 **Changes** — Validated persisted meals before Home reads them, bounded MCP food IDs and removed submitted values from validation errors. Added MIME-sniffing and referrer headers and updated the checklist for the local interpreter and Redis pilot. Two regression tests initially failed, then passed. Both headers were absent on the original local response.
 
 **Verification** — On a fresh checkout, 62/62 tests (including the local Redis quota test), typecheck, lint and production build passed. On the local production server, the page and API responses included both headers, and an MCP tool error returned catalogue guidance without echoing the synthetic invalid ID.
+
+## T8 · Show Thai or English one language at a time
+
+**Prompt** — Add a remembered header switch, localize every screen and keep meal
+matching independent of the display language.
+
+**Result** — The initial run had three failing localization tests and one passing
+Thai-order regression. On the branch with T6 integrated, all 66 tests passed,
+including the local Redis test. Typecheck, lint and build passed. React DOM
+checks covered both languages on all five screens, storage fallback, preference
+persistence, swap previews and the Thai order in English Ask. The sandbox blocked
+the Playwright browser check at 375 × 812. No pilot sign-up was submitted.

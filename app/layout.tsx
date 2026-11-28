@@ -1,9 +1,13 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useLanguage } from "../components/language";
 import "./globals.css";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const { language } = useLanguage();
   return (
-    <html lang="en">
+    <html lang={language}>
       <body>{children}</body>
     </html>
   );
