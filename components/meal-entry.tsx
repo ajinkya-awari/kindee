@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createDraftId } from "../lib/draft-id";
 import { foodById, foods, mealTotals } from "../lib/catalogue";
 import { foodName, mealAmounts, servingLabel, dictionary } from "../lib/i18n";
 import { useLanguage } from "./language";
@@ -29,7 +30,7 @@ export function MealEntry({ ask, review, onConfirm }: Props) {
 
   function match() {
     const result = interpret(text);
-    setDraft({ id: crypto.randomUUID(), items: result.items });
+    setDraft({ id: createDraftId(), items: result.items });
     setServings(result.items.map((item) => String(item.servings)));
     setUnknown(result.unknown);
     setAmbiguous(result.ambiguous);
@@ -38,7 +39,7 @@ export function MealEntry({ ask, review, onConfirm }: Props) {
 
   function addDish(id: string, servings = 1) {
     if (!foodById.has(id)) return;
-    setDraft({ id: draft?.id ?? crypto.randomUUID(), items: [...(draft?.items ?? []), { foodId: id, servings }] });
+    setDraft({ id: draft?.id ?? createDraftId(), items: [...(draft?.items ?? []), { foodId: id, servings }] });
     setServings((previous) => [...previous, String(servings)]);
     setError(undefined);
   }

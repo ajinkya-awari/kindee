@@ -194,3 +194,11 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Result** — Both walkthroughs now follow the confirmed lunch from chat to the inline swap preview. They distinguish the illustrative ฿40 tea from the dated Karun price listing, explain what the badge records and credit sankygit’s design and the integration handoff.
 
 **Verification** — A document check identified the old Ask/Add meal/Swaps navigation and the pitch’s daily sign-up claim before editing. It passed for both updated files, and their local links resolved. The integrator’s 375 px production rehearsal exercised English and Thai. A read-only pilot count request returned successfully. The task branch passed 92/92 tests with Redis, typecheck, lint and the production build.
+
+## 28 Nov 2026 — Draft creation over local Wi-Fi (F1)
+
+**Prompt** — Fix meal draft creation during a phone demo served over plain HTTP. Keep existing diary IDs and secure-browser behavior.
+
+**Result** — Chat, catalogue and manual entry now share an ID generator. It uses the browser’s native UUID function where available and 128 bits from Web Crypto’s random byte generator on local-network HTTP. Existing draft IDs are reused during edits.
+
+**Verification** — The focused regression first failed with “crypto.randomUUID is not a function.” Both ID paths produced 64 distinct IDs. All 94 tests passed with Redis, along with typecheck, lint and the Node 24 production build. At 375 px, Chrome confirmed separate chat and catalogue meals on localhost and the Mac’s plain HTTP network address. The network page had no UUID API. Both entries survived reload.

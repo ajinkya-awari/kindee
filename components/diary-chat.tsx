@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
+import { createDraftId } from "../lib/draft-id";
 import {
   chatReply, replyForTurn, type ChatReply, type DiaryMode, type DraftMatch,
 } from "../lib/diary-chat";
@@ -69,7 +70,7 @@ export function DiaryChat({ mode, today, confirmed, onReview, onPreview }: ChatP
     const context = previous && "items" in previous ? previous.items : undefined;
     const sourceId = previous?.kind === "draft" ? last?.id : previous && "sourceId" in previous ? previous.sourceId : undefined;
     const reply = chatReply(message, mode, language, today, context, sourceId);
-    const turn = { id: crypto.randomUUID(), message, reply };
+    const turn = { id: createDraftId(), message, reply };
     setTexts((old) => ({ ...old, [mode]: "" }));
     setThreads((old) => ({ ...old, [mode]: [...old[mode].slice(-11), turn] }));
   }
