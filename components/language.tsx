@@ -45,10 +45,9 @@ export function BrandHeader() {
   const { language, labels } = useLanguage();
   return <header className="brand">
     <b className="wordmark" aria-label="KinDee กินดี">Kin<i>Dee</i> <span lang="th">กินดี</span></b>
-    <div className="language-switch" role="group" aria-label={labels.language}>
-      {(["th", "en"] as const).map((option) =>
-        <button key={option} type="button" lang={option} aria-pressed={language === option}
-          onClick={() => setLanguage(option)}>{option === "th" ? labels.thai : labels.english}</button>)}
-    </div>
+    <button type="button" lang={language === "en" ? "th" : "en"}
+      onClick={() => setLanguage(language === "en" ? "th" : "en")}>
+      {language === "en" ? labels.thai : labels.english}
+    </button>
   </header>;
 }

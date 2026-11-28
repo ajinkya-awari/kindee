@@ -28,7 +28,9 @@ export function projectionLabel(labels: Labels, scope: ScoreScope) {
   return scope === "items" ? labels.projectedItems : labels.projectedScore;
 }
 
-export function SwapCard({ items, scope = "day", onPreview }: { items: MealItem[]; scope?: ScoreScope; onPreview?: (source: MealItem) => void }) {
+export function SwapCard({ items, scope = "day", onPreview, showHeading = true }: {
+  items: MealItem[]; scope?: ScoreScope; onPreview?: (source: MealItem) => void; showHeading?: boolean;
+}) {
   const { language, labels } = useLanguage();
   const [selected, setSelected] = useState<string | null>(null);
   const [badgeSaveError, setBadgeSaveError] = useState(false);
@@ -44,8 +46,8 @@ export function SwapCard({ items, scope = "day", onPreview }: { items: MealItem[
     if (top.length === 2) break;
   }
 
-  return <section aria-labelledby="swap-heading">
-    <h2 id="swap-heading">{labels.swapIdeas}</h2>
+  return <section aria-label={labels.swapIdeas}>
+    {showHeading && <h2>{labels.swapIdeas}</h2>}
     {top.length > 0 && <p className="note">{labels.previewHint}</p>}
     {top.length === 0 ? <p className="card">{items.length ? labels.noEligibleSwap.replace("{cap}", String(PRICE_CAP_PERCENT)) : labels.needMealForSwaps}</p> : top.map((swap) => {
       const key = optionKey(swap);
