@@ -42,7 +42,7 @@ Start every session with the **"KinDee - codex"** Desktop shortcut (Windows) or 
 git switch main && git pull --ff-only          # start from the latest main
 git switch -c <branch-name-from-your-role>     # one branch per task
 codex                                          # paste the prompt for your task
-npm test && npx tsc --noEmit                   # must pass before committing
+npm test && npm run typecheck                   # must pass before committing
 git add <only your files>
 git commit -m "Short description of the change"
 git push -u origin HEAD
@@ -82,7 +82,7 @@ vercel --prod
 # Reviewing and merging a teammate's PR
 gh pr list
 gh pr checkout <number>
-npm ci && npm test && npx tsc --noEmit && npm run build
+npm ci && npm test && npm run typecheck && npm run build
 gh pr merge <number> --squash --delete-branch
 ```
 
