@@ -69,3 +69,21 @@ build passed on Node 24.22.3. Local curl requests initialized KinDee, listed
 all four tools and scored TH001 and TH005 at 75/100 (1,180 mg sodium, 35 g
 sugar, 800 kcal). The dev check used webpack polling after the Turbopack
 file watcher failed to start.
+
+## 2026-11-28 · Role A · Thai lunch orders (#10)
+
+**Prompt**
+
+> Recognise ขอชาไทยหวานน้อยหนึ่งแก้ว as one less-sweet Thai tea. Handle
+> polite order wording, Thai numbers and units, and the longest matching
+> catalogue alias. Keep unknown phrases visible in the draft.
+
+**Changes and verification**
+
+Five new regression cases failed before the interpreter change. The mixed
+Thai order and the unknown-only control already passed. After the change,
+all 39 tests passed, including the MCP suite. Typecheck, lint and production
+build exited 0. In Ask at 375 px, Playwright found Less-sweet Thai tea with
+one serving and an empty diary before confirmation.
+
+[Implementation commit](https://github.com/ajinkya-awari/kindee/commit/c3e98924822553a8145a40e588cafbc6bc90551a) · [Ask screenshot](docs/kindee/screenshots/ask-thai-order-375.png)
