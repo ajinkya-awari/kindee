@@ -4,6 +4,7 @@ import { useLanguage } from "./language";
 import { foodName, servingLabel, sourceNote } from "../lib/i18n";
 import { foodById, mealTotals } from "../lib/catalogue";
 import { dateOffset } from "../lib/diary";
+import { dailyNutrients, focusCopy, nutritionRows } from "../lib/nutrition-focus";
 import { hasFirstSwap, loggingStreak } from "../lib/streak";
 import { score } from "../lib/scoring";
 import { todaysIntake } from "../lib/diary-chat";
@@ -34,29 +35,39 @@ export function ScoreCard({ entries, day, title, home = false, previousHomeScore
 
 export function NutritionFocus({ entries, day, onReview }: DayProps & { onReview: () => void }) {
   const { labels, language } = useLanguage();
-  const totals = todaysIntake(entries, day);
+  const copy = focusCopy[language];
   const items = entries.filter((entry) => entry.date === day && !entry.sample && entry.mode !== "grocery")
     .flatMap((entry) => entry.items);
-  const format = (value: number) => value.toLocaleString(language === "th" ? "th-TH" : "en-GB", { maximumFractionDigits: 2 });
-  const nutrients = [
-    { title: labels.sodium, unit: labels.mg, value: totals?.sodiumMg, reference: 2000 },
-    { title: labels.totalSugar, unit: labels.grams, value: totals?.sugarG, reference: 24 },
-  ];
+  const totals = dailyNutrients(items);
+  const numbers = new Intl.NumberFormat(language === "th" ? "th-TH" : "en-GB", { maximumFractionDigits: 2 });
+  function row(nutrient: typeof nutritionRows[number], focused = false) {
+    const { key, unit, kind } = nutrient;
+    const value = totals[key];
+    const title = nutrient[language];
+    const amount = (n: number) => (unit === "mg" ? labels.mg : unit === "kcal" ? labels.energyKcal : labels.grams).replace("{amount}", numbers.format(n));
+    const scored = focused && (key === "sodium" || key === "total_sugar");
+    const reference = scored && key === "total_sugar" ? 24 : nutrient.reference;
+    return <div className="nutrient-row" key={key}>
+      <div><strong>{title}</strong><span>{value === null ? copy.unavailable : amount(value)}</span></div>
+      {reference && kind && <><small>{scored ? labels.scoreReference.replace("{amount}", amount(reference)) : `${copy[kind]} · ${amount(reference)}`}</small>
+        {value !== null && <progress aria-label={title} max={reference} value={Math.min(value, reference)}
+          style={{ accentColor: kind === "target" ? "var(--lotus)" : kind === "limit" && value > reference ? "#a63548" : undefined }} />}</>}
+    </div>;
+  }
   return <section className="card nutrient-focus">
-    <h2>{labels.focus}</h2>
-    {nutrients.map(({ title, unit, value, reference }) => <div className="nutrient-row" key={title}>
-      <div><strong>{title}</strong><span>{value === undefined ? "—" : unit.replace("{amount}", format(value))}</span></div>
-      <small>{labels.scoreReference.replace("{amount}", unit.replace("{amount}", format(reference)))}</small>
-      <progress aria-label={title} max={reference} value={Math.min(value ?? 0, reference)} />
-    </div>)}
+    <h2>{labels.focus}</h2><p><small>{labels.nutritionEstimates}</small></p>
+    {nutritionRows.filter(({ key }) => key === "sodium" || key === "total_sugar" || key === "protein").map((nutrient) => row(nutrient, true))}
     <details onToggle={(event) => { if (event.currentTarget.open && items.length) onReview(); }}>
-      <summary>{labels.sourceDetails}</summary>
-      {totals ? <><p>{labels.nutritionEstimates} · {labels.energyKcal.replace("{amount}", format(totals.kcal))}</p>
-        <ul>{items.map((item, index) => {
-          const food = foodById.get(item.foodId)!;
-          return <li key={index}><strong>{foodName(food, language)}</strong> · {item.servings} × {servingLabel(food.serving, labels)}
-            <small>{sourceNote(food, language)}</small></li>;
-        })}</ul></> : <p>{labels.noMealsDate}</p>}
+      <summary>{copy.full}</summary>
+      {nutritionRows.map((nutrient) => row(nutrient))}
+      <p><small>{copy.sugar}</small></p>
+      <h3>{labels.sourceDetails}</h3><p><small>{copy.source}</small></p>
+      {items.length ? <ul>{items.map((item, index) => {
+        const food = foodById.get(item.foodId);
+        if (!food) return <li key={index}>{copy.unavailable}</li>;
+        return <li key={index}><strong>{foodName(food, language)}</strong> · {numbers.format(item.servings)} × {servingLabel(food.serving, labels)}
+          <small>{sourceNote(food, language)}</small></li>;
+      })}</ul> : <p>{labels.noMealsDate}</p>}
     </details>
   </section>;
 }

@@ -224,3 +224,9 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Request.** Use the production dashboard for the pitch, confirm the lunch journey at 375 px in Thai and English, refresh the presentation and make it accessible to judges.
 
 **Result.** Six slides use production screenshots and the confirmed lunch’s 75/100 score. The separately labelled preview rises to 100/100 at the same estimated ฿40. The real Karun menu example cites the dated listing for its two ฿110 drinks. The pilot QR opens the consent form. The PDF is served at `/kindee-pitch.pdf`. [Dashboard release](https://github.com/ajinkya-awari/kindee/pull/29) · [Bouquet release](https://github.com/ajinkya-awari/kindee/pull/30)
+
+## Role A · Restore Pratik’s Nutrition focus
+
+**Request.** Restore the missing nutrient details from Pratik’s dashboard in both languages. Compare matching catalogue IDs and equivalent serving sizes before using a teammate estimate.
+
+**Result.** Home and Health show protein beside sodium and total sugar, and expand to 12 nutrients. Twenty-seven of 31 foods match Pratik’s serving records exactly. Unknown values remain unavailable. The standard demo lunch shows an estimated 32 g protein and 112 g carbohydrate; its Sodium & Sugar Score remains 75/100. Playwright verified both mobile views in English and Thai. [Upstream design and catalogue](https://github.com/ajinkya-awari/kindee/commit/dc7c3b3e4341e91229247af6b2326718173ef9de)
