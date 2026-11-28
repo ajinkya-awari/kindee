@@ -42,7 +42,7 @@ describe("runAgent tool loop", () => {
   });
 });
 
-test("recommend_foods returns in-budget items ranked by their own score, per mode", () => {
+it("recommend_foods returns in-budget items ranked by their own score, per mode", () => {
   const input = { message: "", mode: "meal" as const, language: "en" as const, history: [], today: null, context: [] };
   const out = runTool("recommend_foods", { maxPriceThb: 60, focus: "sugar" }, input, () => {}) as { results: { id: string; priceThb: number; itemScore: number }[] };
   expect(out.results.length).toBeGreaterThan(0);
