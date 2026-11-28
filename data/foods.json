@@ -522,7 +522,7 @@
       "มาม่า"
     ],
     "category": "Instant noodles",
-    "family": "product-sp006",
+    "family": "grocery-instant-noodles",
     "serving": "1 pack",
     "servingSize": 55.0,
     "priceSatang": 700,
@@ -541,7 +541,7 @@
       "มาม่า"
     ],
     "category": "Instant noodles",
-    "family": "product-sp007",
+    "family": "grocery-instant-noodles",
     "serving": "1 pack",
     "servingSize": 55.0,
     "priceSatang": 700,
@@ -560,7 +560,7 @@
       "มาม่า"
     ],
     "category": "Instant noodles",
-    "family": "product-sp008",
+    "family": "grocery-instant-noodles",
     "serving": "1 pack",
     "servingSize": 85.0,
     "priceSatang": 1500,
@@ -579,7 +579,7 @@
       "มาม่า"
     ],
     "category": "Instant noodles",
-    "family": "product-sp009",
+    "family": "grocery-instant-noodles",
     "serving": "1 pack",
     "servingSize": 55.0,
     "priceSatang": 800,
@@ -598,7 +598,7 @@
       "ไวไว"
     ],
     "category": "Instant noodles",
-    "family": "product-sp010",
+    "family": "grocery-instant-noodles",
     "serving": "1 pack",
     "servingSize": 60.0,
     "priceSatang": 700,
@@ -617,7 +617,7 @@
       "ไวไว"
     ],
     "category": "Instant noodles",
-    "family": "product-sp011",
+    "family": "grocery-instant-noodles",
     "serving": "1 pack",
     "servingSize": 60.0,
     "priceSatang": 700,
@@ -636,7 +636,7 @@
       "ยำยำ"
     ],
     "category": "Instant noodles",
-    "family": "product-sp012",
+    "family": "grocery-instant-noodles",
     "serving": "1 pack",
     "servingSize": 63.0,
     "priceSatang": 700,
@@ -655,7 +655,7 @@
       "ยำยำ"
     ],
     "category": "Instant noodles",
-    "family": "product-sp013",
+    "family": "grocery-instant-noodles",
     "serving": "1 pack",
     "servingSize": 67.0,
     "priceSatang": 900,
@@ -674,7 +674,7 @@
       "นิสชิน"
     ],
     "category": "Instant noodles",
-    "family": "product-sp014",
+    "family": "grocery-instant-noodles",
     "serving": "1 cup",
     "servingSize": 60.0,
     "priceSatang": 1500,
@@ -693,7 +693,7 @@
       "มาม่า"
     ],
     "category": "Instant noodles",
-    "family": "product-sp015",
+    "family": "grocery-instant-noodles",
     "serving": "1 cup",
     "servingSize": 60.0,
     "priceSatang": 1300,
@@ -712,7 +712,7 @@
       "ซื่อสัตย์"
     ],
     "category": "Instant porridge",
-    "family": "product-sp016",
+    "family": "grocery-instant-porridge",
     "serving": "1 cup",
     "servingSize": 35.0,
     "priceSatang": 1500,
@@ -731,7 +731,7 @@
       "คนอร์"
     ],
     "category": "Instant porridge",
-    "family": "product-sp017",
+    "family": "grocery-instant-porridge",
     "serving": "1 sachet",
     "servingSize": 35.0,
     "priceSatang": 1000,
@@ -752,7 +752,7 @@
       "เลย์"
     ],
     "category": "Snacks",
-    "family": "product-sp018",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 50.0,
     "priceSatang": 2000,
@@ -772,7 +772,7 @@
       "เลย์"
     ],
     "category": "Snacks",
-    "family": "product-sp019",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 50.0,
     "priceSatang": 2000,
@@ -793,7 +793,7 @@
       "เลย์"
     ],
     "category": "Snacks",
-    "family": "product-sp020",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 50.0,
     "priceSatang": 2000,
@@ -814,7 +814,7 @@
       "เลย์"
     ],
     "category": "Snacks",
-    "family": "product-sp021",
+    "family": "grocery-snacks",
     "serving": "1 can",
     "servingSize": 100.0,
     "priceSatang": 4500,
@@ -833,7 +833,7 @@
       "ปาปริก้า"
     ],
     "category": "Snacks",
-    "family": "product-sp022",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 50.0,
     "priceSatang": 2000,
@@ -852,7 +852,7 @@
       "ทาโร่"
     ],
     "category": "Snacks",
-    "family": "product-sp023",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 25.0,
     "priceSatang": 2000,
@@ -871,7 +871,7 @@
       "เถ้าแก่น้อย"
     ],
     "category": "Snacks",
-    "family": "product-sp024",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 32.0,
     "priceSatang": 3500,
@@ -890,7 +890,7 @@
       "เถ้าแก่น้อย"
     ],
     "category": "Snacks",
-    "family": "product-sp025",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 3.6,
     "priceSatang": 1000,
@@ -908,7 +908,7 @@
       "โก๋แก่"
     ],
     "category": "Snacks",
-    "family": "product-sp026",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 40.0,
     "priceSatang": 1500,
@@ -926,7 +926,7 @@
       "โก๋แก่"
     ],
     "category": "Snacks",
-    "family": "product-sp027",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 40.0,
     "priceSatang": 1500,
@@ -945,7 +945,7 @@
       "ปาร์ตี้"
     ],
     "category": "Snacks",
-    "family": "product-sp028",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 56.0,
     "priceSatang": 2000,
@@ -964,7 +964,7 @@
       "ฮานามิ"
     ],
     "category": "Snacks",
-    "family": "product-sp029",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 40.0,
     "priceSatang": 2000,
@@ -983,7 +983,7 @@
       "ตะวัน"
     ],
     "category": "Snacks",
-    "family": "product-sp030",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 60.0,
     "priceSatang": 2000,
@@ -1002,7 +1002,7 @@
       "โดริโทส"
     ],
     "category": "Snacks",
-    "family": "product-sp031",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 50.0,
     "priceSatang": 2500,
@@ -1021,7 +1021,7 @@
       "เบนโตะ"
     ],
     "category": "Snacks",
-    "family": "product-sp032",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 20.0,
     "priceSatang": 2000,
@@ -1040,7 +1040,7 @@
       "ซันสแนค"
     ],
     "category": "Snacks",
-    "family": "product-sp033",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 30.0,
     "priceSatang": 1500,
@@ -1058,7 +1058,7 @@
       "แจ็กซ์"
     ],
     "category": "Snacks",
-    "family": "product-sp034",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 55.0,
     "priceSatang": 2000,
@@ -1078,7 +1078,7 @@
       "ข้าวโพดอบกรอบ"
     ],
     "category": "Snacks",
-    "family": "product-sp035",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 50.0,
     "priceSatang": 1000,
@@ -1096,7 +1096,7 @@
       "twisties"
     ],
     "category": "Snacks",
-    "family": "product-sp036",
+    "family": "grocery-snacks",
     "serving": "1 bag",
     "servingSize": 60.0,
     "priceSatang": 2000,
@@ -1114,7 +1114,7 @@
       "oreo"
     ],
     "category": "Biscuits",
-    "family": "product-sp037",
+    "family": "grocery-biscuits",
     "serving": "1 pack (9 pcs)",
     "servingSize": 133.0,
     "priceSatang": 2500,
@@ -1132,7 +1132,7 @@
       "ยูเอฟซี"
     ],
     "category": "Biscuits",
-    "family": "product-sp038",
+    "family": "grocery-biscuits",
     "serving": "1 pack",
     "servingSize": 31.0,
     "priceSatang": 1000,
@@ -1149,7 +1149,7 @@
       "fun-o"
     ],
     "category": "Biscuits",
-    "family": "product-sp039",
+    "family": "grocery-biscuits",
     "serving": "1 pack",
     "servingSize": 90.0,
     "priceSatang": 2000,
@@ -1167,7 +1167,7 @@
       "ป๊อกกี้"
     ],
     "category": "Biscuits",
-    "family": "product-sp040",
+    "family": "grocery-biscuits",
     "serving": "1 box",
     "servingSize": 43.0,
     "priceSatang": 2500,
@@ -1186,7 +1186,7 @@
       "แครกเกอร์"
     ],
     "category": "Biscuits",
-    "family": "product-sp041",
+    "family": "grocery-biscuits",
     "serving": "1 pack",
     "servingSize": 56.0,
     "priceSatang": 2500,
@@ -1205,7 +1205,7 @@
       "เวเฟอร์"
     ],
     "category": "Biscuits",
-    "family": "product-sp042",
+    "family": "grocery-biscuits",
     "serving": "1 pack",
     "servingSize": 30.0,
     "priceSatang": 1000,
@@ -1222,7 +1222,7 @@
       "bissin"
     ],
     "category": "Biscuits",
-    "family": "product-sp043",
+    "family": "grocery-biscuits",
     "serving": "1 pack",
     "servingSize": 50.0,
     "priceSatang": 1000,
@@ -1239,7 +1239,7 @@
       "malkist"
     ],
     "category": "Biscuits",
-    "family": "product-sp044",
+    "family": "grocery-biscuits",
     "serving": "1 pack",
     "servingSize": 30.0,
     "priceSatang": 1000,
@@ -1257,7 +1257,7 @@
       "โกลเด้น"
     ],
     "category": "Biscuits",
-    "family": "product-sp045",
+    "family": "grocery-biscuits",
     "serving": "1 pack",
     "servingSize": 30.0,
     "priceSatang": 1000,
@@ -1275,7 +1275,7 @@
       "ขนมปังฟาร์มเฮ้าส์"
     ],
     "category": "Bakery",
-    "family": "product-sp046",
+    "family": "grocery-bakery",
     "serving": "2 slices",
     "servingSize": 50.0,
     "priceSatang": 800,
@@ -1293,7 +1293,7 @@
       "ฟาร์มเฮ้าส์"
     ],
     "category": "Bakery",
-    "family": "product-sp047",
+    "family": "grocery-bakery",
     "serving": "2 slices",
     "servingSize": 50.0,
     "priceSatang": 900,
@@ -1311,7 +1311,7 @@
       "ฟาร์มเฮ้าส์"
     ],
     "category": "Bakery",
-    "family": "product-sp048",
+    "family": "grocery-bakery",
     "serving": "1 bun",
     "servingSize": 60.0,
     "priceSatang": 1500,
@@ -1329,7 +1329,7 @@
       "ฟาร์มเฮ้าส์"
     ],
     "category": "Bakery",
-    "family": "product-sp049",
+    "family": "grocery-bakery",
     "serving": "1 bun",
     "servingSize": 65.0,
     "priceSatang": 1700,
@@ -1347,7 +1347,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp050",
+    "family": "grocery-ready-to-eat",
     "serving": "1 pack",
     "servingSize": 100.0,
     "priceSatang": 3000,
@@ -1365,7 +1365,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp051",
+    "family": "grocery-ready-to-eat",
     "serving": "1 pack",
     "servingSize": 100.0,
     "priceSatang": 3000,
@@ -1383,7 +1383,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp052",
+    "family": "grocery-ready-to-eat",
     "serving": "1 box",
     "servingSize": 250.0,
     "priceSatang": 4900,
@@ -1401,7 +1401,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp053",
+    "family": "grocery-ready-to-eat",
     "serving": "1 box",
     "servingSize": 250.0,
     "priceSatang": 4900,
@@ -1420,7 +1420,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp054",
+    "family": "grocery-ready-to-eat",
     "serving": "1 box",
     "servingSize": 220.0,
     "priceSatang": 4500,
@@ -1438,7 +1438,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp055",
+    "family": "grocery-ready-to-eat",
     "serving": "1 box",
     "servingSize": 250.0,
     "priceSatang": 4500,
@@ -1456,7 +1456,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp056",
+    "family": "grocery-ready-to-eat",
     "serving": "1 box",
     "servingSize": 220.0,
     "priceSatang": 3900,
@@ -1474,7 +1474,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp057",
+    "family": "grocery-ready-to-eat",
     "serving": "1 box",
     "servingSize": 240.0,
     "priceSatang": 4900,
@@ -1492,7 +1492,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp058",
+    "family": "grocery-ready-to-eat",
     "serving": "1 box",
     "servingSize": 250.0,
     "priceSatang": 4900,
@@ -1510,7 +1510,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp059",
+    "family": "grocery-ready-to-eat",
     "serving": "1 cup",
     "servingSize": 300.0,
     "priceSatang": 3500,
@@ -1528,7 +1528,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp060",
+    "family": "grocery-ready-to-eat",
     "serving": "1 bun",
     "servingSize": 80.0,
     "priceSatang": 2000,
@@ -1546,7 +1546,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp061",
+    "family": "grocery-ready-to-eat",
     "serving": "1 bun",
     "servingSize": 80.0,
     "priceSatang": 2000,
@@ -1564,7 +1564,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp062",
+    "family": "grocery-ready-to-eat",
     "serving": "1 bun",
     "servingSize": 70.0,
     "priceSatang": 1500,
@@ -1582,7 +1582,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp063",
+    "family": "grocery-ready-to-eat",
     "serving": "1 piece",
     "servingSize": 70.0,
     "priceSatang": 2500,
@@ -1600,7 +1600,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp064",
+    "family": "grocery-ready-to-eat",
     "serving": "1 pack",
     "servingSize": 100.0,
     "priceSatang": 3500,
@@ -1619,7 +1619,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp065",
+    "family": "grocery-ready-to-eat",
     "serving": "5 pcs",
     "servingSize": 100.0,
     "priceSatang": 3500,
@@ -1637,7 +1637,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp066",
+    "family": "grocery-ready-to-eat",
     "serving": "1 piece",
     "servingSize": 110.0,
     "priceSatang": 2500,
@@ -1655,7 +1655,7 @@
       "เซเว่น"
     ],
     "category": "Ready-to-eat",
-    "family": "product-sp067",
+    "family": "grocery-ready-to-eat",
     "serving": "1 pack",
     "servingSize": 150.0,
     "priceSatang": 3000,
@@ -1674,7 +1674,7 @@
       "ซีพี"
     ],
     "category": "Frozen",
-    "family": "product-sp068",
+    "family": "grocery-frozen",
     "serving": "1 pack",
     "servingSize": 150.0,
     "priceSatang": 4500,
@@ -1693,7 +1693,7 @@
       "ซีพี"
     ],
     "category": "Frozen",
-    "family": "product-sp069",
+    "family": "grocery-frozen",
     "serving": "1 serving",
     "servingSize": 100.0,
     "priceSatang": 4000,
@@ -1711,7 +1711,7 @@
       "ซีพี"
     ],
     "category": "Frozen",
-    "family": "product-sp070",
+    "family": "grocery-frozen",
     "serving": "5 pcs",
     "servingSize": 100.0,
     "priceSatang": 4000,
@@ -1729,7 +1729,7 @@
       "ซีพี"
     ],
     "category": "Frozen",
-    "family": "product-sp071",
+    "family": "grocery-frozen",
     "serving": "5 balls",
     "servingSize": 100.0,
     "priceSatang": 3000,
@@ -1747,7 +1747,7 @@
       "fish balls"
     ],
     "category": "Frozen",
-    "family": "product-sp072",
+    "family": "grocery-frozen",
     "serving": "5 balls",
     "servingSize": 100.0,
     "priceSatang": 2500,
@@ -1766,7 +1766,7 @@
       "ซีพี"
     ],
     "category": "Chilled",
-    "family": "product-sp073",
+    "family": "grocery-chilled",
     "serving": "3 pcs",
     "servingSize": 90.0,
     "priceSatang": 3000,
@@ -1784,7 +1784,7 @@
       "เบทาโกร"
     ],
     "category": "Chilled",
-    "family": "product-sp074",
+    "family": "grocery-chilled",
     "serving": "5 pcs",
     "servingSize": 80.0,
     "priceSatang": 3000,
@@ -1802,7 +1802,7 @@
       "เบทาโกร"
     ],
     "category": "Chilled",
-    "family": "product-sp075",
+    "family": "grocery-chilled",
     "serving": "3 slices",
     "servingSize": 60.0,
     "priceSatang": 3000,
@@ -1821,7 +1821,7 @@
       "ซีพี"
     ],
     "category": "Chilled",
-    "family": "product-sp076",
+    "family": "grocery-chilled",
     "serving": "3 slices",
     "servingSize": 60.0,
     "priceSatang": 2500,
@@ -1838,7 +1838,7 @@
       "naem"
     ],
     "category": "Chilled",
-    "family": "product-sp077",
+    "family": "grocery-chilled",
     "serving": "1 pack",
     "servingSize": 80.0,
     "priceSatang": 2500,
@@ -1856,7 +1856,7 @@
       "ปลากระป๋อง"
     ],
     "category": "Canned",
-    "family": "product-sp078",
+    "family": "grocery-canned",
     "serving": "1 can",
     "servingSize": 155.0,
     "priceSatang": 2500,
@@ -1874,7 +1874,7 @@
       "สามแม่ครัว"
     ],
     "category": "Canned",
-    "family": "product-sp079",
+    "family": "grocery-canned",
     "serving": "1 can",
     "servingSize": 155.0,
     "priceSatang": 2300,
@@ -1892,7 +1892,7 @@
       "ซีเล็ค"
     ],
     "category": "Canned",
-    "family": "product-sp080",
+    "family": "grocery-canned",
     "serving": "1 can",
     "servingSize": 185.0,
     "priceSatang": 4500,
@@ -1910,7 +1910,7 @@
       "ซีเล็ค"
     ],
     "category": "Canned",
-    "family": "product-sp081",
+    "family": "grocery-canned",
     "serving": "1 can",
     "servingSize": 185.0,
     "priceSatang": 4500,
@@ -1928,7 +1928,7 @@
       "ซีเล็ค"
     ],
     "category": "Canned",
-    "family": "product-sp082",
+    "family": "grocery-canned",
     "serving": "1 can",
     "servingSize": 185.0,
     "priceSatang": 4000,
@@ -1946,7 +1946,7 @@
       "โรซ่า"
     ],
     "category": "Canned",
-    "family": "product-sp083",
+    "family": "grocery-canned",
     "serving": "1 can",
     "servingSize": 230.0,
     "priceSatang": 3000,
@@ -1963,7 +1963,7 @@
       "canned"
     ],
     "category": "Canned",
-    "family": "product-sp084",
+    "family": "grocery-canned",
     "serving": "1 can drained",
     "servingSize": 200.0,
     "priceSatang": 3000,
@@ -1981,7 +1981,7 @@
       "ชาวเกาะ"
     ],
     "category": "Canned",
-    "family": "product-sp085",
+    "family": "grocery-canned",
     "serving": "1/4 can",
     "servingSize": 100.0,
     "priceSatang": 1200,
@@ -1998,7 +1998,7 @@
       "ampawa"
     ],
     "category": "Canned",
-    "family": "product-sp086",
+    "family": "grocery-canned",
     "serving": "1/4 pack",
     "servingSize": 62.0,
     "priceSatang": 1000,
@@ -2016,7 +2016,7 @@
       "coke"
     ],
     "category": "Beverages",
-    "family": "product-sp087",
+    "family": "grocery-beverages",
     "serving": "1 can",
     "servingSize": 325.0,
     "priceSatang": 1700,
@@ -2033,7 +2033,7 @@
       "coke zero"
     ],
     "category": "Beverages",
-    "family": "product-sp088",
+    "family": "grocery-beverages",
     "serving": "1 can",
     "servingSize": 325.0,
     "priceSatang": 1700,
@@ -2048,7 +2048,7 @@
     "nameEn": "Pepsi",
     "aliases": [],
     "category": "Beverages",
-    "family": "product-sp089",
+    "family": "grocery-beverages",
     "serving": "1 can",
     "servingSize": 325.0,
     "priceSatang": 1500,
@@ -2067,7 +2067,7 @@
       "แฟนต้า"
     ],
     "category": "Beverages",
-    "family": "product-sp090",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 500.0,
     "priceSatang": 1500,
@@ -2082,7 +2082,7 @@
     "nameEn": "Sprite",
     "aliases": [],
     "category": "Beverages",
-    "family": "product-sp091",
+    "family": "grocery-beverages",
     "serving": "1 can",
     "servingSize": 325.0,
     "priceSatang": 1700,
@@ -2100,7 +2100,7 @@
       "เอส"
     ],
     "category": "Beverages",
-    "family": "product-sp092",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 360.0,
     "priceSatang": 1500,
@@ -2120,7 +2120,7 @@
       "แบรนด์"
     ],
     "category": "Beverages",
-    "family": "product-sp093",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 42.0,
     "priceSatang": 4000,
@@ -2138,7 +2138,7 @@
       "อิชิตัน"
     ],
     "category": "Beverages",
-    "family": "product-sp096",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 420.0,
     "priceSatang": 2000,
@@ -2156,7 +2156,7 @@
       "อิชิตัน"
     ],
     "category": "Beverages",
-    "family": "product-sp097",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 420.0,
     "priceSatang": 2000,
@@ -2174,7 +2174,7 @@
       "ชาตรามือ"
     ],
     "category": "Beverages",
-    "family": "product-sp098",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 250.0,
     "priceSatang": 2500,
@@ -2192,7 +2192,7 @@
       "เนสกาแฟ"
     ],
     "category": "Beverages",
-    "family": "product-sp099",
+    "family": "grocery-beverages",
     "serving": "1 can",
     "servingSize": 180.0,
     "priceSatang": 1700,
@@ -2210,7 +2210,7 @@
       "เบอร์ดี้"
     ],
     "category": "Beverages",
-    "family": "product-sp100",
+    "family": "grocery-beverages",
     "serving": "1 can",
     "servingSize": 180.0,
     "priceSatang": 1500,
@@ -2228,7 +2228,7 @@
       "กาแฟ"
     ],
     "category": "Beverages",
-    "family": "product-sp101",
+    "family": "grocery-beverages",
     "serving": "1 sachet",
     "servingSize": 17.5,
     "priceSatang": 500,
@@ -2246,7 +2246,7 @@
       "ไมโล"
     ],
     "category": "Beverages",
-    "family": "product-sp102",
+    "family": "grocery-beverages",
     "serving": "1 can",
     "servingSize": 180.0,
     "priceSatang": 1700,
@@ -2264,7 +2264,7 @@
       "โอวัลติน"
     ],
     "category": "Beverages",
-    "family": "product-sp103",
+    "family": "grocery-beverages",
     "serving": "1 pack",
     "servingSize": 180.0,
     "priceSatang": 1200,
@@ -2282,7 +2282,7 @@
       "ดัชมิลล์"
     ],
     "category": "Dairy",
-    "family": "product-sp104",
+    "family": "grocery-dairy",
     "serving": "1 bottle",
     "servingSize": 180.0,
     "priceSatang": 1200,
@@ -2300,7 +2300,7 @@
       "ดีน่า"
     ],
     "category": "Beverages",
-    "family": "product-sp105",
+    "family": "grocery-beverages",
     "serving": "1 pack",
     "servingSize": 230.0,
     "priceSatang": 1200,
@@ -2318,7 +2318,7 @@
       "ไวตามิ้ลค์"
     ],
     "category": "Beverages",
-    "family": "product-sp106",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 300.0,
     "priceSatang": 1500,
@@ -2336,7 +2336,7 @@
       "ไวตามิ้ลค์"
     ],
     "category": "Beverages",
-    "family": "product-sp107",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 300.0,
     "priceSatang": 1500,
@@ -2353,7 +2353,7 @@
       "lactasoy"
     ],
     "category": "Beverages",
-    "family": "product-sp108",
+    "family": "grocery-beverages",
     "serving": "1 pack",
     "servingSize": 250.0,
     "priceSatang": 1200,
@@ -2371,7 +2371,7 @@
       "โฟร์โมสต์"
     ],
     "category": "Dairy",
-    "family": "product-sp109",
+    "family": "grocery-dairy",
     "serving": "1 pack",
     "servingSize": 225.0,
     "priceSatang": 1200,
@@ -2389,7 +2389,7 @@
       "โฟร์โมสต์"
     ],
     "category": "Dairy",
-    "family": "product-sp110",
+    "family": "grocery-dairy",
     "serving": "1 pack",
     "servingSize": 225.0,
     "priceSatang": 1200,
@@ -2407,7 +2407,7 @@
       "เมจิ"
     ],
     "category": "Dairy",
-    "family": "product-sp111",
+    "family": "grocery-dairy",
     "serving": "1 bottle",
     "servingSize": 200.0,
     "priceSatang": 1500,
@@ -2422,7 +2422,7 @@
     "nameEn": "Yakult",
     "aliases": [],
     "category": "Dairy",
-    "family": "product-sp112",
+    "family": "grocery-dairy",
     "serving": "1 bottle",
     "servingSize": 80.0,
     "priceSatang": 1000,
@@ -2440,7 +2440,7 @@
       "โยเกิร์ต"
     ],
     "category": "Dairy",
-    "family": "product-sp113",
+    "family": "grocery-dairy",
     "serving": "1 cup",
     "servingSize": 135.0,
     "priceSatang": 1800,
@@ -2458,7 +2458,7 @@
       "โยเกิร์ต"
     ],
     "category": "Dairy",
-    "family": "product-sp114",
+    "family": "grocery-dairy",
     "serving": "1 cup",
     "servingSize": 135.0,
     "priceSatang": 1700,
@@ -2475,7 +2475,7 @@
       "sponsor"
     ],
     "category": "Beverages",
-    "family": "product-sp115",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 420.0,
     "priceSatang": 1500,
@@ -2492,7 +2492,7 @@
       "m-150"
     ],
     "category": "Beverages",
-    "family": "product-sp116",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 150.0,
     "priceSatang": 1200,
@@ -2510,7 +2510,7 @@
       "krating daeng"
     ],
     "category": "Beverages",
-    "family": "product-sp117",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 150.0,
     "priceSatang": 1200,
@@ -2527,7 +2527,7 @@
       "carabao"
     ],
     "category": "Beverages",
-    "family": "product-sp118",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 150.0,
     "priceSatang": 1200,
@@ -2544,7 +2544,7 @@
       "c-vitt"
     ],
     "category": "Beverages",
-    "family": "product-sp119",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 140.0,
     "priceSatang": 1500,
@@ -2562,7 +2562,7 @@
       "มินิทเมด"
     ],
     "category": "Beverages",
-    "family": "product-sp120",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 320.0,
     "priceSatang": 1500,
@@ -2580,7 +2580,7 @@
       "ทิปโก้"
     ],
     "category": "Beverages",
-    "family": "product-sp121",
+    "family": "grocery-beverages",
     "serving": "1 pack",
     "servingSize": 200.0,
     "priceSatang": 2000,
@@ -2598,7 +2598,7 @@
       "มาลี"
     ],
     "category": "Beverages",
-    "family": "product-sp122",
+    "family": "grocery-beverages",
     "serving": "1 pack",
     "servingSize": 330.0,
     "priceSatang": 2500,
@@ -2616,7 +2616,7 @@
       "น้ำดื่ม"
     ],
     "category": "Beverages",
-    "family": "product-sp123",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 600.0,
     "priceSatang": 700,
@@ -2634,7 +2634,7 @@
       "ชาเขียวมัทฉะลาเต้"
     ],
     "category": "Beverages",
-    "family": "product-sp124",
+    "family": "grocery-beverages",
     "serving": "1 bottle",
     "servingSize": 280.0,
     "priceSatang": 2500,
@@ -2652,7 +2652,7 @@
       "โจ๊กคัพ"
     ],
     "category": "Instant porridge",
-    "family": "product-sp125",
+    "family": "grocery-instant-porridge",
     "serving": "1 cup",
     "servingSize": 35.0,
     "priceSatang": 1500,
@@ -2672,7 +2672,7 @@
       "ข้าวหอมมะลิ"
     ],
     "category": "Staples",
-    "family": "product-sp126",
+    "family": "grocery-staples",
     "serving": "1 cup cooked (dry 75g)",
     "servingSize": 75.0,
     "priceSatang": 400,
@@ -2690,7 +2690,7 @@
       "brown jasmine rice"
     ],
     "category": "Staples",
-    "family": "product-sp127",
+    "family": "grocery-staples",
     "serving": "dry 75g",
     "servingSize": 75.0,
     "priceSatang": 500,
@@ -2708,7 +2708,7 @@
       "riceberry rice"
     ],
     "category": "Staples",
-    "family": "product-sp128",
+    "family": "grocery-staples",
     "serving": "dry 75g",
     "servingSize": 75.0,
     "priceSatang": 600,
@@ -2726,7 +2726,7 @@
       "rice vermicelli"
     ],
     "category": "Staples",
-    "family": "product-sp129",
+    "family": "grocery-staples",
     "serving": "dry 50g",
     "servingSize": 50.0,
     "priceSatang": 400,
@@ -2745,7 +2745,7 @@
       "วุ้นเส้น"
     ],
     "category": "Staples",
-    "family": "product-sp130",
+    "family": "grocery-staples",
     "serving": "dry 40g",
     "servingSize": 40.0,
     "priceSatang": 500,
@@ -2763,7 +2763,7 @@
       "chicken egg"
     ],
     "category": "Fresh",
-    "family": "product-sp131",
+    "family": "grocery-fresh",
     "serving": "1 egg",
     "servingSize": 60.0,
     "priceSatang": 500,
@@ -2781,7 +2781,7 @@
       "egg tofu"
     ],
     "category": "Chilled",
-    "family": "product-sp132",
+    "family": "grocery-chilled",
     "serving": "1 tube",
     "servingSize": 120.0,
     "priceSatang": 1200,
@@ -2798,7 +2798,7 @@
       "firm"
     ],
     "category": "Chilled",
-    "family": "product-sp133",
+    "family": "grocery-chilled",
     "serving": "1 pack",
     "servingSize": 200.0,
     "priceSatang": 2000,
@@ -3017,7 +3017,7 @@
       "ไมโล"
     ],
     "category": "Beverages",
-    "family": "product-sp145",
+    "family": "grocery-beverages",
     "serving": "1 serving (25g)",
     "servingSize": 25.0,
     "priceSatang": 600,
@@ -3072,7 +3072,7 @@
       "ไอศกรีม"
     ],
     "category": "Frozen desserts",
-    "family": "product-sp148",
+    "family": "grocery-frozen-desserts",
     "serving": "1 cone",
     "servingSize": 73.0,
     "priceSatang": 2500,
@@ -3092,7 +3092,7 @@
       "ไอศกรีม"
     ],
     "category": "Frozen desserts",
-    "family": "product-sp149",
+    "family": "grocery-frozen-desserts",
     "serving": "1 cup",
     "servingSize": 70.0,
     "priceSatang": 1500,
@@ -3110,7 +3110,7 @@
       "ลูกอม"
     ],
     "category": "Confectionery",
-    "family": "product-sp150",
+    "family": "grocery-confectionery",
     "serving": "5 pcs",
     "servingSize": 15.0,
     "priceSatang": 500,
@@ -3127,7 +3127,7 @@
       "kitkat"
     ],
     "category": "Confectionery",
-    "family": "product-sp151",
+    "family": "grocery-confectionery",
     "serving": "1 bar",
     "servingSize": 35.0,
     "priceSatang": 2000,
@@ -3145,7 +3145,7 @@
       "เมจิ"
     ],
     "category": "Confectionery",
-    "family": "product-sp152",
+    "family": "grocery-confectionery",
     "serving": "1 bar",
     "servingSize": 40.0,
     "priceSatang": 2500,
@@ -3163,7 +3163,7 @@
       "ปาปริก้าสาหร่าย"
     ],
     "category": "Snacks",
-    "family": "product-sp153",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 4.0,
     "priceSatang": 1000,
@@ -3181,7 +3181,7 @@
       "dried banana"
     ],
     "category": "Snacks",
-    "family": "product-sp154",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 50.0,
     "priceSatang": 2000,
@@ -3199,7 +3199,7 @@
       "dried mango"
     ],
     "category": "Snacks",
-    "family": "product-sp155",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 50.0,
     "priceSatang": 3000,
@@ -3217,7 +3217,7 @@
       "roasted almonds"
     ],
     "category": "Snacks",
-    "family": "product-sp156",
+    "family": "grocery-snacks",
     "serving": "1 pack",
     "servingSize": 30.0,
     "priceSatang": 3000,
@@ -3235,7 +3235,7 @@
       "กราโนล่า"
     ],
     "category": "Snacks",
-    "family": "product-sp157",
+    "family": "grocery-snacks",
     "serving": "1 bar (2 pcs)",
     "servingSize": 42.0,
     "priceSatang": 2500,
@@ -3253,7 +3253,7 @@
       "ข้าวโอ๊ต"
     ],
     "category": "Staples",
-    "family": "product-sp158",
+    "family": "grocery-staples",
     "serving": "1 serving",
     "servingSize": 40.0,
     "priceSatang": 800,
@@ -3273,7 +3273,7 @@
       "ซีเรียล"
     ],
     "category": "Staples",
-    "family": "product-sp159",
+    "family": "grocery-staples",
     "serving": "1 serving",
     "servingSize": 30.0,
     "priceSatang": 1000,
@@ -3291,7 +3291,7 @@
       "ซีเรียล"
     ],
     "category": "Staples",
-    "family": "product-sp160",
+    "family": "grocery-staples",
     "serving": "1 serving",
     "servingSize": 30.0,
     "priceSatang": 1000,
