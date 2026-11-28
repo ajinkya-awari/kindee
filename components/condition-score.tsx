@@ -15,7 +15,7 @@ const copy = {
     deducted: "Deducted", within_range: "Within range", unknown: "Unknown", noScore: "No personal score yet",
     under18: "Personal scores use adult references and are not shown for under-18s.",
     incomplete: "Some nutrient values are unknown; the score uses the known ones.",
-    source: "Condition rules from Sadhna's Thai guidelines (draft, pending team verification). Wellness guidance, not medical advice.",
+    source: "Wellness guidance, not medical advice.",
     nutrients: {
       sodium: "Sodium", total_sugar: "Total sugar", saturated_fat: "Saturated fat", total_fat: "Total fat",
       cholesterol: "Cholesterol", carbohydrate: "Carbohydrates", dietary_fibre: "Fibre", protein: "Protein",
@@ -27,7 +27,7 @@ const copy = {
     deducted: "ถูกหักคะแนน", within_range: "อยู่ในเกณฑ์", unknown: "ไม่มีข้อมูล", noScore: "ยังไม่มีคะแนนส่วนตัว",
     under18: "คะแนนส่วนตัวใช้ค่าอ้างอิงของผู้ใหญ่ จึงไม่แสดงสำหรับผู้ที่อายุต่ำกว่า 18 ปี",
     incomplete: "ค่าสารอาหารบางรายการไม่มีข้อมูล คะแนนคำนวณจากค่าที่มี",
-    source: "กฎตามภาวะสุขภาพจากแนวทางสุขภาพไทยที่ Sadhna รวบรวม (ฉบับร่าง รอทีมตรวจสอบ) เป็นคำแนะนำด้านสุขภาวะ ไม่ใช่คำแนะนำทางการแพทย์",
+    source: "คำแนะนำด้านสุขภาวะ ไม่ใช่คำแนะนำทางการแพทย์",
     nutrients: {
       sodium: "โซเดียม", total_sugar: "น้ำตาลทั้งหมด", saturated_fat: "ไขมันอิ่มตัว", total_fat: "ไขมันทั้งหมด",
       cholesterol: "คอเลสเตอรอล", carbohydrate: "คาร์โบไฮเดรต", dietary_fibre: "ใยอาหาร", protein: "โปรตีน",
