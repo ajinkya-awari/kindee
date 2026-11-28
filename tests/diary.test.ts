@@ -31,3 +31,14 @@ test("keeps valid saved meals when another stored entry is unreadable", () => {
   const storage = { getItem: () => JSON.stringify(records), setItem: () => {} };
   expect(readDiary(storage)).toEqual([entry]);
 });
+
+test("grocery confirmations survive a reload alongside earlier meals and stay out of consumed totals", async () => {
+  const { consumedEntries } = await import("../lib/diary");
+  const meal = { id: "legacy", date: "2026-11-28", items: [{ foodId: "TH005", servings: 1 }] };
+  let serialized = JSON.stringify([meal]);
+  const storage = { getItem: () => serialized, setItem: (_key: string, value: string) => { serialized = value; } };
+  const grocery = { id: "shopping", mode: "grocery" as const, items: [{ foodId: "SP001", servings: 1 }] };
+  confirmDraft(storage, grocery, new Date("2026-11-28T12:00:00Z"));
+  expect(readDiary(storage)).toEqual([meal, { ...grocery, date: meal.date }]);
+  expect(consumedEntries(readDiary(storage))).toEqual([meal]);
+});

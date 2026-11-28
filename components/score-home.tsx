@@ -1,14 +1,15 @@
+import { useState } from "react";
 import { useLanguage } from "./language";
-import { foodName, mealAmounts } from "../lib/i18n";
-import { PilotSignup } from "./pilot-signup";
-import { mealTotals, foodById } from "../lib/catalogue";
+import { mealAmounts } from "../lib/i18n";
+import { mealTotals } from "../lib/catalogue";
 import { dateOffset } from "../lib/diary";
 import { score } from "../lib/scoring";
 import type { DiaryEntry } from "../lib/types";
 
-export function ScoreHome({ entries, today, onAdd }: { entries: DiaryEntry[]; today: string; onAdd: () => void }) {
+export function ScoreHome({ entries, today }: { entries: DiaryEntry[]; today: string }) {
   const { language, labels } = useLanguage();
-  const meals = entries.filter((entry) => entry.date === today);
+  const [expanded, setExpanded] = useState(false);
+  const meals = entries.filter((entry) => entry.date === today && !entry.sample);
   const totals = mealTotals(meals.flatMap((meal) => meal.items));
   const todayScore = meals.length ? score(totals) : null;
   const history = new Map<string, number>();
@@ -25,29 +26,28 @@ export function ScoreHome({ entries, today, onAdd }: { entries: DiaryEntry[]; to
     return scores.length ? Math.round(scores.reduce((sum, value) => sum + value, 0) / scores.length) : "—";
   }
 
-  return <section aria-labelledby="score-heading">
-    <div className="hero card">
-      <h2 id="score-heading">{labels.scoreTitle}</h2>
-      <p>{labels.today}</p>
-      <div className="score">{todayScore ?? "—"}<span>/100</span></div>
-      <span className="chip">{delta === null ? labels.logForComparison : labels.vsYesterday.replace("{delta}", `${delta > 0 ? "+" : ""}${delta}`)}</span>
-      <p>{meals.length ? labels.provisional : labels.emptyDiary}</p>
-      <button className="primary" onClick={onAdd}>{labels.addAMeal}</button>
+  const date = today ? new Intl.DateTimeFormat(language === "th" ? "th-TH" : "en-GB", {
+    dateStyle: "full", timeZone: "Asia/Bangkok",
+  }).format(new Date(today + "T12:00:00+07:00")) : "";
+  return <>
+    <div className="hero">
+      <div><time dateTime={today}>{date}</time><h1>{labels.diaryTitle}</h1></div>
+      <button className="wellness" aria-expanded={expanded} aria-controls="score-details" onClick={() => setExpanded(!expanded)}>
+        {labels.wellnessScore}<strong>{todayScore ?? "—"}</strong>{labels.nutrients} <span aria-hidden="true">↗</span>
+      </button>
     </div>
-    <dl className="history card">
-      <div><dt>{labels.yesterday}</dt><dd>{yesterday ?? "—"}</dd></div>
-      <div><dt>{labels.lastWeek}</dt><dd>{average(7)}</dd></div>
-      <div><dt>{labels.lastMonth}</dt><dd>{average(30)}</dd></div>
-    </dl>
-    <p className="note">{labels.historyNote}{entries.some((entry) => entry.sample) && ` ${labels.sampleData}`}</p>
-    <PilotSignup source="app" />
-    {meals.length > 0 && <div className="card">
-      <h3>{labels.todayMeals}</h3>
-      <p>{labels.nutritionEstimates} · {mealAmounts(labels, totals)}</p>
-      <ul>{meals.flatMap((meal) => meal.items.map((item, index) => {
-        const food = foodById.get(item.foodId);
-        return food && <li key={`${meal.id}-${index}`}>{foodName(food, language)} × {item.servings}</li>;
-      }))}</ul>
-    </div>}
-  </section>;
+    <section className="card stack" hidden={!expanded} id="score-details" aria-labelledby="score-heading">
+      <h2 id="score-heading">{labels.scoreTitle}</h2>
+      {todayScore !== null && <strong>{todayScore}/100</strong>}
+      <p>{meals.length ? labels.provisional : labels.emptyDiary}</p>
+      {todayScore !== null && <p>{labels.nutritionEstimates} · {mealAmounts(labels, totals)}</p>}
+      <p><span className="chip">{delta === null ? labels.logForComparison : labels.vsYesterday.replace("{delta}", `${delta > 0 ? "+" : ""}${delta}`)}</span></p>
+      <dl className="history">
+        <div><dt>{labels.yesterday}</dt><dd>{yesterday ?? "—"}</dd></div>
+        <div><dt>{labels.lastWeek}</dt><dd>{average(7)}</dd></div>
+        <div><dt>{labels.lastMonth}</dt><dd>{average(30)}</dd></div>
+      </dl>
+      <p className="note">{labels.historyNote}{entries.some((entry) => entry.sample) && ` ${labels.sampleData}`}</p>
+    </section>
+  </>;
 }
