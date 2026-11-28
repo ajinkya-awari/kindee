@@ -29,7 +29,6 @@ My role is: <A, B, C or D>
 You are helping me on our team's KinDee hackathon project (this repo). Do these steps in order, show me the real output of every check, and stop to ask me whenever you need a login, password or decision.
 
 1. SETUP
-   - If docs/kindee/ is missing, run: git fetch origin && git switch docs/hackathon-kit
    - Run the setup script for my OS:
      Windows: powershell -ExecutionPolicy Bypass -File docs\kindee\setup\setup-windows.ps1
      Mac:     bash docs/kindee/setup/setup-mac.sh
@@ -46,7 +45,7 @@ You are helping me on our team's KinDee hackathon project (this repo). Do these 
    - Show me the plan and wait for my "go".
 
 4. BUILD
-   - git switch main && git pull --ff-only (stay on docs/hackathon-kit if main has no app yet), then create my task branch.
+   - git switch main && git pull --ff-only, then create my task branch.
    - Follow the plan with the superpowers test-driven-development skill: failing test first, then code, until tests pass.
    - Run npm test and npx tsc --noEmit (once package.json exists) and show the output.
 

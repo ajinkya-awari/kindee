@@ -18,7 +18,7 @@ Rules:
 - If a step needs me (browser login, password, Microsoft Store), stop and tell me exactly what to do.
 
 Steps:
-1. If docs/kindee/setup/ is missing, run `git fetch origin` and `git switch docs/hackathon-kit` (the setup files are there until PR #1 is merged).
+1. Make sure I am on the latest main: `git switch main && git pull --ff-only`.
 2. Run the setup script for my OS:
    - Windows: powershell -ExecutionPolicy Bypass -File docs\kindee\setup\setup-windows.ps1
    - macOS:   bash docs/kindee/setup/setup-mac.sh
