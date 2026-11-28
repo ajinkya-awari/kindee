@@ -55,8 +55,8 @@ export function ScoreHome({ entries, today }: { entries: DiaryEntry[]; today: st
 
 export function LoggingProgress({ entries, today }: { entries: DiaryEntry[]; today: string }) {
   const { labels } = useLanguage();
-  return <section className="card stack">
-    <h2>{labels.streakDays.replace("{days}", String(loggingStreak(entries, today)))}</h2>
+  return <div className="logging-progress">
+    <strong>{labels.streakDays.replace("{days}", String(loggingStreak(entries, today)))}</strong>
     {hasFirstSwap(entries) ? <p><span className="chip">{labels.firstSwapEarned}</span></p> : <p>{labels.firstSwapLocked}</p>}
-  </section>;
+  </div>;
 }

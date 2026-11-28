@@ -178,3 +178,11 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Prompt** — When the swap leaves the score unchanged, show the sodium or sugar saved for the logged portion in the selected language. Keep the positive score chip and the existing preview.
 
 **Result** — The demo lunch shows “−450 mg sodium” for less-sauce pad kra pao in English and “โซเดียม −450 มก.” in Thai. The tea still shows a 25-point gain. Five focused tests first failed on the zero-point chip. All 89 tests then passed, including Redis, followed by typecheck, lint and the Node 24 production build. At 375 × 812, Playwright checked both languages, the 75/100 confirmed lunch, the tea preview of 100/100 and the badge after reload.
+
+## 28 Nov 2026 — Sanky Home refinements (T11b)
+
+**Prompt** — Match sankygit’s bilingual mobile Home, move daily swaps into confirmed entries, keep contextual chat swaps, and replace the embedded pilot form with a link. Add editable dictation where supported and hide the scanner until the catalogue has usable barcodes.
+
+**Result** — The diary uses sankygit’s header, language-switch presentation, chat layout and typography. Opening a swap preview keeps the confirmed meal intact and can earn the First swap badge. The standalone pilot page distinguishes Home referrals from QR visits. Send stays terracotta when empty. Dictation starts on tap and leaves the transcript in the composer for review.
+
+**Verification** — The baseline Home test failed on the missing alternate-language control, and the mobile composer test caught the faded Send button. All 92 tests passed with Redis, followed by typecheck, lint and the Node 24 production build. At 375 × 812 Playwright exercised both languages, whole-day swaps across two meals, and the badge after reload. Browser speech stubs covered both API names, unsupported browsers, final transcripts, errors and late results. No pilot sign-up was submitted.

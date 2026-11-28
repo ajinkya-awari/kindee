@@ -2,12 +2,15 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import Home from "../app/page";
+import PilotPage from "../app/pilot/page";
 
-test("the diary opens on the reference chat layout with real navigation and confirm-only entry points", () => {
+test("the diary opens on the reference chat layout with inline controls and a standalone pilot link", () => {
   const html = renderToStaticMarkup(createElement(Home));
   for (const label of ["Your food diary", "Wellness score", "Meals", "Groceries", "Chat with KinDee",
-    "Dictate", "Scan barcode", "Coming soon", "Send", "Browse catalogue", "Today’s entries",
-    "Add meal", "Swaps", "Ask", "Join the KinDee pilot"]) expect(html).toContain(label);
+    "Send", "Browse catalogue", "Today’s entries",
+    "ภาษาไทย", "Join the KinDee pilot"]) expect(html).toContain(label);
+  expect(html).toContain('href="/pilot?source=app"');
+  for (const legacy of ['<nav', 'name="firstName"', "Dictate", "Scan barcode", "Coming soon"]) expect(html).not.toContain(legacy);
   expect(html.indexOf("Your food diary")).toBeLessThan(html.indexOf("Chat with KinDee"));
   expect(html.indexOf("Chat with KinDee")).toBeLessThan(html.indexOf("Browse catalogue"));
   expect(html.indexOf("Browse catalogue")).toBeLessThan(html.indexOf("Today’s entries"));
@@ -23,4 +26,16 @@ test("Home explains how to earn First swap and replaces that cue after a preview
   expect(home(false)).toContain("Open a swap preview to earn the First swap badge.");
   expect(home(true)).toContain("First swap · Preview opened");
   expect(home(true)).not.toContain("Open a swap preview to earn");
+});
+
+test.each([
+  [{ source: "app" }, "app"],
+  [{}, "qr"],
+  [{ source: "other" }, "qr"],
+] as const)("pilot links pass the app or QR attribution to the standalone form", async (query, expected) => {
+  const page = await PilotPage({ params: Promise.resolve({}), searchParams: Promise.resolve(query) });
+  expect(page.props.children.props.source).toBe(expected);
+  const html = renderToStaticMarkup(page);
+  expect(html).toContain('name="firstName"');
+  expect(html.match(/<header/g)).toHaveLength(1);
 });

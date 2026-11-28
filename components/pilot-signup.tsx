@@ -43,7 +43,7 @@ export function PilotSignup({ source }: { source: "app" | "qr" }) {
   }
 
   return <>
-    {source === "qr" && <BrandHeader />}
+    <BrandHeader />
     <section className={styles.card} aria-labelledby="pilot-heading">
       <h2 id="pilot-heading">{labels.pilotHeading}</h2>
       {status === "done" ? <p role="status" className={styles.success}>

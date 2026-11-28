@@ -9,6 +9,7 @@ import { foodName, mealAmounts } from "../lib/i18n";
 import type { MealItem } from "../lib/types";
 import { score } from "../lib/scoring";
 import { useLanguage } from "./language";
+import { DictationButton } from "./dictation-button";
 import { SwapCard } from "./swap-card";
 
 export type Review = { id: string; match: DraftMatch; mode: DiaryMode };
@@ -96,9 +97,9 @@ export function DiaryChat({ mode, today, confirmed, onReview, onPreview }: ChatP
           }
         }} />
       <div className="composer-actions">
-        {[labels.dictate, labels.scan].map((action) => <button type="button" disabled key={action} className="future-action">
-          {action}<small>{labels.comingSoon}</small>
-        </button>)}
+        <DictationButton key={mode + language} onText={(transcript) => setTexts((old) => ({
+          ...old, [mode]: [old[mode].trimEnd(), transcript].filter(Boolean).join(" ").slice(0, 500),
+        }))} />
         <button className="primary send" disabled={!texts[mode].trim()}>{labels.send} <span aria-hidden="true">↑</span></button>
       </div>
     </form></div>
