@@ -58,13 +58,13 @@ function AppearanceDialog({ value, onSave, onClose }: {
   </dialog>;
 }
 
-export function DashboardHeader({ view, appearance, onChange }: {
-  view: DashboardView; appearance: AppearanceChoice; onChange: (value: AppearanceChoice) => void;
+export function DashboardHeader({ view, appearance, onChange, identity }: {
+  identity?: string; view: DashboardView; appearance: AppearanceChoice; onChange: (value: AppearanceChoice) => void;
 }) {
   const [open, setOpen] = useState(false);
   const { labels } = useLanguage();
   return <>
-    <BrandHeader><button type="button" onClick={() => setOpen(true)}>{labels.appearance}</button></BrandHeader>
+    <BrandHeader identity={identity}><button type="button" onClick={() => setOpen(true)}>{labels.appearance}</button></BrandHeader>
     <nav className="site-nav" aria-label={labels.screens}>
       {dashboardViews.map((name) => <a key={name} href={'#' + name} aria-current={view === name ? "page" : undefined}>{labels[name]}</a>)}
     </nav>

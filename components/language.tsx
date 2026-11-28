@@ -41,10 +41,10 @@ export function useLanguage() {
   return { language, labels: dictionary[language] };
 }
 
-export function BrandHeader({ children }: { children?: ReactNode }) {
+export function BrandHeader({ children, identity }: { children?: ReactNode; identity?: string }) {
   const { language, labels } = useLanguage();
   return <header className="brand">
-    <b className="wordmark" aria-label="KinDee กินดี">Kin<i>Dee</i> <span lang="th">กินดี</span></b>
+    <div><b className="wordmark" aria-label="KinDee กินดี">Kin<i>Dee</i> <span lang="th">กินดี</span></b>{identity && <small className="demo-identity">{identity}</small>}</div>
     <div className="brand-actions"><button type="button" lang={language === "en" ? "th" : "en"}
       onClick={() => setLanguage(language === "en" ? "th" : "en")}>
       {language === "en" ? labels.thai : labels.english}

@@ -2,7 +2,7 @@ import * as z from "zod/mini";
 import { foodById } from "./catalogue";
 import type { DiaryEntry, MealDraft, MealItem } from "./types";
 
-const key = "kindee.diary.v1";
+export const diaryStorageKey = "kindee.diary.v1";
 type DiaryStorage = Pick<Storage, "getItem" | "setItem">;
 const dateFormat = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit" });
 
@@ -26,12 +26,13 @@ const diaryEntry = z.object({
   date: z.iso.date(),
   items: mealItems,
   sample: z.optional(z.literal(true)),
+  demoProfile: z.catch(z.optional(z.literal("healthy")), undefined),
   mode: z.optional(z.literal("grocery")),
   firstSwapPreview: z.catch(z.optional(z.literal(true)), undefined),
 });
 
 function storedRecords(storage: DiaryStorage): unknown[] {
-  const serialized = storage.getItem(key);
+  const serialized = storage.getItem(diaryStorageKey);
   if (!serialized) return [];
   try {
     const entries: unknown = JSON.parse(serialized);
@@ -62,7 +63,7 @@ export function recordSwapPreview(storage: DiaryStorage, entryId: string, source
 
   // Patch the original record so unrelated records and unrecognized fields survive a preview.
   Object.assign(original, { firstSwapPreview: true });
-  storage.setItem(key, JSON.stringify(records));
+  storage.setItem(diaryStorageKey, JSON.stringify(records));
   return records.map(parseEntry).filter((entry) => entry !== undefined);
 }
 
@@ -78,6 +79,6 @@ export function confirmDraft(storage: DiaryStorage, draft: MealDraft, now = new 
   if (entries.some((entry) => entry.id === draft.id)) return entries;
   const updated = [...entries, { id: draft.id, items: draft.items, date: bangkokDate(now),
     ...(draft.mode === "grocery" ? { mode: draft.mode } : {}) }];
-  storage.setItem(key, JSON.stringify(updated));
+  storage.setItem(diaryStorageKey, JSON.stringify(updated));
   return updated;
 }

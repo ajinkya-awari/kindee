@@ -3,6 +3,9 @@ import type { Food, Nutrients } from "./types";
 export type Language = "th" | "en";
 
 const en = {
+  demoProfiles: "Demo profiles", demoNew: "New", demoHealthy: "Healthy",
+  demoIdentity: "Mali · Demo profile", demoReplace: "Switching replaces the KinDee data on this device.",
+  demoLoading: "Opening demo profile…", demoFailed: "Couldn’t switch profiles. Check browser storage and try again.", demoRetry: "Try again",
   bouquetLog: "Log a meal to grow your bouquet.",
   bouquetMeaning: "Each 20 points grows one Thai flower.",
   howScoringWorks: "How scoring works",
@@ -167,6 +170,9 @@ const en = {
 export type Labels = typeof en;
 
 const th: Labels = {
+  demoProfiles: "โปรไฟล์สาธิต", demoNew: "ผู้ใช้ใหม่", demoHealthy: "สุขภาพดี",
+  demoIdentity: "มะลิ · โปรไฟล์สาธิต", demoReplace: "การสลับโปรไฟล์จะแทนที่ข้อมูลกินดีบนอุปกรณ์นี้",
+  demoLoading: "กำลังเปิดโปรไฟล์สาธิต…", demoFailed: "สลับโปรไฟล์ไม่ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์แล้วลองอีกครั้ง", demoRetry: "ลองอีกครั้ง",
   bouquetLog: "บันทึกมื้ออาหารเพื่อให้ช่อดอกไม้เติบโต",
   bouquetMeaning: "ทุก 20 คะแนนจะทำให้ดอกไม้ไทยบานหนึ่งดอก",
   howScoringWorks: "วิธีคำนวณคะแนน",

@@ -105,3 +105,8 @@ body:has(.dashboard[data-theme="market"]) { background: #f7efdf; }
   .brand-actions { gap: .25rem; }
   .dashboard .brand-actions button { font-size: .88rem; padding-inline: .38rem; }
 }
+
+.demo-identity { display: block; margin-top: .25rem; font-size: .73rem; font-weight: 650; color: var(--lotus); }
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .85rem; padding: .7rem 0; font-size: .85rem; }
+.demo-controls a { display: inline-flex; align-items: center; min-height: 44px; color: #285e41; font-weight: 650; }
+.demo-controls small { flex-basis: 100%; }
