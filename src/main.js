@@ -1,3 +1,4 @@
+import { flowerGrowth } from './bouquet.js'
 import MarkdownIt from 'markdown-it'
 import './style.css'
 import './experience.css'
@@ -52,12 +53,17 @@ function bindWater(){
   const holder=$('home-water')
   if(!holder)return
   function refresh(focus,oldPosition,settingsOpen,announce=''){
+    const oldBar=holder.querySelector('.water-progress-fill')?.style.transform
     holder.innerHTML=hydration(state.water,bangkokDay(),thai,true)
     const details=holder.querySelector('details')
     details.open=settingsOpen
     const fill=holder.querySelector('.glass-fill')
     if(oldPosition&&fill&&fill.style.transform!==oldPosition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       fill.animate([{transform:oldPosition},{transform:fill.style.transform}],{duration:480,easing:'ease-out'})
+    }
+    const bar=holder.querySelector('.water-progress-fill')
+    if(oldBar&&bar&&bar.style.transform!==oldBar&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      bar.animate([{transform:oldBar},{transform:bar.style.transform}],{duration:480,easing:'ease-out'})
     }
     bindWater()
     if(focus){
@@ -89,12 +95,26 @@ function bindWater(){
 }
 function scoreMotion(){
   if(view()!=='home')return
-  const arc=$('app').querySelector('.watch-arc')
-  const value=arc?Number(arc.dataset.value):null
-  if(arc&&lastHomeScore!==value&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    arc.animate([{strokeDashoffset:100-(lastHomeScore||0)},{strokeDashoffset:100-value}],{duration:650,easing:'ease-out'})
-  }
+  const display=$('app').querySelector('[data-bouquet-score]')
+  const value=display?Number(display.dataset.bouquetScore):null
+  const previous=lastHomeScore ?? 0
   lastHomeScore=value
+  if(!display||value<=previous||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const before=flowerGrowth(previous)
+  const after=flowerGrowth(value)
+  after.forEach(({id,stem,bloom},index)=>{
+    if(stem>before[index].stem){
+      const rect=display.querySelector('[data-stem="'+id+'"]')
+      const distance=335-Number(rect.dataset.top)
+      const frame=fraction=>({y:(335-distance*fraction)+'px',height:(distance*fraction)+'px'})
+      rect.animate([frame(before[index].stem),frame(stem)],{duration:600,easing:'ease-out'})
+    }
+    if(bloom>before[index].bloom){
+      const flower=display.querySelector('[data-bloom="'+id+'"]')
+      flower.animate([{transform:'scale('+before[index].bloom+')'},{transform:'scale('+bloom+')'}],
+        {duration:500,delay:stem>before[index].stem?380:0,fill:'backwards',easing:'ease-out'})
+    }
+  })
 }
 
 const t=(en,th)=>thai?th:en
@@ -170,7 +190,7 @@ function render(){
     const result=dayData(data.records,day,byId,targets,profile.ageSupport,profile.weights)
     modal('')
     openShare($('panel'),{thai,theme,template:page==='rewards'?'garden':'daily',score:points,
-      status:result.incomplete?ui.incomplete:ui.provisional,
+      status:result.incomplete?ui.incomplete:result.completed?ui.completed:ui.provisional,
       engagement:completedActivities(state.garden,day).length,
       weekly:gardenWeek(state.garden,day).filter(item=>item.count===activities.length).length,
       decorations:state.garden.equipped,water:waterSummary(state.water,day).volume})

@@ -1,10 +1,11 @@
+import { bouquetSvg } from './bouquet.js'
 import { elephant, heart, lotus, boat } from './art.js'
 
 export const formats = { story:1920, feed:1350 }
 const templates = ['daily','garden','weekly']
-const fields = ['brand','score','engagement','weekly','garden','elephant','decorations','message','theme','water']
-const en = { title:'Create share card', daily:'Daily Nutrition', garden:'My Floating Garden', weekly:'Weekly Journey', story:'Instagram Story · 9:16', feed:'Instagram feed · 4:5', template:'Template', format:'Format', options:'Include on the card', preview:'Exact PNG preview', download:'Download PNG', share:'Share image', fallback:'Download the PNG to share in your preferred app.', loading:'Preparing image…', error:'Could not create or share the image. Try downloading it.', brand:'KinDee branding', score:'Nutrition score and status', engagement:'Daily engagement heart', elephant:'Elephant', decorations:'Equipped decorations', message:'Encouraging message', theme:'Current visual theme', water:'Hydration', encouragement:'Small steps, good things grow.', missing:'No score recorded', hearts:'hearts this week', waterLabel:'Water logged', labels:'Daily engagement' }
-const th = { title:'สร้างการ์ดแชร์', daily:'โภชนาการวันนี้', garden:'สวนลอยน้ำของฉัน', weekly:'เส้นทางรายสัปดาห์', story:'Instagram สตอรี่ · 9:16', feed:'Instagram โพสต์ · 4:5', template:'รูปแบบการ์ด', format:'ขนาด', options:'เลือกข้อมูลบนการ์ด', preview:'ตัวอย่างไฟล์ PNG', download:'ดาวน์โหลด PNG', share:'แชร์รูปภาพ', fallback:'ดาวน์โหลด PNG แล้วแชร์ในแอปที่ต้องการ', loading:'กำลังเตรียมรูปภาพ…', error:'สร้างหรือแชร์รูปภาพไม่ได้ ลองดาวน์โหลดดู', brand:'แบรนด์กินดี', score:'คะแนนโภชนาการและสถานะ', engagement:'หัวใจกิจกรรมวันนี้', elephant:'ช้างน้อย', decorations:'ของตกแต่งที่แสดงในสวน', message:'ข้อความให้กำลังใจ', theme:'ธีมที่เลือกอยู่', water:'น้ำดื่ม', encouragement:'ก้าวเล็ก ๆ ทำให้สิ่งดี ๆ เติบโต', missing:'ไม่มีคะแนนที่บันทึก', hearts:'หัวใจในสัปดาห์นี้', waterLabel:'น้ำดื่มที่บันทึก', labels:'กิจกรรมวันนี้' }
+const fields = ['brand','bouquet','score','engagement','weekly','garden','elephant','decorations','message','theme','water']
+const en = { title:'Create share card', daily:'Daily Nutrition', garden:'My Floating Garden', weekly:'Weekly Journey', story:'Instagram Story · 9:16', feed:'Instagram feed · 4:5', template:'Template', format:'Format', options:'Include on the card', preview:'Exact PNG preview', download:'Download PNG', share:'Share image', fallback:'Download the PNG to share in your preferred app.', loading:'Preparing image…', error:'Could not create or share the image. Try downloading it.', brand:'KinDee branding', bouquet:'Thai bouquet and score status', score:'Numerical nutrition score', engagement:'Daily engagement heart', elephant:'Elephant', decorations:'Equipped decorations', message:'Encouraging message', theme:'Current visual theme', water:'Hydration', encouragement:'Small steps, good things grow.', missing:'No score recorded', hearts:'hearts this week', waterLabel:'Water logged', labels:'Daily engagement' }
+const th = { title:'สร้างการ์ดแชร์', daily:'โภชนาการวันนี้', garden:'สวนลอยน้ำของฉัน', weekly:'เส้นทางรายสัปดาห์', story:'Instagram สตอรี่ · 9:16', feed:'Instagram โพสต์ · 4:5', template:'รูปแบบการ์ด', format:'ขนาด', options:'เลือกข้อมูลบนการ์ด', preview:'ตัวอย่างไฟล์ PNG', download:'ดาวน์โหลด PNG', share:'แชร์รูปภาพ', fallback:'ดาวน์โหลด PNG แล้วแชร์ในแอปที่ต้องการ', loading:'กำลังเตรียมรูปภาพ…', error:'สร้างหรือแชร์รูปภาพไม่ได้ ลองดาวน์โหลดดู', brand:'แบรนด์กินดี', bouquet:'ช่อดอกไม้ไทยและสถานะคะแนน', score:'ตัวเลขคะแนนโภชนาการ', engagement:'หัวใจกิจกรรมวันนี้', elephant:'ช้างน้อย', decorations:'ของตกแต่งที่แสดงในสวน', message:'ข้อความให้กำลังใจ', theme:'ธีมที่เลือกอยู่', water:'น้ำดื่ม', encouragement:'ก้าวเล็ก ๆ ทำให้สิ่งดี ๆ เติบโต', missing:'ไม่มีคะแนนที่บันทึก', hearts:'หัวใจในสัปดาห์นี้', waterLabel:'น้ำดื่มที่บันทึก', labels:'กิจกรรมวันนี้' }
 
 export function shareModel(source, options) {
   const selected = options.fields
@@ -13,6 +14,7 @@ export function shareModel(source, options) {
     height:formats[options.format] || formats.story,
     thai:Boolean(source.thai),
     brand:selected.includes('brand'),
+    bouquet:selected.includes('bouquet') ? { value:source.score, status:source.status } : null,
     score:selected.includes('score') ? { value:source.score, status:source.status } : null,
     engagement:selected.includes('engagement') ? source.engagement : null,
     weekly:selected.includes('weekly') ? source.weekly : null,
@@ -66,34 +68,31 @@ export async function renderSharePng(model) {
     ctx.fillText(value,540,y,880)
   }
   const scale=model.height/1350
-  const center=model.template==='garden'?485:460
   if(model.brand)text(model.thai?'กินดี · KinDee':'KinDee',155*scale,53,850,'#285e41')
   text(t[model.template],240*scale,65,850)
-  if(model.score){
-    const value=Number.isFinite(model.score.value)?Math.round(model.score.value):null
-    ctx.strokeStyle='#ffffff'
-    ctx.lineWidth=30
-    ctx.lineCap='round'
-    ctx.beginPath();ctx.arc(540,center*scale,128,0,Math.PI*2);ctx.stroke()
-    if(value!==null&&value>0){
-      ctx.strokeStyle='#357653';ctx.beginPath()
-      ctx.arc(540,center*scale,128,-Math.PI/2,-Math.PI/2+Math.PI*2*value/100);ctx.stroke()
-    }
-    text(value===null?'—':value+'/100',(center+32)*scale,71,850)
-    text(value===null?t.missing:model.score.status,(center+174)*scale,32)
-  }
+  const nutrition = model.bouquet || model.score
+  const hasScore = Number.isFinite(nutrition?.value)
+  if(model.score)text(hasScore?new Intl.NumberFormat(model.thai?'th-TH':'en-GB',{maximumFractionDigits:2}).format(nutrition.value)+'/100':'—',715*scale,69,850)
+  if(nutrition)text(hasScore?nutrition.status:t.missing,(model.score?774:733)*scale,34,750,'#285e41')
   if(model.garden){
     ctx.fillStyle='#9bcabe'
-    ctx.beginPath();ctx.ellipse(540,740*scale,395,68,0,0,Math.PI*2);ctx.fill()
+    ctx.beginPath();ctx.ellipse(540,851*scale,395,51,0,0,Math.PI*2);ctx.fill()
     ctx.strokeStyle='#548f85';ctx.lineWidth=3
     for(let line=0;line<3;line++){
-      ctx.beginPath();ctx.moveTo(242, (720+line*17)*scale);ctx.quadraticCurveTo(540,(740+line*17)*scale,838,(720+line*17)*scale);ctx.stroke()
+      ctx.beginPath();ctx.moveTo(242, (831+line*17)*scale);ctx.quadraticCurveTo(540,(851+line*17)*scale,838,(831+line*17)*scale);ctx.stroke()
     }
   }
   const files = []
-  if(model.elephant) files.push([elephant(model.decorations.includes('crown')), 380, (model.score?650:460)*scale, 320, 246])
-  if(model.decorations.includes('boat')) files.push([boat(0,true), 674, 692*scale, 190, 126])
-  if(model.decorations.some(item=>item==='lotus'||item==='bloom')) files.push([lotus(false,model.decorations.includes('bloom')?3:1), 225, 695*scale, 130, 130])
+  if(model.bouquet) {
+    const width = Math.min(740,580*Math.sqrt(scale))
+    files.push([bouquetSvg(model.bouquet.value,'share-bouquet'),(1080-width)/2,258*scale,width,width*430/640])
+  }
+  if(model.elephant) {
+    const [x,y,w,h] = model.bouquet?[755,630,224,172]:[380,model.score?420:460,320,246]
+    files.push([elephant(model.decorations.includes('crown')),x,y*scale,w,h])
+  }
+  if(model.decorations.includes('boat')) files.push([boat(0,true), 675, 768*scale, 190, 126])
+  if(model.decorations.some(item=>item==='lotus'||item==='bloom')) files.push([lotus(false,model.decorations.includes('bloom')?3:1), 222, 760*scale, 130, 130])
   if(model.engagement!==null)files.push([heart(model.engagement/3), 306, 912*scale, 98, 98])
   if(model.weekly!==null)files.push([lotus(false,model.weekly>=7?3:model.weekly>=3?2:model.weekly?1:0), 674, 912*scale, 98, 98])
   await Promise.all(files.map(async ([svg,x,y,w,h])=>{const picture=await image(svg);return [picture,x,y,w,h]})).then(assets=>assets.forEach(args=>ctx.drawImage(...args)))
@@ -111,7 +110,7 @@ export function openShare(panel, source) {
   const t=source.thai?th:en
   panel.innerHTML=`<h2>${t.title}</h2><form class="share-form"><label>${t.template}<select name="template">${templates.map(id=>`<option value="${id}">${t[id]}</option>`).join('')}</select></label>
     <label>${t.format}<select name="format"><option value="story">${t.story}</option><option value="feed">${t.feed}</option></select></label>
-    <fieldset><legend>${t.options}</legend>${fields.map(id=>`<label><input type="checkbox" name="fields" value="${id}" ${['brand','elephant','message'].includes(id)?'checked':''}>${t[id]}</label>`).join('')}</fieldset></form>
+    <fieldset><legend>${t.options}</legend>${fields.map(id=>`<label><input type="checkbox" name="fields" value="${id}" ${['brand','bouquet','elephant','message'].includes(id)?'checked':''}>${t[id]}</label>`).join('')}</fieldset></form>
     <p class="share-status" role="status"></p><img class="share-preview" alt="${t.preview}" hidden>
     <div class="row"><button type="button" data-download disabled>${t.download}</button><button type="button" data-native hidden>${t.share}</button></div><small>${t.fallback}</small>`
   const form=panel.querySelector('form')

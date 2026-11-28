@@ -82,3 +82,32 @@ test('reference presentation uses the catalogue classification and onboarding fi
   assert.ok(profileField('name',false,'"><script>').includes('&quot;&gt;&lt;script&gt;'))
   assert.equal(profileField('accountToken',false,'x'),'')
 })
+
+test('the Thai bouquet follows every score milestone and shrinks on decreases', async()=>{
+  const { bouquetSvg, flowerGrowth }=await import('../src/bouquet.js')
+  const ids=['orchid','siam-tulip','torch-ginger','crown-flower','thai-lotus']
+  assert.deepEqual(flowerGrowth(0).map(flower=>flower.id),ids)
+  const scores=[0,10,20,30,40,50,60,67,70,80,90,100]
+  for (const score of scores){
+    const result=flowerGrowth(score)
+    assert.equal(result.filter(flower=>flower.bloom===1).length,Math.floor(score/20))
+    assert.equal(result.filter(flower=>flower.stem>0).length,Math.ceil(score/20))
+    assert.equal((bouquetSvg(score).match(/data-stage="bloom"/g)||[]).length,Math.floor(score/20))
+    if(score%20===10)assert.deepEqual(result[Math.floor(score/20)],{id:ids[Math.floor(score/20)],stem:1,bloom:0})
+  }
+  assert.deepEqual(flowerGrowth(67)[3],{id:'crown-flower',stem:.7,bloom:0})
+  assert.deepEqual(flowerGrowth(35)[1],{id:'siam-tulip',stem:1,bloom:.5})
+  const rendered=[100,67,10,0,null].map(bouquetSvg)
+  assert.equal(rendered[0].includes('data-stage="bloom"'),true)
+  assert.equal(rendered[3].includes('data-stage="bloom"'),false)
+  assert.deepEqual(flowerGrowth(null),flowerGrowth(0))
+})
+
+test('share cards can display the bouquet and status independently of the number',()=>{
+  const source={score:67,status:'Provisional',water:400}
+  const card=shareModel(source,{template:'daily',format:'story',fields:['bouquet']})
+  assert.deepEqual(card.bouquet,{value:67,status:'Provisional'})
+  assert.equal(card.score,null)
+  assert.equal(card.water,null)
+  assert.equal(shareModel(source,{template:'daily',format:'story',fields:[]}).bouquet,null)
+})

@@ -21,8 +21,8 @@ export function hydration(water, day, thai, editable = false) {
   const fmt = new Intl.NumberFormat(thai?'th-TH':'en-GB')
   const fraction = goal ? Math.min(1,volume/goal) : count/(count+1)
   const amount = fmt.format(volume) + ' ' + t.ml
-  const cups = goal ? Math.min(10,Math.ceil(goal/size)) : 0
-  const overlay = Array.from({length:cups},(_,index)=>`<i data-full="${(index+1)/cups<=fraction}"></i>`).join('')
+  const percentage = goal ? fmt.format(Math.round(volume/goal*100)) : null
+  const comparison = goal ? amount+' / '+fmt.format(goal)+' '+t.ml+' · '+percentage+'%' : ''
   return `<section class="card water-card"><h2>${t.hydration}</h2>${editable ? `
     <div class="water-control"><button type="button" aria-label="${t.minus}" data-water="-1" ${count ? '' : 'disabled'}>−</button>
       <svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="water-glass"><path d="M27 18h86l-13 107H40Z"/></clipPath></defs>
@@ -31,7 +31,7 @@ export function hydration(water, day, thai, editable = false) {
       <button type="button" aria-label="${t.plus}" data-water="1">+</button></div>` : ''}
     <p class="water-value" aria-live="polite"><strong>${fmt.format(count)}</strong> ${t.glasses} · ${amount}</p>
     ${!editable && !count ? `<p><small>${t.noWater}</small></p>` : ''}
-    ${editable && goal ? `<div class="water-goal" role="meter" aria-label="${t.goal}" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(volume,goal)}" aria-valuetext="${amount} / ${fmt.format(goal)} ${t.ml}">${overlay}</div><small>${amount} / ${fmt.format(goal)} ${t.ml}</small>` : ''}
+    ${editable && goal ? `<div class="water-progress" role="progressbar" aria-label="${t.goal}" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(volume,goal)}" aria-valuetext="${comparison}"><span class="water-progress-fill" style="transform:scaleX(${fraction})"></span></div><small>${comparison}</small>` : ''}
     ${editable ? `<details data-water-settings><summary>${t.settings}</summary><form id="water-settings" class="water-settings"><label>${t.size}<input name="size" type="number" min="1" max="9007199254740991" step="1" value="${size}" required></label>
     <label>${t.goal}<input name="goal" type="number" min="1" max="9007199254740991" step="1" value="${goal ?? ''}" placeholder="${t.optional}"></label><button type="submit">${t.save}</button></form></details>` : ''}</section>`
 }

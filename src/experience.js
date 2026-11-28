@@ -1,3 +1,4 @@
+import { bouquetSvg } from './bouquet.js'
 import { referenceKinds } from './reference-kinds.js'
 import { bangkokDay } from './rules.js'
 import { dayData, displayNutrients, units } from './experience-data.js'
@@ -8,7 +9,7 @@ const en = {
   home:'Home', food:'Food', health:'Health', rewards:'Rewards', settings:'Appearance', mode:'Interface', theme:'Theme',
   classic:'Classic', playful:'Playful', garden:'Lotus Garden', market:'Floating Market', welcome:'A little better, one meal at a time',
   guide:'Explore familiar Thai food and see what you’ve logged.', log:'Log a meal', score:'Daily nutrition score', provisional:'Provisional',
-  incomplete:'Incomplete', completed:'Completed', noScore:'No score yet', period:'Seven nutrients from confirmed meals · default Thai references',
+  incomplete:'Incomplete', completed:'Completed', noScore:'No score yet', logForBouquet:'Log a meal to grow your bouquet.', bouquetInfo:'Flower growth reflects the app score. It is not a clinical assessment.', scoringInfo:'How scoring works', period:'Seven nutrients from confirmed meals · default Thai references',
   focus:'Nutrition focus', full:'All nutrients', unavailable:'Unavailable', estimate:'Estimated nutrition', confirmed:'Confirmed meals',
   noMeals:'No confirmed meals for this date.', noTime:'Time unavailable', source:'Source', ref:'Thai reference', limit:'Upper reference', target:'Intake target', history:'Score history', yesterday:'Yesterday', week:'Last 7 days', lastMonth:'Last 30 days', included:'days with scores', unscored:'Unscored entry',
   featured:'A familiar swap', explore:'Explore food swaps', itemGain:'Item-score gain', price:'Equivalent-serving estimated price', noSwap:'Log a meal to see eligible alternatives.',
@@ -26,7 +27,7 @@ const th = {
   home:'หน้าหลัก', food:'อาหาร', health:'สุขภาพ', rewards:'รางวัล', settings:'รูปแบบการแสดงผล', mode:'โหมด', theme:'ธีม',
   classic:'คลาสสิก', playful:'สดใส', garden:'สวนบัว', market:'ตลาดน้ำ', welcome:'ค่อย ๆ ดีขึ้น ทีละมื้อ',
   guide:'สำรวจอาหารไทยที่คุ้นเคยและดูมื้อที่คุณบันทึก', log:'บันทึกมื้ออาหาร', score:'คะแนนโภชนาการรายวัน', provisional:'เบื้องต้น',
-  incomplete:'ข้อมูลไม่ครบ', completed:'เสร็จสมบูรณ์', noScore:'ยังไม่มีคะแนน', period:'สารอาหาร 7 ชนิดจากมื้อที่ยืนยันแล้ว · ค่าอ้างอิงไทยทั่วไป',
+  incomplete:'ข้อมูลไม่ครบ', completed:'เสร็จสมบูรณ์', noScore:'ยังไม่มีคะแนน', logForBouquet:'บันทึกมื้ออาหารเพื่อให้ช่อดอกไม้เติบโต', bouquetInfo:'การเติบโตของดอกไม้แสดงคะแนนของแอป ไม่ใช่การประเมินทางการแพทย์', scoringInfo:'วิธีคำนวณคะแนน', period:'สารอาหาร 7 ชนิดจากมื้อที่ยืนยันแล้ว · ค่าอ้างอิงไทยทั่วไป',
   focus:'สารอาหารที่ควรติดตาม', full:'สารอาหารทั้งหมด', unavailable:'ไม่มีข้อมูล', estimate:'ค่าประมาณทางโภชนาการ', confirmed:'มื้ออาหารที่ยืนยันแล้ว',
   noMeals:'ไม่มีมื้ออาหารที่ยืนยันในวันนี้', noTime:'ไม่มีข้อมูลเวลา', source:'ที่มา', ref:'ค่าอ้างอิงไทย', limit:'ค่าอ้างอิงสูงสุด', target:'เป้าหมายการบริโภค', history:'ประวัติคะแนน', yesterday:'เมื่อวาน', week:'7 วันที่ผ่านมา', lastMonth:'30 วันที่ผ่านมา', included:'วันที่มีคะแนน', unscored:'รายการไม่มีคะแนน',
   featured:'เมนูทางเลือกที่คุ้นเคย', explore:'สำรวจเมนูทางเลือก', itemGain:'คะแนนอาหารที่เพิ่มขึ้น', price:'ราคาโดยประมาณสำหรับปริมาณเท่ากัน', noSwap:'บันทึกมื้ออาหารเพื่อดูเมนูทางเลือก',
@@ -80,8 +81,12 @@ export function marketScene(thai, selected) {
 function scoreCard(data, t, locale, period, home = false) {
   const value = data.points
   const status = value === null || data.incomplete ? t.incomplete : data.completed ? t.completed : t.provisional
+  if(home)return `<section class="card score-card home-score"><div><small>${period} · ${status}</small><h2>${t.score}</h2></div>
+    <div class="bouquet-display" ${value===null?'':`data-bouquet-score="${value}" role="meter" aria-label="${t.score}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"`}>
+      ${bouquetSvg(value)}<div class="bouquet-score" aria-hidden="true">${value===null?'—':number(value,locale)}<small>/100</small></div>
+    </div>${value===null?`<p><a href="#food">${t.logForBouquet}</a></p>`:''}</section>`
   const shown = value === null ? '—' : number(Math.round(value),locale)
-  return `<section class="card score-card ${home?'home-score':''}"><div><small>${period} · ${status}</small><h2>${t.score}</h2></div>
+  return `<section class="card score-card"><div><small>${period} · ${status}</small><h2>${t.score}</h2></div>
     <div class="watch-score" ${value === null ? 'aria-hidden="true"' : `role="meter" aria-label="${t.score}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"`}>
     <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="101" pathLength="100"/>
     ${value>0?`<circle class="watch-arc" cx="120" cy="120" r="101" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-value}" data-value="${value}"/>`:''} </svg>
@@ -100,7 +105,7 @@ export function nutrition(data, targets, t, locale, profile = {}, day) {
     return `<div class="entry"><div class="row between"><b>${t[key]}</b><span>${value == null ? t.unavailable : number(value,locale) + ' ' + unit}</span></div>
       ${reference ? `<small>${kind} · ${number(reference,locale)} ${unit}</small>${value == null ? '' : `<progress data-reference="${type}" data-over="${type==='limit'&&value>reference}" aria-label="${t[key]}" max="${reference}" value="${Math.min(value,reference)}"></progress>`}` : ''}</div>`
   }
-  return `<section class="card"><h2>${t.focus}</h2>${priorities.map(row).join('')}<details ${day?`data-review-nutrition="${day}"`:' ' }><summary>${t.full}</summary>${displayNutrients.map(row).join('')}<p><small>${t.estimate} · ${t.sugarNote}</small></p></details></section>`
+  return `<section class="card"><h2>${t.focus}</h2>${priorities.map(row).join('')}<details ${day?`data-review-nutrition="${day}"`:' ' }><summary>${t.full}</summary>${displayNutrients.map(row).join('')}<p><small>${t.estimate} · ${t.sugarNote}</small></p><details class="score-info"><summary>${t.scoringInfo}</summary><p>${t.period}. ${t.bouquetInfo}</p></details></details></section>`
 }
 
 function meals(data, byId, t, locale, thai) {
