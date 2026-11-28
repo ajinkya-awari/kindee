@@ -8,6 +8,7 @@ import { useLanguage } from "./language";
 import { interpret } from "../lib/interpret";
 import type { DiaryMode, DraftMatch } from "../lib/diary-chat";
 import type { MealDraft } from "../lib/types";
+import { MsgBadge } from "./msg-badge";
 
 type Props = {
   ask?: boolean;
@@ -87,7 +88,7 @@ export function MealEntry({ ask, review, onConfirm }: Props) {
         {items.map(({ foodId }, index) => {
           const food = foodById.get(foodId)!;
           return <div className="draft-row" key={index}>
-            <div><strong>{foodName(food, language)}</strong><br />{servingLabel(food.serving, labels)} · ฿{(food.priceSatang / 100).toFixed(2)} {labels.estimated}</div>
+            <div><strong>{foodName(food, language)}</strong><MsgBadge food={food} /><br />{servingLabel(food.serving, labels)} · ฿{(food.priceSatang / 100).toFixed(2)} {labels.estimated}</div>
             <label>{labels.servings}
               <input aria-label={labels.servingsFor.replace("{dish}", () => foodName(food, language))} type="number" min="0.01" step="any" required value={servings[index]}
                 onChange={(event) => setServings(servings.map((value, i) => i === index ? event.target.value : value))} />

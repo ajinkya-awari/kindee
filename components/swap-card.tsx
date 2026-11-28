@@ -6,6 +6,7 @@ import { foodName, nutrientAmounts, nutrientReductionLabel, type Labels } from "
 import { useLanguage } from "./language";
 import { PRICE_CAP_PERCENT, rankSwaps } from "../lib/swaps";
 import type { MealItem } from "../lib/types";
+import { MsgBadge } from "./msg-badge";
 
 function baht(satang: number) {
   return `฿${(satang / 100).toFixed(2)}`;
@@ -60,7 +61,7 @@ export function SwapCard({ items, scope = "day", onPreview, showHeading = true }
       return <div key={key} className="card stack">
         <p>{foodName(swap.original, language)} · {baht(swap.original.priceSatang * swap.servings)}</p>
         <div><span className="chip">{labels.swapIdea}</span></div>
-        <h3>{foodName(swap.food, language)}</h3>
+        <h3>{foodName(swap.food, language)}<MsgBadge food={swap.food} /></h3>
         <p>{baht(swap.food.priceSatang * swap.servings)} · {swap.percent >= 0 ? "+" : ""}{Number(swap.percent.toFixed(2))}% · {labels.estimatedPrice}</p>
         <div><span className="chip">{benefit}</span></div>
         <button className="primary" aria-expanded={preview} onClick={() => {

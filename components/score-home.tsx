@@ -9,6 +9,7 @@ import { hasFirstSwap, loggingStreak } from "../lib/streak";
 import { score } from "../lib/scoring";
 import { todaysIntake } from "../lib/diary-chat";
 import type { DiaryEntry } from "../lib/types";
+import { MsgBadge } from "./msg-badge";
 
 type DayProps = { entries: DiaryEntry[]; day: string };
 
@@ -65,7 +66,7 @@ export function NutritionFocus({ entries, day, onReview }: DayProps & { onReview
       {items.length ? <ul>{items.map((item, index) => {
         const food = foodById.get(item.foodId);
         if (!food) return <li key={index}>{copy.unavailable}</li>;
-        return <li key={index}><strong>{foodName(food, language)}</strong> · {numbers.format(item.servings)} × {servingLabel(food.serving, labels)}
+        return <li key={index}><strong>{foodName(food, language)}</strong><MsgBadge food={food} /> · {numbers.format(item.servings)} × {servingLabel(food.serving, labels)}
           <small>{sourceNote(food, language)}</small></li>;
       })}</ul> : <p>{labels.noMealsDate}</p>}
     </details>
@@ -78,7 +79,7 @@ export function ConfirmedMeals({ entries, day }: DayProps) {
   return <section className="card confirmed-meals"><h2>{labels.confirmedMeals}</h2>
     {meals.length ? <ul>{meals.flatMap((meal) => meal.items.map((item, index) => {
       const food = foodById.get(item.foodId)!;
-      return <li key={meal.id + "-" + index}><strong>{foodName(food, language)}</strong>
+      return <li key={meal.id + "-" + index}><strong>{foodName(food, language)}</strong><MsgBadge food={food} />
         <small>{item.servings} × {servingLabel(food.serving, labels)}</small></li>;
     }))}</ul> : <p>{labels.noMealsDate}</p>}
   </section>;
