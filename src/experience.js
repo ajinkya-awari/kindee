@@ -1,6 +1,8 @@
+import { referenceKinds } from './reference-kinds.js'
 import { bangkokDay } from './rules.js'
 import { dayData, displayNutrients, units } from './experience-data.js'
 import { elephant, lotus, boat, heart } from './art.js'
+import { dailyHeart, hydration, lotusProgress, shareButton, wellnessCopy } from './wellness-ui.js'
 
 const en = {
   home:'Home', food:'Food', health:'Health', rewards:'Rewards', settings:'Appearance', mode:'Interface', theme:'Theme',
@@ -17,7 +19,7 @@ const en = {
   activities:'2 of 3 sample activities', hearts:'3 of 7 sample hearts', growing:'Growing', cosmetics:'Cosmetics preview', engagementWeek:'Sample engagement history', done:'Completed', remaining:'Remaining',
   accessory:'Elephant accessory', colour:'Lotus colour', boat:'Market decoration', rewardNote:'Sample progress only. This screen does not grant rewards.',
   diary:'Open food diary', profile:'Profile', profileUnavailable:'Profile registration is awaiting the shared profile service.',
-  sodium:'Sodium', total_sugar:'Total sugar', protein:'Protein', dietary_fibre:'Fibre', carbohydrate:'Carbohydrates', total_fat:'Total fat',
+  sodium:'Sodium', sugarNote:'The catalogue reports total sugar. Added and free sugar are unavailable.', added_sugar:'Added sugar', free_sugar:'Free sugar', total_sugar:'Total sugar', protein:'Protein', dietary_fibre:'Fibre', carbohydrate:'Carbohydrates', total_fat:'Total fat',
   saturated_fat:'Saturated fat', cholesterol:'Cholesterol', energy:'Energy', potassium:'Potassium',
 }
 const th = {
@@ -35,7 +37,7 @@ const th = {
   activities:'กิจกรรมตัวอย่าง 2 จาก 3', hearts:'หัวใจตัวอย่าง 3 จาก 7', growing:'กำลังเติบโต', cosmetics:'ตัวอย่างของตกแต่ง', engagementWeek:'ประวัติกิจกรรมตัวอย่าง', done:'ทำแล้ว', remaining:'ยังเหลือ',
   accessory:'เครื่องประดับช้าง', colour:'สีดอกบัว', boat:'ของตกแต่งตลาด', rewardNote:'ข้อมูลความคืบหน้าตัวอย่าง หน้านี้ไม่มีการมอบรางวัล',
   diary:'เปิดสมุดบันทึกอาหาร', profile:'โปรไฟล์', profileUnavailable:'กำลังรอระบบโปรไฟล์สำหรับการสมัครสมาชิก',
-  sodium:'โซเดียม', total_sugar:'น้ำตาลทั้งหมด', protein:'โปรตีน', dietary_fibre:'ใยอาหาร', carbohydrate:'คาร์โบไฮเดรต', total_fat:'ไขมันทั้งหมด',
+  sodium:'โซเดียม', sugarNote:'ฐานข้อมูลระบุน้ำตาลทั้งหมด ไม่มีข้อมูลน้ำตาลเติมและน้ำตาลอิสระ', added_sugar:'น้ำตาลเติม', free_sugar:'น้ำตาลอิสระ', total_sugar:'น้ำตาลทั้งหมด', protein:'โปรตีน', dietary_fibre:'ใยอาหาร', carbohydrate:'คาร์โบไฮเดรต', total_fat:'ไขมันทั้งหมด',
   saturated_fat:'ไขมันอิ่มตัว', cholesterol:'คอเลสเตอรอล', energy:'พลังงาน', potassium:'โพแทสเซียม',
 }
 export const categories = ['meals','drinks','desserts','packaged','swaps']
@@ -54,16 +56,18 @@ export function shell(content, view, thai) {
   const t = copy(thai)
   return `<header class="shell-head"><a class="logo" href="#home">Kin<i>Dee</i> <span lang="th">กินดี</span></a>
   <div class="row"><button id="language" type="button">${thai ? 'English' : 'ไทย'}</button><button id="appearance" type="button">${t.settings}</button></div></header>
-  <nav class="site-nav" aria-label="${thai ? 'เมนูหลัก' : 'Main navigation'}">${['home','food','health','rewards'].map(key => `<a href="#${key}" ${view === key ? 'aria-current="page"' : ''}>${t[key]}</a>`).join('')}</nav>
+  <nav class="site-nav" aria-label="${thai ? 'เมนูหลัก' : 'Main navigation'}">${['home','food','health','rewards'].map(key => `<a href="#${key}" ${view === key ? 'aria-current="page"' : ''}>${key==='rewards'?wellnessCopy(thai).garden:t[key]}</a>`).join('')}</nav>
   <main id="content">${content}</main>`
 }
 
-export function appearance(thai, mode, theme, profileName) {
+export function appearance(thai, mode, theme, profileName, showProfile = true) {
   const t = copy(thai)
   return `<h2>${t.settings}</h2>
-  <label>${t.mode}<select id="choose-mode"><option value="classic" ${mode === 'classic' ? 'selected' : ''}>${t.classic}</option><option value="playful" ${mode === 'playful' ? 'selected' : ''}>${t.playful}</option></select></label>
-  <label>${t.theme}<select id="choose-theme"><option value="garden" ${theme === 'garden' ? 'selected' : ''}>${t.garden}</option><option value="market" ${theme === 'market' ? 'selected' : ''}>${t.market}</option></select></label>
-  <h3>${t.profile}</h3><p>${profileName ? escape(profileName) : t.profileUnavailable}</p>`
+    <fieldset class="appearance-options"><legend>${t.mode}</legend>
+    ${['classic','playful'].map(value=>`<button type="button" data-interface="${value}" aria-pressed="${value===mode}">${value==='playful'?elephant():heart(0.66)}<strong>${t[value]}</strong></button>`).join('')}</fieldset>
+    <fieldset class="appearance-options"><legend>${t.theme}</legend>
+    ${['garden','market'].map(value=>`<button type="button" data-theme-choice="${value}" aria-pressed="${value===theme}">${value==='market'?boat(0):lotus()}<strong>${t[value]}</strong></button>`).join('')}</fieldset>
+    ${showProfile?`<h3>${t.profile}</h3><p>${profileName ? escape(profileName) : t.profileUnavailable}</p>`:''}`
 }
 
 export function marketScene(thai, selected) {
@@ -73,27 +77,30 @@ export function marketScene(thai, selected) {
     ${selected ? `<button type="button" data-market="">${t.all}</button>` : ''}</section>`
 }
 
-function scoreCard(data, t, locale, period) {
+function scoreCard(data, t, locale, period, home = false) {
   const value = data.points
-  const status = value === null || data.incomplete ? t.incomplete : t.provisional
-  const shown = value === null ? '—' : number(Math.round(value), locale)
-  return `<section class="card score-card"><div><small>${period} · ${status}</small><h2>${t.score}</h2><p>${value === null ? t.noScore : t.period}</p></div>
-    <div class="score-ring" style="--score:${value ?? 0}%"${value === null ? ' aria-hidden="true"' : ` role="meter" aria-label="${t.score}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"`}><span>${shown}<small>/100</small></span></div></section>`
+  const status = value === null || data.incomplete ? t.incomplete : data.completed ? t.completed : t.provisional
+  const shown = value === null ? '—' : number(Math.round(value),locale)
+  return `<section class="card score-card ${home?'home-score':''}"><div><small>${period} · ${status}</small><h2>${t.score}</h2></div>
+    <div class="watch-score" ${value === null ? 'aria-hidden="true"' : `role="meter" aria-label="${t.score}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"`}>
+    <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="101" pathLength="100"/>
+    ${value>0?`<circle class="watch-arc" cx="120" cy="120" r="101" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-value}" data-value="${value}"/>`:''} </svg>
+    <span>${shown}<small>/100</small></span></div><p>${value === null ? t.noScore : t.period}</p></section>`
 }
 
-export function nutrition(data, targets, t, locale, profile = {}) {
+export function nutrition(data, targets, t, locale, profile = {}, day) {
   const priorities = Array.isArray(profile.priorities) ? profile.priorities.filter(key => displayNutrients.includes(key)) : ['sodium','total_sugar','protein']
   const refs = !['unsupported','child'].includes(profile.ageSupport)
   const row = key => {
     const value = data.totals[key]
     const reference = refs ? targets[key] : undefined
     const unit = units[key] || 'g'
-    const kind = ['protein','dietary_fibre'].includes(key) ? t.target :
-      ['carbohydrate','energy','potassium'].includes(key) ? t.ref : t.limit
-    return `<div class="entry"><div class="row between"><b>${t[key]}</b><span>${value === null ? t.unavailable : number(value,locale) + ' ' + unit}</span></div>
-      ${reference ? `<small>${kind} · ${number(reference,locale)} ${unit}</small>${value === null ? '' : `<progress aria-label="${t[key]}" max="${reference}" value="${Math.min(value,reference)}"></progress>`}` : ''}</div>`
+    const type = referenceKinds[key] || 'reference'
+    const kind = type === 'reference' ? t.ref : t[type]
+    return `<div class="entry"><div class="row between"><b>${t[key]}</b><span>${value == null ? t.unavailable : number(value,locale) + ' ' + unit}</span></div>
+      ${reference ? `<small>${kind} · ${number(reference,locale)} ${unit}</small>${value == null ? '' : `<progress data-reference="${type}" data-over="${type==='limit'&&value>reference}" aria-label="${t[key]}" max="${reference}" value="${Math.min(value,reference)}"></progress>`}` : ''}</div>`
   }
-  return `<section class="card"><h2>${t.focus}</h2>${priorities.map(row).join('')}<details><summary>${t.full}</summary>${displayNutrients.map(row).join('')}<p><small>${t.estimate}</small></p></details></section>`
+  return `<section class="card"><h2>${t.focus}</h2>${priorities.map(row).join('')}<details ${day?`data-review-nutrition="${day}"`:' ' }><summary>${t.full}</summary>${displayNutrients.map(row).join('')}<p><small>${t.estimate} · ${t.sugarNote}</small></p></details></section>`
 }
 
 function meals(data, byId, t, locale, thai) {
@@ -103,11 +110,6 @@ function meals(data, byId, t, locale, thai) {
     return `<div class="entry"><b>${escape(item ? thai ? item.thai_name : item.name : record.name || record.id)}</b><br><small>${number(record.qty,locale)} × ${escape(item?.serving || t.unscored)} · ${record.at ? time.format(new Date(record.at)) : t.noTime}</small>
       ${item ? `<details><summary>${t.source}</summary>${escape(item.data_status)} · ${escape(item.source_notes)}</details>` : ''}</div>`
   }).join('') : `<p>${t.noMeals}</p><a class="action" href="#food">${t.log}</a>`}</section>`
-}
-
-function feature(recommendation, thai, t, locale) {
-  return `<section class="card"><h2>${t.featured}</h2>${recommendation ? `<p><b>${escape(thai ? recommendation.original.thai_name : recommendation.original.name)}</b> · ${escape(thai ? recommendation.item.thai_name : recommendation.item.name)}</p>
-  <p>${t.price} · ฿${number(recommendation.price,locale)} · ${t.itemGain} +${number(recommendation.gain,locale)}</p><small>${escape(recommendation.item.data_status)}</small><p><button data-feature-swap="${escape(recommendation.original.id)}">${t.explore}</button></p>` : `<p>${t.noSwap}</p><a href="#food">${t.explore}</a>`}</section>`
 }
 
 function history(records, byId, targets, t, locale, profile) {
@@ -121,17 +123,20 @@ function history(records, byId, targets, t, locale, profile) {
   return `<section class="card"><h2>${t.history}</h2><dl class="history-grid">${row(t.yesterday,values.slice(0,1))}${row(t.week,values.slice(0,7))}${row(t.lastMonth,values)}</dl></section>`
 }
 
-export function dashboard({ records, byId, targets, thai, recommendation, profile = {} }) {
-  const t = copy(thai)
-  const locale = thai ? 'th-TH' : 'en-GB'
-  const today = dayData(records,bangkokDay(),byId,targets,profile.ageSupport,profile.weights)
-  const greeting = profile.name ? (thai ? 'สวัสดี ' : 'Hello, ') + escape(profile.name) : t.welcome
-  return `<section class="banner"><div><h1>${greeting}</h1><p>${t.guide}</p><a class="action primary" href="#food">${t.log}</a></div>${elephant()}</section>
-    <div class="dashboard-grid"><div>${scoreCard(today,t,locale,t.today)}${nutrition(today,targets,t,locale,profile)}${meals(today,byId,t,locale,thai)}</div>
-    <div>${feature(recommendation,thai,t,locale)}${engagement(t)}<a class="action" href="#rewards">${t.rewards}</a>${history(records,byId,targets,t,locale,profile)}</div></div>`
+export function dashboard({records,byId,targets,thai,profile={},water,garden,day}) {
+  const t=copy(thai)
+  const locale=thai?'th-TH':'en-GB'
+  const today=dayData(records,day,byId,targets,profile.ageSupport,profile.weights)
+  const greeting=profile.name?(thai?'สวัสดี ':'Hello, ')+escape(profile.name):t.welcome
+  return `<section class="banner home-welcome"><div><h1>${greeting}</h1><p>${t.guide}</p><div class="row">
+    <a class="action primary" href="#food">${t.log}</a>${shareButton(thai)}</div></div>${elephant(Boolean(garden.equipped.crown))}</section>
+    <div class="home-hero">${scoreCard(today,t,locale,t.today,true)}${history(records,byId,targets,t,locale,profile)}
+      <div id="home-water">${hydration(water,day,thai,true)}</div></div>
+    <div class="dashboard-grid"><div>${nutrition(today,targets,t,locale,profile,day)}${meals(today,byId,t,locale,thai)}</div>
+    <div id="home-garden">${dailyHeart(garden,day,thai)}${lotusProgress(garden,day,thai)}<a class="action" href="#rewards">${wellnessCopy(thai).garden}</a></div></div>`
 }
 
-export function health({ records, byId, targets, thai, selection, month, profile = {} }) {
+export function health({ records, byId, targets, thai, selection, month, profile = {}, water, garden }) {
   const t = copy(thai)
   const locale = thai ? 'th-TH' : 'en-GB'
   const now = bangkokDay()
@@ -156,27 +161,7 @@ export function health({ records, byId, targets, thai, selection, month, profile
       const date = new Date(Date.UTC(year,index,i+1)), day = dayISO(date)
       const {points,incomplete} = dayData(records,day,byId,targets,profile.ageSupport,profile.weights)
       const description = points === null ? t.noScore : t.score + ' ' + number(Math.round(points),locale) + '/100 · ' + t.provisional
-      return `<button type="button" data-day="${day}" data-status="${points === null?'missing':incomplete?'incomplete':'provisional'}" aria-pressed="${day===selected}" ${day===now?'aria-current="date"':''} aria-label="${escape(full.format(date) + ' · ' + description)}"><span>${i+1}</span>${heart(points === null ? null : points/100,'score',day)}</button>`
+      return `<button type="button" data-day="${day}" data-status="${points === null?'missing':incomplete?'incomplete':'provisional'}" data-zero="${points===0}" aria-pressed="${day===selected}" ${day===now?'aria-current="date"':''} aria-label="${escape(full.format(date) + ' · ' + description)}"><span>${i+1}</span>${heart(points === null ? null : points/100,'score',day)}</button>`
     }).join('')}</div></section><section aria-label="${t.date}"><h2>${full.format(dateOf(selected))}</h2><div class="dashboard-grid">
-    <div>${scoreCard(data,t,locale,full.format(dateOf(selected)))}${meals(data,byId,t,locale,thai)}</div>${nutrition(data,targets,t,locale,profile)}</div><p><small>${t.noHistory}</small></p></section>`
-}
-
-function engagement(t) {
-  return `<div class="engagement"><section class="card"><small>${t.demo}</small><h2>${t.heart}</h2>${heart(2/3)}<p>${t.activities}</p></section>
-  <section class="card"><small>${t.demo}</small><h2>${t.lotus}</h2>${lotus()}${t.growing} · ${t.hearts}</section></div>`
-}
-export function rewards(thai, selected) {
-  const t = copy(thai)
-  const locale = thai ? 'th-TH' : 'en-GB'
-  const weekdays = new Intl.DateTimeFormat(locale,{weekday:'short',timeZone:'UTC'})
-  const sample = [true,false,true,false,true,false,false]
-  const today = bangkokDay()
-  return `<h1>${t.rewards}</h1><p>${t.rewardNote}</p>${engagement(t)}
-  <section class="card"><h2>${t.engagementWeek}</h2><ol class="reward-week">${sample.map((done,index)=>{
-    const day = shiftDay(today,index-6)
-    const label = weekdays.format(dateOf(day))
-    return `<li aria-label="${escape(label+' · '+(done?t.done:t.remaining))}">${label}${heart(done?1:null,'engagement',day)}</li>`
-  }).join('')}</ol></section>
-  <section class="card"><h2>${t.cosmetics}</h2><div class="row">${['accessory','colour','boat'].map(key=>`<button data-cosmetic="${key}" aria-pressed="${key===selected}">${t[key]}</button>`).join('')}</div>
-  ${selected ? `<div class="cosmetic-preview">${selected==='accessory'?elephant(true):selected==='colour'?lotus(true):boat(2,true)}</div>` : ''}</section>`
+    <div>${scoreCard(data,t,locale,full.format(dateOf(selected)))}${meals(data,byId,t,locale,thai)}</div>${nutrition(data,targets,t,locale,profile,selected)}</div><div class="dashboard-grid">${hydration(water,selected,thai)}${dailyHeart(garden,selected,thai,true)}</div><p><small>${thai?'ไม่มีข้อมูลการเคลื่อนไหว':'Movement data is unavailable.'}</small></p></section>`
 }

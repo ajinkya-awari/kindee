@@ -1,8 +1,9 @@
 import { nutrients, score } from './rules.js'
+import { referenceUnits } from './reference-kinds.js'
 import { recordDay } from './diary.js'
 
-export const displayNutrients = [...nutrients, 'carbohydrate', 'energy', 'potassium']
-export const units = { sodium: 'mg', cholesterol: 'mg', potassium: 'mg', energy: 'kcal' }
+export const displayNutrients = [...nutrients, 'carbohydrate', 'energy', 'potassium', 'added_sugar', 'free_sugar']
+export const units = referenceUnits
 
 export function dayData(records, day, catalogue, targets, ageSupport = 'unknown', weights = {}) {
   const rows = records.filter(row => row.mode === 'meal' && recordDay(row) === day)

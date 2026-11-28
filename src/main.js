@@ -1,9 +1,13 @@
 import MarkdownIt from 'markdown-it'
 import './style.css'
 import './experience.css'
+import './wellness.css'
+import { activities, completedActivities, equip, gardenWeek, recordActivity, updateWater, waterSummary, wellnessStore } from './wellness-state.js'
+import { dailyHeart, floatingGarden, hydration, lotusProgress, wellnessCopy } from './wellness-ui.js'
+import { closeShare, openShare } from './share.js'
 import { readDiary, recordDay, writeDiary } from './diary.js'
 import { dayData, marketMatch } from './experience-data.js'
-import { appearance, copy, dashboard, health, marketScene, nutrition, rewards, shell } from './experience.js'
+import { appearance, copy, dashboard, health, marketScene, nutrition, shell } from './experience.js'
 import database from './catalogue.json'
 import {nutrients,score,swaps,bangkokDay} from './rules.js'
 const {items,targets}=database
@@ -20,9 +24,78 @@ const [legacyLanguage,legacyMode,legacyTheme]=setting('kindee:appearance:v1','en
 let thai=setting('kindeeLanguage',legacyLanguage)==='th', mode='meal', draft=[], scanner=null, draftTime='', reviewed=false
 let interfaceMode=setting('kindee.interface',legacyMode||'classic')==='playful'?'playful':'classic'
 let theme=setting('kindee.theme',legacyTheme==='floating-market'?'market':'garden')==='market'?'market':'garden'
-let selectedDate='', calendarMonth='', marketCategory='', cosmetic='', searchText='', catalogueOpen=false
+let selectedDate='', calendarMonth='', marketCategory='', searchText='', catalogueOpen=false
 const view=()=> ['food','health','rewards'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home'
 const profile={} // Shared profile owner supplies identity, eligibility and reference configuration.
+const state=wellnessStore({
+  getItem:key=>window.localStorage.getItem(key),
+  setItem:(key,value)=>window.localStorage.setItem(key,value),
+},profile.id)
+let unlocked=[], lastHomeScore=null, lastDay=bangkokDay()
+let storageNotice=''
+function changed(activity) {
+  const day=bangkokDay()
+  if(completedActivities(state.garden,day).includes(activity))return
+  const earned=recordActivity(state.garden,day,activity)
+  unlocked=[...unlocked,...earned]
+  try{state.saveGarden()}catch{storageNotice=wellnessCopy(thai).error}
+  const garden=$('home-garden')
+  if(garden){
+    const anchor=garden.querySelector('a')
+    const notice=earned.length?'<p class="garden-celebration" role="status">'+wellnessCopy(thai).celebration+'</p>':''
+    garden.innerHTML=notice+dailyHeart(state.garden,day,thai)+lotusProgress(state.garden,day,thai)
+    if(anchor)garden.append(anchor)
+  }
+  if(storageNotice&&$('save-notice'))$('save-notice').textContent=storageNotice
+}
+function bindWater(){
+  const holder=$('home-water')
+  if(!holder)return
+  function refresh(focus,oldPosition,settingsOpen,announce=''){
+    holder.innerHTML=hydration(state.water,bangkokDay(),thai,true)
+    const details=holder.querySelector('details')
+    details.open=settingsOpen
+    const fill=holder.querySelector('.glass-fill')
+    if(oldPosition&&fill&&fill.style.transform!==oldPosition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      fill.animate([{transform:oldPosition},{transform:fill.style.transform}],{duration:480,easing:'ease-out'})
+    }
+    bindWater()
+    if(focus){
+      const next=holder.querySelector(focus)
+      if(next?.disabled)holder.querySelector('[data-water="1"]')?.focus()
+      else next?.focus()
+    }
+    $('save-notice').textContent=announce
+  }
+  holder.querySelectorAll('[data-water]').forEach(button=>button.onclick=()=>{
+    const old=holder.querySelector('.glass-fill').style.transform
+    const open=holder.querySelector('details').open
+    updateWater(state.water,bangkokDay(),Number(button.dataset.water))
+    let error=''
+    try{state.saveWater()}catch{error=wellnessCopy(thai).error}
+    refresh('[data-water="'+button.dataset.water+'"]',old,open,error)
+  })
+  holder.querySelector('form').onsubmit=event=>{
+    event.preventDefault()
+    const form=new FormData(event.currentTarget)
+    const size=Number(form.get('size')), goal=form.get('goal')===''?null:Number(form.get('goal'))
+    if(!Number.isSafeInteger(size)||size<1||(goal!==null&&(!Number.isSafeInteger(goal)||goal<1)))return
+    state.water.size=size
+    state.water.goal=goal
+    let error=''
+    try{state.saveWater()}catch{error=wellnessCopy(thai).error}
+    refresh('summary',null,true,error)
+  }
+}
+function scoreMotion(){
+  if(view()!=='home')return
+  const arc=$('app').querySelector('.watch-arc')
+  const value=arc?Number(arc.dataset.value):null
+  if(arc&&lastHomeScore!==value&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    arc.animate([{strokeDashoffset:100-(lastHomeScore||0)},{strokeDashoffset:100-value}],{duration:650,easing:'ease-out'})
+  }
+  lastHomeScore=value
+}
 
 const t=(en,th)=>thai?th:en
 const title=i=>thai?i.thai_name:i.name
@@ -37,19 +110,12 @@ function totals(){
   const {totals:result,scoringTotals,points}=dayData(records(),bangkokDay(),byId,targets,profile.ageSupport,profile.weights)
   return {result,scoringTotals,points}
 }
-function alternatives(item){return swaps(item,items,targets,profile.weights)}
-function recommendation(){
-  if(['unsupported','child'].includes(profile.ageSupport))return undefined
-  return today().filter(row=>row.mode==='meal'&&byId.has(row.id)).flatMap(row=>{
-    const original=byId.get(row.id)
-    const best=alternatives(original)[0]
-    return best?[{...best,original}]:[]
-  }).sort((a,b)=>b.value-a.value)[0]
-}
+function alternatives(item){return ['unsupported','child'].includes(profile.ageSupport)?[]:swaps(item,items,targets,profile.weights)}
 function openSwaps(id){
   const original=byId.get(id)
   if(!original)return
-  const options=['unsupported','child'].includes(profile.ageSupport)?[]:alternatives(original).slice(0,3)
+  const options=alternatives(original).slice(0,3)
+  if(options.length)changed('swap')
   modal('<h2>'+t('Compare food swaps','เปรียบเทียบเมนูทางเลือก')+'</h2><p>'+esc(title(original))+'</p>'+
     (options.length?options.map(option=>'<div class="entry"><b>'+esc(title(option.item))+'</b><p>'+
     t('Equivalent-serving estimated price','ราคาโดยประมาณสำหรับปริมาณเท่ากัน')+' · '+money(option.price)+' · +'+num(option.gain)+' '+
@@ -59,12 +125,13 @@ function openSwaps(id){
 }
 function modal(html){$('panel').innerHTML=html;if(!$('sheet').open)$('sheet').showModal()}
 $('close').onclick=()=>$('sheet').close()
-$('sheet').onclose=()=>{scanner?.stop();scanner=null}
+$('sheet').onclose=()=>{scanner?.stop();scanner=null;if(!$('sheet').open)closeShare()}
 function openBreakdown(){
   const language=thai?'th-TH':'en-GB'
   const {result,points}=totals()
   modal(nutrition({totals:result,points},targets,copy(thai),language,profile))
   $('panel').querySelector('details').open=true
+  changed('nutrition')
 }
 function render(){
   const page=view(), ui=copy(thai)
@@ -72,25 +139,53 @@ function render(){
   document.documentElement.dataset.mode=interfaceMode
   document.documentElement.dataset.theme=theme
   $('close').setAttribute('aria-label',t('Close','ปิด'))
-  const data={records:records(),byId,targets,thai,profile}
+  const day=bangkokDay()
+  lastDay=day
+  const data={records:records(),byId,targets,thai,profile,day,water:state.water,garden:state.garden}
   const {points}=totals()
   const foodContent=()=>'<div class="hero"><div><h1>'+ui.food+'</h1></div><button class="score" id="score">'+ui.score+'<strong>'+
    (points===null?'—':Math.round(points))+'</strong>'+ui.full+'</button></div>'+
    (theme==='market'?marketScene(thai,marketCategory):'')+
    '<div class="row"><button id="meal">'+t('Meals','มื้ออาหาร')+'</button><button id="grocery">'+t('Groceries','ของชำ')+'</button></div>'+
    '<details class="card catalogue"'+(catalogueOpen?' open':'')+'><summary>'+t('Browse catalogue','เปิดรายการอาหาร')+'</summary><label class="label" for="search">'+t('Search the catalogue','ค้นหารายการอาหาร')+'</label><input type="search" id="search" placeholder="'+t('Dish, product or brand','ชื่ออาหาร สินค้า หรือยี่ห้อ')+'"><div id="results" class="list"></div></details>'+
-   chatSection()+'<section class="card"><h2>'+t('Today’s entries','รายการวันนี้')+'</h2><div id="diary"></div></section>'
+   '<div class="row"><button type="button" id="browse-swaps" aria-pressed="'+(marketCategory==='swaps')+'">'+ui.swaps+'</button></div>'+chatSection()+'<section class="card"><h2>'+t('Today’s entries','รายการวันนี้')+'</h2><div id="diary"></div></section>'
   const content=page==='food'?foodContent():page==='health'?health({...data,selection:selectedDate,month:calendarMonth}):
-    page==='rewards'?rewards(thai,cosmetic):dashboard({...data,recommendation:recommendation()})
-  $('app').innerHTML=shell(content,page,thai)
+    page==='rewards'?floatingGarden(state.garden,day,thai,unlocked):dashboard(data)
+  if(page==='rewards')unlocked=[]
+  $('app').innerHTML=shell(content+'<p id="save-notice" role="status"></p>',page,thai)
+  bindWater();scoreMotion()
   $('language').onclick=()=>{thai=!thai;setSetting('kindeeLanguage',thai?'th':'en');render()}
   $('appearance').onclick=()=>{
     modal(appearance(thai,interfaceMode,theme,profile.name))
-    $('choose-mode').onchange=e=>{interfaceMode=e.target.value;setSetting('kindee.interface',interfaceMode);render()}
-    $('choose-theme').onchange=e=>{theme=e.target.value;setSetting('kindee.theme',theme);render()}
+    $('panel').querySelectorAll('[data-interface],[data-theme-choice]').forEach(button=>button.onclick=()=>{
+      const choice=button.dataset.interface || button.dataset.themeChoice
+      if(button.dataset.interface){interfaceMode=choice;setSetting('kindee.interface',choice)}
+      else {theme=choice;setSetting('kindee.theme',choice)}
+      for(const sibling of button.parentElement.querySelectorAll('button'))sibling.setAttribute('aria-pressed',String(sibling===button))
+      render()
+    })
   }
-  $('app').querySelectorAll('[data-feature-swap]').forEach(button=>button.onclick=()=>openSwaps(button.dataset.featureSwap))
-  $('app').querySelectorAll('[data-cosmetic]').forEach(button=>button.onclick=()=>{cosmetic=button.dataset.cosmetic;render();$('app').querySelector('[aria-pressed=true][data-cosmetic]')?.focus()})
+  $('app').querySelectorAll('[data-open-share]').forEach(button=>button.onclick=()=>{
+    const {points}=totals()
+    const result=dayData(data.records,day,byId,targets,profile.ageSupport,profile.weights)
+    modal('')
+    openShare($('panel'),{thai,theme,template:page==='rewards'?'garden':'daily',score:points,
+      status:result.incomplete?ui.incomplete:ui.provisional,
+      engagement:completedActivities(state.garden,day).length,
+      weekly:gardenWeek(state.garden,day).filter(item=>item.count===activities.length).length,
+      decorations:state.garden.equipped,water:waterSummary(state.water,day).volume})
+  })
+  $('app').querySelectorAll('[data-review-nutrition]').forEach(details=>details.ontoggle=()=>{
+    if(details.open&&details.dataset.reviewNutrition===bangkokDay())changed('nutrition')
+  })
+  $('app').querySelectorAll('[data-equipped]').forEach(button=>button.onclick=()=>{
+    if(equip(state.garden,button.dataset.equipped)){
+      try{state.saveGarden()}catch{storageNotice=wellnessCopy(thai).error}
+      render()
+      $('app').querySelector('[data-equipped="'+button.dataset.equipped+'"]')?.focus()
+      if(storageNotice)$('save-notice').textContent=storageNotice
+    }
+  })
   if(page==='health'){
     const [year,month]=(calendarMonth||bangkokDay().slice(0,7)).split('-').map(Number)
     const go=(y,m)=>{calendarMonth=new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);render()}
@@ -106,6 +201,7 @@ function render(){
   }
   if(page!=='food')return
   $(mode).className='active';$('score').onclick=openBreakdown
+  $('browse-swaps').onclick=()=>{marketCategory=marketCategory==='swaps'?'':'swaps';catalogueOpen=true;render();$('search').focus()}
   $('app').querySelectorAll('[data-market]').forEach(button=>button.onclick=()=>{
     marketCategory=button.dataset.market;catalogueOpen=true
     if(marketCategory==='packaged') mode='grocery'
@@ -133,9 +229,9 @@ const pool=()=>mode==='grocery'?items.filter(i=>i.id.startsWith('SP')):items
 const names=i=>[i.name,i.thai_name,...i.aliases.split(';')].map(s=>s.trim().toLowerCase()).filter(Boolean)
 function search(){
   const q=$('search').value.trim().toLowerCase()
-  const matches=pool().filter(i=>marketMatch(i,theme==='market'?marketCategory:'') && (!q || [i.id,...names(i)].some(s=>s.toLowerCase().includes(q)))).slice(0,q?12:3)
+  const matches=pool().filter(i=>marketMatch(i,marketCategory) && (!q || [i.id,...names(i)].some(s=>s.toLowerCase().includes(q)))).slice(0,q?12:3)
   $('results').innerHTML=matches.map(i=>'<button class="result" data-id="'+i.id+'"><span><b>'+esc(title(i))+'</b><small>'+esc(thai?i.name:i.thai_name)+' · '+esc(i.serving)+'</small></span><span class="price">'+money(i.price_thb)+' ＋</span></button>').join('') || '<p>'+t('No matches. Use the text entry to save an unscored item.','ไม่พบรายการ พิมพ์ชื่อเพื่อบันทึกแบบไม่มีคะแนน')+'</p>'
-  $('results').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>theme==='market'&&marketCategory==='swaps'?openSwaps(b.dataset.id):start([{id:b.dataset.id,qty:1}]))
+  $('results').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>marketCategory==='swaps'?openSwaps(b.dataset.id):start([{id:b.dataset.id,qty:1}]))
 }
 const markdown=new MarkdownIt('default',{html:false,linkify:false,breaks:true})
 markdown.disable(['image','link','autolink'])
@@ -232,8 +328,9 @@ function start(entries,note=''){
 function review(note){
   modal('<h2>'+t('Review entry','ตรวจสอบรายการ')+'</h2>'+(note?'<p class="note">'+esc(note)+'</p>':'')+draft.map((d,index)=>{
     const i=byId.get(d.id),best=i && !['unsupported','child'].includes(profile.ageSupport) && alternatives(i)[0]
-    return '<div class="entry"><b>'+esc(i?title(i):d.name)+'</b><p class="muted">'+esc(i?i.serving+' · '+money(i.price_thb)+' · '+i.data_status:t('Unscored entry','รายการไม่มีคะแนน'))+'</p><label>'+t('Servings','จำนวนหน่วยบริโภค')+' <input type="number" min=".01" max="100" step="any" data-qty="'+index+'" value="'+d.qty+'"></label>'+(best?'<details><summary>'+t('Compare a swap','ดูตัวเลือกอื่น')+'</summary><p><b>'+esc(title(best.item))+'</b> · '+money(best.price)+' · +'+num(best.gain)+' '+t('item points','คะแนนอาหาร')+'</p><small>'+t('Equivalent serving','หน่วยเท่ากัน')+' · '+label('sodium')+' '+num(best.intake.sodium-i.nutrition.sodium)+' mg · '+label('total_sugar')+' '+num(best.intake.total_sugar-i.nutrition.total_sugar)+' g</small></details>':'')+(i?'<details><summary>'+t('Source','ที่มา')+'</summary>'+esc(i.source_notes)+'</details>':'')+'</div>'
+    return '<div class="entry"><b>'+esc(i?title(i):d.name)+'</b><p class="muted">'+esc(i?i.serving+' · '+money(i.price_thb)+' · '+i.data_status:t('Unscored entry','รายการไม่มีคะแนน'))+'</p><label>'+t('Servings','จำนวนหน่วยบริโภค')+' <input type="number" min=".01" max="100" step="any" data-qty="'+index+'" value="'+d.qty+'"></label>'+(best?'<details data-review-swap><summary>'+t('Compare a swap','ดูตัวเลือกอื่น')+'</summary><p><b>'+esc(title(best.item))+'</b> · '+money(best.price)+' · +'+num(best.gain)+' '+t('item points','คะแนนอาหาร')+'</p><small>'+t('Equivalent serving','หน่วยเท่ากัน')+' · '+label('sodium')+' '+num(best.intake.sodium-i.nutrition.sodium)+' mg · '+label('total_sugar')+' '+num(best.intake.total_sugar-i.nutrition.total_sugar)+' g</small></details>':'')+(i?'<details><summary>'+t('Source','ที่มา')+'</summary>'+esc(i.source_notes)+'</details>':'')+'</div>'
   }).join('')+'<label class="label">'+(draftTime.length===10?t('Consumption date','วันที่รับประทาน'):t('Time (device local)','เวลาในเครื่อง'))+' <input id="when" type="'+(draftTime.length===10?'date':'datetime-local')+'" value="'+draftTime+'"></label><p id="error" role="status"></p><div class="row"><button class="primary" id="save">'+t('Confirm and save','ยืนยันและบันทึก')+'</button>'+(records().some(r=>r.uid===draft[0].uid)?'<button id="remove">'+t('Remove entry','ลบรายการ')+'</button>':'')+'</div>')
+  $('panel').querySelectorAll('[data-review-swap]').forEach(details=>details.ontoggle=()=>{if(details.open)changed('swap')})
   $('save').onclick=()=>{
     if(reviewed)return
     const requested=$('when').value
@@ -243,7 +340,7 @@ function review(note){
     if(!Number.isFinite(at.getTime())||qs.some(q=>!(q>0&&q<=100))){$('error').textContent=t('Check the time and servings.','ตรวจสอบเวลาและจำนวน');return}
     const ids=new Set(draft.map(d=>d.uid))
     const next=records().filter(r=>!ids.has(r.uid)).concat(draft.map((d,j)=>({...d,qty:qs[j],mode,...(dateOnly?{day:requested,at:undefined}:{day:undefined,at:at.toISOString()})})))
-    try{writeDiary(window.localStorage,next)}catch{$('error').textContent=t('Diary storage is unavailable.','ไม่สามารถบันทึกสมุดอาหารได้');return}reviewed=true;$('sheet').close();render()
+    try{writeDiary(window.localStorage,next)}catch{$('error').textContent=t('Diary storage is unavailable.','ไม่สามารถบันทึกสมุดอาหารได้');return}reviewed=true;if(mode==='meal')changed('meal');$('sheet').close();render()
   }
   if($('remove'))$('remove').onclick=()=>{try{writeDiary(window.localStorage,records().filter(r=>r.uid!==draft[0].uid))}catch{$('error').textContent=t('Diary storage is unavailable.','ไม่สามารถบันทึกสมุดอาหารได้');return}$('sheet').close();render()}
 }
@@ -259,5 +356,6 @@ async function scan(){
     if(video.isConnected&&$('sheet').open)scanner=ctrl;else ctrl.stop()
   }catch{if($('camera'))$('camera').textContent=t('Camera unavailable. Enter the code below.','เปิดกล้องไม่ได้ กรุณาใส่รหัส')}
 }
+setInterval(()=>{if(lastDay!==bangkokDay()&&!$('sheet').open)render()},10000)
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)})
 render()

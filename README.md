@@ -36,8 +36,20 @@ Registration awaits Sadhna's shared profile integration. The presentation
 receives optional name, priority keys, eligibility and score weights.
 Unsupported and child profiles must supply an explicit eligibility state and
 use approved age-appropriate configuration before receiving any personalised
-score. Rewards are labelled previews while activity and persistence contracts
-are pending.
+score. Sadhna can import markup helpers from `src/onboarding-visuals.js`
+and wire the illustrated appearance controls to her flow.
+
+Hydration and the Floating Garden store separate Bangkok-dated records for
+the current profile ID. The present build uses the browser guest namespace
+until the shared profile service supplies an ID. Each hydration entry keeps
+its volume at logging time. Three distinct daily interactions unlock one
+heart. Garden milestones use a Monday-to-Sunday Bangkok week and keep
+unlocked cosmetics across weeks. Nothing about water changes a score or award.
+
+Home and My Floating Garden can open a local share-card editor. It produces
+1080 ? 1920 or 1080 ? 1350 PNGs, shows the resulting image before export, and
+keeps hydration and nutrition score opt-in. Image sharing uses file-based
+Web Share when supported and always offers a download.
 
 ---
 

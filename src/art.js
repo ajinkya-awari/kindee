@@ -13,6 +13,7 @@ export function elephant(accessory = false) {
     <path d="M157 125q7 8 14 0" fill="none" stroke="#46546b" stroke-width="2" stroke-linecap="round"/>
     <path d="m138 61 13-20 9 15 10-15 13 20" fill="#e9b949" stroke="#967020" stroke-width="2" stroke-linejoin="round"/>
     ${accessory ? '<path d="M149 141q21 13 41-7l-6 19-9-7-12 8Z" fill="#df8ca7" stroke="#934669" stroke-width="2" />' : ''}
+    ${accessory ? '<circle cx="160" cy="33" r="5" fill="#eba6b6" stroke="#967020" stroke-width="2"/>' : ''}
     <path d="M139 65h43" stroke="#967020" stroke-width="3" stroke-linecap="round"/>
     <path d="M48 69v16m-8-8h16m161-37v18m-9-9h18" stroke="#b1862b" stroke-width="3" stroke-linecap="round"/>
     <path d="M54 165q-12 8-18-2 10-4 18 2m154 5q10-12 21-7-4 11-21 7" fill="#6e956d"/>
@@ -27,7 +28,10 @@ export function heart(value, tone = 'engagement', suffix = 'today') {
   return `<svg viewBox="0 0 64 64" aria-hidden="true">${clip}<path d="${path}" fill="${value === null ? 'none' : '#fae3ea'}" stroke="${value === null ? '#748079' : '#9b4e62'}" stroke-width="2"/>${value === null ? '' : `<path d="${path}" fill="${fill}" clip-path="url(#${id})"/>`}</svg>`
 }
 
-export function lotus(alternate = false) {
+export function lotus(alternate = false, stage = 3) {
+  if (stage === 0) return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 52q23 12 46 0" fill="none" stroke="#508364" stroke-width="2"/><ellipse cx="32" cy="45" rx="7" ry="5" fill="#e9b949"/></svg>'
+  if (stage === 1) return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 49q24 16 48 0" fill="none" stroke="#508364" stroke-width="2"/><path d="M32 50Q13 34 32 15Q51 34 32 50Z" fill="#eba6b6" stroke="#a6546d"/></svg>'
+  if (stage === 2) return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 49q24 16 48 0" fill="none" stroke="#508364" stroke-width="2"/><path d="M32 48Q9 47 6 26q20 1 26 22 6-21 26-22-3 21-26 22Z" fill="#f4ced8" stroke="#a6546d"/><path d="M32 49Q12 28 32 8Q52 28 32 49Z" fill="#eba6b6" stroke="#a6546d"/></svg>'
   return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 49q24 16 48 0M14 54q18 8 36 0" fill="none" stroke="#508364" stroke-width="2"/><path d="M32 48Q9 47 6 26q20 1 26 22 6-21 26-22-3 21-26 22Z" fill="#f4ced8" stroke="#a6546d"/><path d="M32 49Q12 28 32 8Q52 28 32 49Z" fill="${alternate ? '#c5a9e5' : '#eba6b6'}" stroke="#a6546d"/><circle cx="32" cy="35" r="5" fill="#e9b949"/></svg>`
 }
 
