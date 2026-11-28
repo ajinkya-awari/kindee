@@ -42,3 +42,47 @@ test("grocery confirmations survive a reload alongside earlier meals and stay ou
   expect(readDiary(storage)).toEqual([meal, { ...grocery, date: meal.date }]);
   expect(consumedEntries(readDiary(storage))).toEqual([meal]);
 });
+
+test("opening a preview marks only its existing source meal and preserves newer and unknown records", async () => {
+  const { recordSwapPreview } = await import("../lib/diary");
+  const key = "kindee.diary.v1";
+  const item = { foodId: "TH005", servings: 1 };
+  const source = { id: "lunch", date: "2026-11-28", items: [item], extra: "keep" };
+  const newer = { ...source, id: "dinner" };
+  const records = [null, source, newer];
+  let value = JSON.stringify(records);
+  let writes = 0;
+  const storage = {
+    getItem: (name: string) => name === key ? value : null,
+    setItem: (name: string, json: string) => { expect(name).toBe(key); value = json; writes++; },
+  };
+  expect(readDiary(storage).some((entry) => entry.firstSwapPreview)).toBe(false);
+  recordSwapPreview(storage, source.id, item, source.date);
+  expect(JSON.parse(value)).toEqual([null, { ...source, firstSwapPreview: true }, newer]);
+  expect(readDiary(storage)[0].firstSwapPreview).toBe(true);
+  recordSwapPreview(storage, newer.id, item, newer.date);
+  expect(writes).toBe(1);
+  confirmDraft(storage, { id: "supper", items: [item] });
+  expect(readDiary(storage)[0].firstSwapPreview).toBe(true);
+});
+
+test("a stale or sample preview cannot award a badge or recreate a deleted meal", async () => {
+  const { recordSwapPreview } = await import("../lib/diary");
+  const item = { foodId: "TH005", servings: 1 };
+  const entry = { id: "lunch", date: "2026-11-28", items: [item] };
+  for (const stored of [[], [{ ...entry, mode: "grocery" }], [{ ...entry, sample: true }], [{ ...entry, date: "2026-11-27" }],
+    [{ ...entry, id: "other" }], [{ ...entry, items: [{ ...item, servings: 2 }] }]]) {
+    const storage = {
+      getItem: () => JSON.stringify(stored), setItem: () => { throw new Error("unexpected write"); },
+    };
+    expect(recordSwapPreview(storage, entry.id, item, entry.date)).toEqual(stored);
+  }
+});
+
+test("confirming a draft only saves meal data and cannot award a preview badge", () => {
+  let value: string | null = null;
+  const storage = { getItem: () => value, setItem: (_key: string, data: string) => { value = data; } };
+  const draft = { id: "lunch", items: [{ foodId: "TH005", servings: 1 }], firstSwapPreview: true };
+  confirmDraft(storage, draft);
+  expect(readDiary(storage)[0].firstSwapPreview).toBeUndefined();
+});

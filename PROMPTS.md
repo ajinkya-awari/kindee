@@ -160,3 +160,15 @@ the Playwright browser check at 375 × 812. No pilot sign-up was submitted.
 ## 28 Nov — T11 diary and chat layout
 
 Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype` be ported into the existing bilingual Next.js app. Credit to **sankygit** for the diary layout, wordmark, wellness card, chat composer and catalogue presentation. Codex adapted the interface to the existing local interpreter, editable confirmation, scoring, swaps and pilot. Shopping entries stay separate from consumed meals. Dictation and barcode scanning are marked coming soon.
+
+## T9 · Logging streak and First swap badge
+
+**Prompt** — Show a streak of real Bangkok logging days and award one Home badge when someone opens a swap preview. Store the award with its confirmed source meal.
+
+**Evidence** — The first focused run failed on the missing streak module, preview event and Home label. Additional regressions caught a duplicate meal extending a streak across dates, draft metadata granting a badge, and a blocked storage write interrupting preview feedback. After implementation, all 74 Vitest tests passed, including the local Redis test. Typecheck, lint and the production build passed on Node 24.
+
+**Browser check** — At 375 × 812, the English and Thai flows each logged a 75/100 lunch, opened the swap list, previewed 100/100, retried a denied badge write and retained the award after reload. The diary still held the original lunch and 75/100 score. The test compared the stored meal fields and checked that the badge used the existing diary key. Run `node tests/streak.browser.mjs http://127.0.0.1:3000` against a local server with Playwright and Chrome available.
+
+**Redesign verification** — After rebasing onto the chat-first Home, grocery records stayed separate from consumed meals and only contextual meal follow-ups carried a source ID. All 83 tests passed with Redis, together with typecheck, lint and build. At 375 × 812, English earned the badge from a confirmed chat follow-up and Thai from the Swaps screen. Each flow checked a preview before confirmation, storage failure and retry, persistence, and the original 75/100 lunch.
+
+**Review regression** — A chat swap question asked before confirmation kept the original quantities after both servings changed from one to two in review. The new test failed on the one-serving reply. Contextual score and swap answers now read their confirmed source meal. All 84 tests passed with Redis, plus typecheck, lint and build. The English 375 × 812 flow retained the edited 40/100 lunch and awarded the badge on its 65/100 preview. The Thai flow retained its single-serving 75/100 lunch.

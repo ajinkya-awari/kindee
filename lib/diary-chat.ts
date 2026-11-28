@@ -8,14 +8,20 @@ export type DiaryMode = "meal" | "grocery";
 export type DraftMatch = ReturnType<typeof interpret>;
 export type ChatReply =
   | ({ kind: "draft" } & DraftMatch)
-  | { kind: "score"; items: MealItem[] }
-  | { kind: "swaps"; items: MealItem[] }
+  | { kind: "score"; items: MealItem[]; sourceId?: string }
+  | { kind: "swaps"; items: MealItem[]; sourceId?: string }
   | { kind: "today"; totals: ReturnType<typeof mealTotals> | null }
   | { kind: "help" };
 
 export function replyForTurn(id: string, reply: ChatReply, confirmed: ReadonlyMap<string, MealItem[]>): ChatReply {
-  const items = confirmed.get(id);
-  return reply.kind === "draft" && items ? { ...reply, items, ambiguous: [] } : reply;
+  if (reply.kind === "draft") {
+    const items = confirmed.get(id);
+    if (items) return { ...reply, items, ambiguous: [] };
+  } else if ((reply.kind === "score" || reply.kind === "swaps") && reply.sourceId) {
+    const items = confirmed.get(reply.sourceId);
+    if (items) return { ...reply, items };
+  }
+  return reply;
 }
 
 function availableInMode(id: string, mode: DiaryMode) {
@@ -55,7 +61,7 @@ function interpretForMode(text: string, mode: DiaryMode, language: Language): Dr
 }
 
 export function chatReply(message: string, mode: DiaryMode, language: Language,
-  today: ReturnType<typeof mealTotals> | null, context?: MealItem[]): ChatReply {
+  today: ReturnType<typeof mealTotals> | null, context?: MealItem[], sourceId?: string): ChatReply {
   if (/today|so far|วันนี้/iu.test(message) && /score|intake|nutrient|sugar|sodium|calories|คะแนน|สารอาหาร|น้ำตาล|โซเดียม|พลังงาน|แคลอรี/iu.test(message)) {
     return { kind: "today", totals: today };
   }
@@ -66,7 +72,9 @@ export function chatReply(message: string, mode: DiaryMode, language: Language,
     const matched = interpretForMode(subject, mode, language);
     const items = matched.items.length && !matched.unknown.length && !matched.ambiguous.length ? matched.items
       : /^(this|it|that|มื้อนี้|รายการนี้|นี้)?$/iu.test(subject) ? context : undefined;
-    return items?.length ? { kind: swap ? "swaps" : "score", items } : { kind: "help" };
+    if (!items?.length) return { kind: "help" };
+    return { kind: swap ? "swaps" : "score", items,
+      ...(mode === "meal" && sourceId && items === context ? { sourceId } : {}) };
   }
   if (/[?？]|^(?:what|why|how|which|can|compare|recommend)\b|ไหม|อย่างไร/iu.test(message)) return { kind: "help" };
   return { kind: "draft", ...interpretForMode(message, mode, language) };

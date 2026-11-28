@@ -6,14 +6,14 @@ import { DiaryChat, type Review } from "../components/diary-chat";
 import { BrandHeader, useLanguage } from "../components/language";
 import { MealEntry } from "../components/meal-entry";
 import { PilotSignup } from "../components/pilot-signup";
-import { ScoreHome } from "../components/score-home";
+import { LoggingProgress, ScoreHome } from "../components/score-home";
 import { SwapCard } from "../components/swap-card";
 import { sampleDiary } from "../data/sample-diary";
 import { todaysIntake, type DiaryMode } from "../lib/diary-chat";
 import { foodById } from "../lib/catalogue";
-import { bangkokDate, confirmDraft, consumedEntries, readDiary } from "../lib/diary";
+import { bangkokDate, confirmDraft, consumedEntries, readDiary, recordSwapPreview } from "../lib/diary";
 import { foodName, servingLabel } from "../lib/i18n";
-import type { DiaryEntry, MealDraft } from "../lib/types";
+import type { DiaryEntry, MealDraft, MealItem } from "../lib/types";
 
 const screens = ["home", "addMeal", "swaps", "ask"] as const;
 const subscribe = () => () => {};
@@ -56,7 +56,10 @@ export default function Home() {
   const meals = consumedEntries(entries);
   const samples = today ? sampleDiary(today).filter((sample) => !meals.some((entry) => entry.date === sample.date)) : [];
   const visibleEntries = entries.filter((entry) => entry.date === today && !entry.sample && (entry.mode ?? "meal") === mode);
-  const todayItems = meals.filter((entry) => entry.date === today && !entry.sample).flatMap((entry) => entry.items);
+  const todayMeals = meals.filter((entry) => entry.date === today && !entry.sample);
+  function preview(entryId: string, source: MealItem) {
+    setSaved(recordSwapPreview(window.localStorage, entryId, source, bangkokDate()));
+  }
 
   function navigate(next: typeof screen) {
     setScreen(next);
@@ -80,7 +83,7 @@ export default function Home() {
         {(["meal", "grocery"] as const).map((value) => <button key={value} aria-pressed={mode === value}
           onClick={() => setMode(value)}>{value === "meal" ? labels.meals : labels.groceries}</button>)}
       </div>
-      <DiaryChat mode={mode} confirmed={new Map(entries.map((entry) => [entry.id, entry.items]))} today={todaysIntake(entries, today)} onReview={setReview} />
+      <DiaryChat mode={mode} confirmed={new Map(entries.map((entry) => [entry.id, entry.items]))} today={todaysIntake(entries, today)} onPreview={preview} onReview={setReview} />
       <CatalogueBrowser key={mode} mode={mode} onReview={setReview} />
       <section className="card entries"><h2>{labels.todayEntries}</h2>
         {visibleEntries.length ? <ul>{visibleEntries.toReversed().flatMap((entry) => entry.items.map((item, index) => {
@@ -89,12 +92,16 @@ export default function Home() {
             <small>{item.servings} × {servingLabel(food.serving, labels)}</small></li>;
         }))}</ul> : <p>{labels.confirmedHere}</p>}
       </section>
+      <LoggingProgress entries={meals} today={today} />
       {navigation}
       <PilotSignup source="app" />
     </> : <>
       {navigation}
       {(screen === "addMeal" || screen === "ask") && <MealEntry key={screen} ask={screen === "ask"} onConfirm={save} />}
-      {screen === "swaps" && <SwapCard items={todayItems} />}
+      {screen === "swaps" && <SwapCard items={todayMeals.flatMap((meal) => meal.items)} onPreview={(source) => {
+        const meal = todayMeals.find((entry) => entry.items.some((item) => item.foodId === source.foodId && item.servings === source.servings));
+        if (meal) preview(meal.id, source);
+      }} />}
     </>}
     {review && <ReviewDialog key={review.id} review={review} onClose={() => setReview(undefined)} onConfirm={save} />}
   </main>;
