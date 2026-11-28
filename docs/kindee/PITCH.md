@@ -38,6 +38,8 @@ Show the compact **Join the KinDee pilot** link on Home. It opens the separate `
 
 
 **Live additions after the first freeze (use if time allows):**
+- **Proactive swaps:** log *"pad kra pao and thai tea"*. Without asking, KinDee suggests less-sweet tea (+25, same price) and less-sauce kra pao (−450 mg sodium, +5%). Line: "You just log; KinDee suggests the healthiest familiar swap, ranked by health gain per baht, never more than 10% dearer — you confirm."
+- **Groceries (Kartika's 160 products):** Groceries tab → *"vitamilk original and lays tom yum kung"* → Vitamilk Less Sugar (−10 g sugar, same price).
 - **AI agent:** in the chat, ask *"I had kra pao and two Thai teas, what should I change?"* → a "KinDee AI" answer plus swap cards. Every number still comes from tested code; logging a plain meal saves exactly what was typed.
 - **Two people:** open https://kindee-gamma.vercel.app/?demo=new (private window, empty diary) and https://kindee-gamma.vercel.app/?demo=healthy (Mali, 30 days, 21-day streak, history 95/84/86). Keep them in separate windows.
 - **MSG notice:** search "MAMA" in Browse catalogue → "MSG listed" badge, informational only (Sankalpa's rule, no score change).
