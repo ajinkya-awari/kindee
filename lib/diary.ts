@@ -87,7 +87,8 @@ export function removeEntryItem(storage: DiaryStorage, entryId: string, itemInde
   const records = storedRecords(storage);
   const index = records.findIndex((record) => {
     const entry = parseEntry(record);
-    return entry !== undefined && !entry.sample && entry.id === entryId;
+    // Mali's demo meals are sample-marked fixtures shown as her real diary, so they are removable too.
+    return entry !== undefined && (!entry.sample || entry.demoProfile === "healthy") && entry.id === entryId;
   });
   const original = records[index] as { items?: unknown[] } | undefined;
   if (!original || !Array.isArray(original.items) || itemIndex < 0 || itemIndex >= original.items.length) {

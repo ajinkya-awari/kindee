@@ -103,6 +103,8 @@ export function switchProfile(storage: ProfileStorage, toId: string, today: stri
   if (saved) {
     try { next = new Map(Object.entries(JSON.parse(saved) as Record<string, string>)); } catch { next = null; }
   }
+  // A saved demo diary from an earlier Bangkok day would show an empty "today": regenerate it.
+  if (next && toId === "demo-diabetes" && !hasEntryOn(next, today)) next = null;
   if (!next) {
     const builtIn = builtInProfiles.find((item) => item.id === toId);
     if (builtIn?.demo) next = generateDemoPersona(builtIn.demo, today);
@@ -115,6 +117,13 @@ export function switchProfile(storage: ProfileStorage, toId: string, today: stri
   if (!next.has(profileStorageKey) && toId === "demo-new") next.set(profileStorageKey, generateDemoPersona("new", today).get(profileStorageKey)!);
   replaceKindeeData(storage, next);
   return readProfile(storage);
+}
+
+function hasEntryOn(data: Map<string, string>, day: string) {
+  try {
+    const entries = JSON.parse(data.get("kindee.diary.v1") ?? "[]") as { date?: string }[];
+    return Array.isArray(entries) && entries.some((entry) => entry?.date === day);
+  } catch { return false; }
 }
 
 /** Open a fresh copy of a demo persona (for ?demo= links) after saving the current profile. */
