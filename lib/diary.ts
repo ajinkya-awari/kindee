@@ -1,6 +1,6 @@
 import * as z from "zod/mini";
 import { foodById } from "./catalogue";
-import type { DiaryEntry, MealDraft } from "./types";
+import type { DiaryEntry, MealDraft, MealItem } from "./types";
 
 const key = "kindee.diary.v1";
 type DiaryStorage = Pick<Storage, "getItem" | "setItem">;
@@ -27,21 +27,43 @@ const diaryEntry = z.object({
   items: mealItems,
   sample: z.optional(z.literal(true)),
   mode: z.optional(z.literal("grocery")),
+  firstSwapPreview: z.catch(z.optional(z.literal(true)), undefined),
 });
 
-export function readDiary(storage: DiaryStorage): DiaryEntry[] {
+function storedRecords(storage: DiaryStorage): unknown[] {
   const serialized = storage.getItem(key);
   if (!serialized) return [];
   try {
     const entries: unknown = JSON.parse(serialized);
-    if (!Array.isArray(entries)) return [];
-    return entries.flatMap((entry: unknown) => {
-      const parsed = diaryEntry.safeParse(entry);
-      return parsed.success ? [parsed.data] : [];
-    });
+    return Array.isArray(entries) ? entries : [];
   } catch {
     return [];
   }
+}
+
+function parseEntry(record: unknown) {
+  return diaryEntry.safeParse(record).data;
+}
+
+export function readDiary(storage: DiaryStorage): DiaryEntry[] {
+  return storedRecords(storage).map(parseEntry).filter((entry) => entry !== undefined);
+}
+
+export function recordSwapPreview(storage: DiaryStorage, entryId: string, source: MealItem, today: string) {
+  const records = storedRecords(storage);
+  const parsed = records.map(parseEntry);
+  const entries = parsed.filter((entry) => entry !== undefined);
+  if (entries.some((entry) => !entry.sample && entry.mode !== "grocery" && entry.firstSwapPreview)) return entries;
+
+  const index = parsed.findIndex((entry) => entry && !entry.sample && entry.mode !== "grocery" && entry.id === entryId
+    && entry.date === today && entry.items.some((item) => item.foodId === source.foodId && item.servings === source.servings));
+  const original = records[index];
+  if (!original || typeof original !== "object") return entries;
+
+  // Patch the original record so unrelated records and unrecognized fields survive a preview.
+  Object.assign(original, { firstSwapPreview: true });
+  storage.setItem(key, JSON.stringify(records));
+  return records.map(parseEntry).filter((entry) => entry !== undefined);
 }
 
 export function consumedEntries(entries: DiaryEntry[]) {
@@ -54,7 +76,8 @@ export function confirmDraft(storage: DiaryStorage, draft: MealDraft, now = new 
     throw new Error("Choose a supported dish and enter a positive serving amount.");
   }
   if (entries.some((entry) => entry.id === draft.id)) return entries;
-  const updated = [...entries, { ...draft, date: bangkokDate(now) }];
+  const updated = [...entries, { id: draft.id, items: draft.items, date: bangkokDate(now),
+    ...(draft.mode === "grocery" ? { mode: draft.mode } : {}) }];
   storage.setItem(key, JSON.stringify(updated));
   return updated;
 }

@@ -23,9 +23,10 @@ export function projectionLabel(labels: Labels, scope: ScoreScope) {
   return scope === "items" ? labels.projectedItems : labels.projectedScore;
 }
 
-export function SwapCard({ items, scope = "day" }: { items: MealItem[]; scope?: ScoreScope }) {
+export function SwapCard({ items, scope = "day", onPreview }: { items: MealItem[]; scope?: ScoreScope; onPreview?: (source: MealItem) => void }) {
   const { language, labels } = useLanguage();
   const [selected, setSelected] = useState<string | null>(null);
+  const [badgeSaveError, setBadgeSaveError] = useState(false);
   const totals = mealTotals(items);
   const ranked = items.flatMap(({ foodId, servings }) => {
     const original = foodById.get(foodId);
@@ -40,6 +41,7 @@ export function SwapCard({ items, scope = "day" }: { items: MealItem[]; scope?: 
 
   return <section aria-labelledby="swap-heading">
     <h2 id="swap-heading">{labels.swapIdeas}</h2>
+    {top.length > 0 && <p className="note">{labels.previewHint}</p>}
     {top.length === 0 ? <p className="card">{items.length ? labels.noEligibleSwap.replace("{cap}", String(PRICE_CAP_PERCENT)) : labels.needMealForSwaps}</p> : top.map((swap) => {
       const key = optionKey(swap);
       const preview = selected === key;
@@ -49,7 +51,17 @@ export function SwapCard({ items, scope = "day" }: { items: MealItem[]; scope?: 
         <h3>{foodName(swap.food, language)}</h3>
         <p>{baht(swap.food.priceSatang * swap.servings)} · {swap.percent >= 0 ? "+" : ""}{Number(swap.percent.toFixed(2))}% · {labels.estimatedPrice}</p>
         <div><span className="chip">{labels.scoreGain.replace("{gain}", String(swap.gain))}</span></div>
-        <button className="primary" aria-expanded={preview} onClick={() => setSelected(preview ? null : key)}>{preview ? labels.closePreview : labels.swapIt}</button>
+        <button className="primary" aria-expanded={preview} onClick={() => {
+          setSelected(preview ? null : key);
+          setBadgeSaveError(false);
+          if (!preview) {
+            try {
+              onPreview?.({ foodId: swap.original.id, servings: swap.servings });
+            } catch {
+              setBadgeSaveError(true);
+            }
+          }
+        }}>{preview ? labels.closePreview : labels.swapIt}</button>
         {preview && <div className="preview" role="status">
           <h3>{labels.swapPreview}</h3>
           <p>{projectionLabel(labels, scope)} · {swap.projected}/100</p>
@@ -57,6 +69,7 @@ export function SwapCard({ items, scope = "day" }: { items: MealItem[]; scope?: 
             Number(((swap.original.sodiumMg - swap.food.sodiumMg) * swap.servings).toFixed(2)),
             Number(((swap.original.sugarG - swap.food.sugarG) * swap.servings).toFixed(2)))}</p>
           <p>{labels.diaryUnchanged}</p>
+          {badgeSaveError && <p>{labels.badgeSaveError}</p>}
         </div>}
       </div>;
     })}

@@ -54,3 +54,12 @@ test("chat swap projections are labelled for the selected servings in both langu
   expect(projectionLabel(dictionary.en, "day")).toBe(dictionary.en.projectedScore);
   expect(projectionLabel(dictionary.th, "day")).toBe(dictionary.th.projectedScore);
 });
+
+test("only contextual meal answers carry their source turn into a swap preview", () => {
+  const followup = (question: string, mode: "meal" | "grocery" = "meal") =>
+    chatReply(question, mode, "en", null, [tea], "lunch");
+  expect(followup("swap this")).toMatchObject({ kind: "swaps", sourceId: "lunch" });
+  expect(followup("score this")).toMatchObject({ kind: "score", sourceId: "lunch" });
+  expect(followup("swap for thai tea")).not.toHaveProperty("sourceId");
+  expect(followup("swap this", "grocery")).not.toHaveProperty("sourceId");
+});

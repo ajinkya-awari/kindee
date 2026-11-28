@@ -17,14 +17,19 @@ type ChatProps = {
   mode: DiaryMode;
   today: ReturnType<typeof mealTotals> | null;
   confirmed: ReadonlyMap<string, MealItem[]>;
+  onPreview: (entryId: string, source: MealItem) => void;
   onReview: (review: Review) => void;
 };
 
-function Answer({ turn, mode, confirmed, onReview }: Omit<ChatProps, "today"> & { turn: Turn }) {
+function Answer({ turn, mode, confirmed, onReview, onPreview }: Omit<ChatProps, "today"> & { turn: Turn }) {
   const { language, labels } = useLanguage();
   const reply = replyForTurn(turn.id, turn.reply, confirmed);
   if (reply.kind === "help") return <p>{mode === "grocery" ? labels.groceryHelp : labels.chatHelp}</p>;
-  if (reply.kind === "swaps") return <SwapCard items={reply.items} scope="items" />;
+  if (reply.kind === "swaps") {
+    const { sourceId } = reply;
+    return <SwapCard items={reply.items} scope="items" onPreview={sourceId && confirmed.has(sourceId)
+      ? (source) => onPreview(sourceId, source) : undefined} />;
+  }
   if (reply.kind === "score" || reply.kind === "today") {
     const totals = reply.kind === "today" ? reply.totals : mealTotals(reply.items);
     if (!totals) return <p>{labels.emptyDiary}</p>;
@@ -44,7 +49,7 @@ function Answer({ turn, mode, confirmed, onReview }: Omit<ChatProps, "today"> & 
   </>;
 }
 
-export function DiaryChat({ mode, today, confirmed, onReview }: ChatProps) {
+export function DiaryChat({ mode, today, confirmed, onReview, onPreview }: ChatProps) {
   const { language, labels } = useLanguage();
   const [threads, setThreads] = useState<Record<DiaryMode, Turn[]>>({ meal: [], grocery: [] });
   const [texts, setTexts] = useState({ meal: "", grocery: "" });
@@ -61,7 +66,8 @@ export function DiaryChat({ mode, today, confirmed, onReview }: ChatProps) {
     const last = turns.at(-1);
     const previous = last && replyForTurn(last.id, last.reply, confirmed);
     const context = previous && "items" in previous ? previous.items : undefined;
-    const reply = chatReply(message, mode, language, today, context);
+    const sourceId = previous?.kind === "draft" ? last?.id : previous && "sourceId" in previous ? previous.sourceId : undefined;
+    const reply = chatReply(message, mode, language, today, context, sourceId);
     const turn = { id: crypto.randomUUID(), message, reply };
     setTexts((old) => ({ ...old, [mode]: "" }));
     setThreads((old) => ({ ...old, [mode]: [...old[mode].slice(-11), turn] }));
@@ -76,7 +82,7 @@ export function DiaryChat({ mode, today, confirmed, onReview }: ChatProps) {
       {turns.map((turn) => <Fragment key={turn.id}>
         <article className="turn user-turn"><small>{labels.you}</small><div className="bubble">{turn.message}</div></article>
         <article className="turn"><small>KinDee</small><div className="bubble">
-          <Answer turn={turn} mode={mode} confirmed={confirmed} onReview={onReview} />
+          <Answer turn={turn} mode={mode} confirmed={confirmed} onReview={onReview} onPreview={onPreview} />
         </div></article>
       </Fragment>)}
     </div>

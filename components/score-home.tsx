@@ -3,6 +3,7 @@ import { useLanguage } from "./language";
 import { mealAmounts } from "../lib/i18n";
 import { mealTotals } from "../lib/catalogue";
 import { dateOffset } from "../lib/diary";
+import { hasFirstSwap, loggingStreak } from "../lib/streak";
 import { score } from "../lib/scoring";
 import type { DiaryEntry } from "../lib/types";
 
@@ -50,4 +51,12 @@ export function ScoreHome({ entries, today }: { entries: DiaryEntry[]; today: st
       <p className="note">{labels.historyNote}{entries.some((entry) => entry.sample) && ` ${labels.sampleData}`}</p>
     </section>
   </>;
+}
+
+export function LoggingProgress({ entries, today }: { entries: DiaryEntry[]; today: string }) {
+  const { labels } = useLanguage();
+  return <section className="card stack">
+    <h2>{labels.streakDays.replace("{days}", String(loggingStreak(entries, today)))}</h2>
+    {hasFirstSwap(entries) ? <p><span className="chip">{labels.firstSwapEarned}</span></p> : <p>{labels.firstSwapLocked}</p>}
+  </section>;
 }

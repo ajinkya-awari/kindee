@@ -16,4 +16,4 @@ export type Food = Nutrients & {
 
 export type MealItem = { foodId: string; servings: number };
 export type MealDraft = { id: string; items: MealItem[]; mode?: "grocery" };
-export type DiaryEntry = MealDraft & { date: string; sample?: true };
+export type DiaryEntry = MealDraft & { date: string; sample?: true; firstSwapPreview?: true };
