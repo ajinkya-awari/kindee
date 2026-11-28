@@ -1,93 +1,76 @@
-# KinDee Pitch Pack
+# KinDee pitch pack
 
-For Role D and whoever presents. Everything here matches the **live app** (https://kindee-gamma.vercel.app) as of 28 Nov, 13:10.
-Re-check the numbers marked ⟳ right before pitching.
+Presenter notes for the mobile diary released on 28 Nov 2026. [Live app](https://kindee-gamma.vercel.app) · [Release PR](https://github.com/ajinkya-awari/kindee/pull/26)
 
----
+## 1. Update the deck before presenting
 
-## 1. Fix these in the deck before 15:30
-
-| Slide | Deck says now | Change to | Why |
-|---|---|---|---|
-| 1 & 6 | "[Team name]", "[Contact]" | Real team name + one contact | Placeholders look unfinished |
-| 4 "Price aware" | "no more than **5%** above your meal" | "no more than **10%** above" | The app (and AGENTS.md) use **10%**. Or change `PRICE_CAP_PERCENT` to 5 — but then the ฿63 kra pao swap (+5%) is the edge case. Pick one; deck and app must match |
-| 5 App preview | Home "72/100", swap "+4 to your score" | Use real screenshots of the live app (Home, Swaps showing 2 swaps, Ask with Thai) | Judges will try the app; mockup numbers that differ invite "is this real?" |
-| 4 | "Talk, type, tap or **scan**" | "Type in Thai or English, or tap" + "Voice and scan: next" | Voice and barcode aren't built; don't promise them as live |
-| New | — | **"Works in any AI agent"** slide (see §4) | MCP is live; strong for the Codex-ambassador judge |
-| New / 3 | — | **Evidence** slide (see §5) | Answers "can I actually order this?" |
-| 6 | — | "⟳ N people joined the pilot today" | Real demand signal |
-
----
-
-## 2. The 3-minute script (timed to the real app)
-
-**0:00–0:20 — Promise (no "thank you", no jokes)**
-> "Thai adults eat about 3,600 mg of sodium a day — almost double WHO's limit. In the next three minutes you'll see a Thai office worker cut her drink's sugar by more than half — at the same price — in under ten seconds."
-
-**0:20–0:40 — Problem (one person, one moment)**
-> "Meet Nok. Bangkok office worker, buying lunch near work. She loves pad kra pao and Thai tea. Existing apps log what she ate. None tell her what to order instead, in Thai, at a price she'll pay."
-
-**0:40–1:45 — Live demo (phone or laptop at 375 px)**
-1. **Ask** tab → type **`ขอชาไทยหวานน้อยหนึ่งแก้ว`** → shows *Less-sweet Thai tea ×1*. "She orders the way she talks — in Thai."
-2. **Add meal** → `pad kra pao and thai tea` → **Review** → **Confirm** → Home shows **75/100** (1,180 mg sodium, 35 g sugar).
-3. **Swaps** → two ideas: **Less-sweet Thai tea, ฿40, +0%, +25 points** and less-sauce kra pao (฿63, +5%). Tap **Swap it** on the tea → **100/100**, **18 g less sugar**, "your diary still shows what you logged."
-4. One line: "Prices and nutrition are labelled estimates — and the same-price pattern is real: Karun Thai Tea charges ฿110 for 16 oz whether it's 100% or 40% sweet."
-
-**1:45–2:20 — How it works + Codex**
-> "AI reads the language; deterministic code does every number — score, price cap, swaps. That's why it never invents a dish. Codex built it test-first: every rule has a failing test first, logged in PROMPTS.md. And KinDee isn't locked to our app — it's an MCP server, so Codex, ChatGPT or Claude can call it." *(optional 15-s clip: Codex calling `suggest_swaps`)*
-
-**2:20–3:00 — Impact + close**
-> "Thailand already made 'normal sweetness' mean 50% — over 30,000 branches joined. KinDee puts that choice, with the price, in Nok's hand at the moment she orders. Next: real vendor prices with one office canteen, then delivery apps. ⟳ N people joined our pilot today."
-> **Final slide = contributions** (what we built · evidence · what's next), not "Thank you / Questions?".
-
----
-
-## 3. Likely judge questions — rehearsed answers
-
-| Question (who's likely to ask) | Answer (≤ 20 s) |
+| Slide | Edit |
 |---|---|
-| "Can I actually order this swap?" (Ukrit) | "Yes for drinks: Karun Thai Tea, ฿110 at 100% or 40% sweet, same size — dated price listing in our EVIDENCE.md. Food swaps like less-sauce are modelled; verifying one vendor is our first pilot step." |
-| "Who's your first customer, what does the pilot measure?" (Ukrit) | "Office workers via one workplace canteen. We measure: time to log, swaps chosen per week, and whether the quoted price was available. ⟳ N signed up today." |
-| "Type an unscripted Thai order." (Piyalitt) | Let them. Polite forms, Thai numbers and units work; unknown dishes are listed as unmatched — never invented. |
-| "What did Codex actually do vs you?" (Piyalitt) | "Codex wrote the scaffold, prototype, Thai parser fix, MCP server and pilot sign-up — each test-first; we reviewed every PR and logged prompts + results in PROMPTS.md." |
-| "Why does the kra pao swap say +0?" | "Her day is already under the 2,000 mg sodium reference, so the score doesn't change — but it still cuts 450 mg. The score is honest, not inflated." |
-| "Is this medical advice?" | "No — wellness guidance only, estimates labelled, no diagnosis or treatment, no health conditions collected." |
-| "Where's the data from? Accuracy?" | "Our team's 286-item Thai catalogue (estimates), the Thai FDA reference values, and public sources in EVIDENCE.md. Verified label/vendor data is the next step." |
-| "Privacy?" | "The diary stays in the user's browser. The pilot form stores only consenting contacts, never shown publicly; IPs only as a short-lived hash." |
-| "Does it travel beyond Thailand?" (SEA Bridge brief) | "The engine is cuisine-agnostic — any catalogue with servings and prices. Thailand is the first format." |
+| 1 and 6 | Replace the team and contact placeholders with the team’s approved details. |
+| 4 · Price | Use the cap of **10% above the logged item**, compared at equivalent servings. |
+| 4 · Input | Show typing in Thai or English, catalogue selection and optional dictation in supported browsers. The scanner is hidden. |
+| 5 · Phone | Replace the illustrative screens with Home, its confirmed lunch and the inline tea preview. Use the 75 → 100 example below. |
+| Evidence and close | Show the dated Karun price pair, the MCP tools and what the proposed canteen pilot would test. Only quote an observed cumulative sign-up count. |
 
----
+## 2. Three-minute script
 
-## 4. New slide: "Works in any AI agent"
+**0:00–0:30 · Meet Nok**
 
-- Title: **KinDee works inside the AI you already use**
-- Body: `codex mcp add kindee --url https://kindee-gamma.vercel.app/api/mcp`
-- Four tools: read a meal (Thai/English) · score it · suggest swaps within the price cap · search foods
-- Line: "No lock-in — the swap logic is a shared, testable service."
+> Nok buys pad kra pao and Thai tea near her office. She likes this lunch. What would changing just the sweetness do to her sugar, her score and her bill?
 
-## 5. New slide: "The swap is real"
+**0:30–1:40 · Demonstrate one lunch on a 375 px phone**
 
-- **Karun Thai Tea frappé 16 oz: ฿110 at 100% sweet = ฿110 at 40% sweet** (price listing dated 7 Sep 2026)
-- Estimated ≈ 24 g less sugar for the same price (Thai PBS: regular drinks ≈ 40–75 g)
-- "หวานปกติ = หวาน 50%" since 11 Feb 2026 — 11 companies, 30,000+ branches (Dept. of Health, May 2026)
-- Sources: `docs/kindee/EVIDENCE.md`
+1. Start in a fresh private browsing session. Home opens on **Meals**. The single header switch reads **ภาษาไทย** on English Home and **English** on Thai Home. Either language accepts the same food descriptions.
+2. In **Chat with KinDee**, type `pad kra pao and thai tea` or `ผัดกะเพราไก่กับชาไทย`. Tap **Send** → **Review entry** → **Confirm meal**, leaving one serving of each. In Thai the buttons read **ส่ง** → **ตรวจสอบรายการ** → **ยืนยันมื้ออาหาร**.
+3. Tap **Wellness score**. “For the food Nok logged today, the estimate is 1,180 mg sodium and 35 g sugar. That puts her at **75/100**.”
+4. Under **Today’s entries**, open **Swap ideas** (Thai: **รายการวันนี้** → **ไอเดียเปลี่ยนเมนู**). “The less-sweet tea keeps the glass at **฿40 (+0%)** and adds **25 points**.” Tap **Swap it** (**ลองเปลี่ยน**). “The preview shows **100/100** and **18 g less sugar**. Nok’s original lunch stays in her diary at 75/100.”
+5. Point to the **First swap · Preview opened** badge. It records that she opened a preview for a confirmed meal. The separate less-sauce pad kra pao card shows **฿63 (+5%)** and **−450 mg sodium**. Its projected score stays at 75/100 because this lunch was already below the sodium reference.
 
----
+**1:40–2:15 · Explain what powers the demo**
 
-## 6. Numbers that must match everywhere (⟳ check before pitching)
+> Chat matches Thai and English expressions against the local food catalogue. Nok can edit the servings before she saves. The same deterministic rules calculate the score and compare prices for both the diary and MCP-compatible assistants. Codex implemented those tools and ported sankygit’s mobile diary design. Claude Code handled early integration before handing orchestration to Codex.
 
-| Fact | Value | Source |
-|---|---|---|
-| Price cap | **10%** | `lib/swaps.ts` `PRICE_CAP_PERCENT` |
-| Demo meal score | kra pao + Thai tea = **75/100** | live app |
-| Tea swap | ฿40, +0%, −18 g sugar, **100/100** | live app |
-| Kra pao swap | ฿63, +5%, −450 mg sodium, +0 | live app |
-| Catalogue | 27 foods in app (from 286 in team CSVs) ⟳ more swap families coming (T2) | `data/foods.json` |
-| Pilot sign-ups | ⟳ `curl https://kindee-gamma.vercel.app/api/pilot` | live |
-| Sodium stat | 3,636 mg/day (WHO < 2,000) | deck slide 2 sources |
+**2:15–3:00 · Evidence and invitation**
 
-## 7. Demo safety
+> The ฿40 tea is our illustrative example. A dated Thai menu listing gives us a real comparison too. On 7 September 2026, both 16 oz Karun frappés were listed at ฿110, at 100% and 40% sweetness. The prices are documented. The sugar difference is an estimate. Next we want to check quoted prices and availability with one workplace canteen and observe which swaps people choose.
 
-- Open the live app in a **fresh incognito tab** (empty diary) — or know that a previous test meal will be there.
-- Backup: screen recording (Cmd+Shift+5) of the exact demo path above.
-- Don't submit test sign-ups on production — they count toward the real number.
+Show the compact **Join the KinDee pilot** link on Home. It opens the separate `/pilot` consent form. If quoting the public count, read it live and say how many sign-ups it shows in total. A zero count can be reported as zero. [Public count](https://kindee-gamma.vercel.app/api/pilot) · [Karun price evidence](EVIDENCE.md)
+
+## 3. Likely judge questions
+
+| Question | Answer or demonstration |
+|---|---|
+| Can you try a Thai phrase? | Send `ขอชาไทยหวานน้อยหนึ่งแก้ว`. Review shows one less-sweet Thai tea. Leave the draft unconfirmed if demonstrating the lunch next. |
+| Can I speak the order? | Web Speech dictation is optional in supported browsers. It uses the selected language and puts editable text in the composer for the user to send. |
+| What earns a streak? | Consecutive Bangkok dates with confirmed meals. Groceries and sample history are excluded. The First swap badge records an explicitly opened preview. It provides no evidence of an order or a purchase. |
+| Can I buy the less-sauce rice at that price? | ฿63 is a modelled price. The dated Karun listing documents one same-price drink swap. Check current availability and price with the vendor. |
+| Who is the first pilot for? | Office workers who buy lunch at one canteen. We plan to measure time to log, swaps chosen per week and whether the quoted price was available. Outcomes await testing. |
+| How reliable is the score? | It is a provisional wellness score for the foods logged, using estimated sodium and sugar. The catalogue carries per-item sources. It makes no diagnosis. |
+| Where are my entries stored? | The diary stays in this browser. The separate form stores contacts with consent and exposes only a cumulative count. |
+| How did the team use coding agents? | The team supplied the brief and data. Codex built and tested the prototype, while the mobile diary follows sankygit’s visual design. The prompt log and PRs record implementation and review. [Prompt log](../../PROMPTS.md) |
+
+## 4. MCP slide
+
+**Use KinDee from an MCP-compatible assistant.** Connect Codex with the command below, then ask it to score the demo lunch and suggest a swap. The four read-only tools are `interpret_meal`, `score_meal`, `suggest_swaps` and `list_foods`. They leave the diary under the user’s control.
+
+```bash
+codex mcp add kindee --url https://kindee-gamma.vercel.app/api/mcp
+```
+
+## 5. Evidence slide
+
+- The same vendor, drink and serving size appear in a third-party listing dated **7 Sep 2026**. The 16 oz Karun Thai Tea frappé was **฿110** at both 100% and 40% sweetness. [Dated price listing](https://salehere.co.th/karun-thai-tea/promotions/update-price-karun-thai-tea)
+- The catalogue estimates 40 g → 16 g sugar for the Karun pair by applying the sweetness ratio to a reference drink. The resulting **24 g reduction** has no product-specific measurement. The illustrative ฿40 street-stall tea uses a different estimate, 30 g → 12 g. [Evidence and assumptions](EVIDENCE.md)
+
+## 6. Numbers for the presenter
+
+| Fact | Value and basis |
+|---|---|
+| Price cap | At most 10% above the original item. Both must use equivalent servings. [Swap rules](../../lib/swaps.ts) |
+| Demo lunch | One pad kra pao and one tea, 75/100. Previewing the tea projects 100/100. Previewing the rice alone projects 75/100. |
+| Coverage | 31 foods, with eligible swaps in five families: pad kra pao, Thai tea, MAMA noodles, Oishi green tea and Karun frappés. [App catalogue](../../data/foods.json) |
+| Pilot count | Read the cumulative total just before quoting it with `curl -fsS https://kindee-gamma.vercel.app/api/pilot`. It counts sign-ups, not swap orders. |
+
+## 7. Demo setup
+
+Use a new private browsing session to start with an empty diary for today. Keep a screen recording of the same path as a backup. Open the pilot page to show the invitation and leave the form unsubmitted during the demo.

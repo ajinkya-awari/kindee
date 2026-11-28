@@ -186,3 +186,11 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Result** — The diary uses sankygit’s header, language-switch presentation, chat layout and typography. Opening a swap preview keeps the confirmed meal intact and can earn the First swap badge. The standalone pilot page distinguishes Home referrals from QR visits. Send stays terracotta when empty. Dictation starts on tap and leaves the transcript in the composer for review.
 
 **Verification** — The baseline Home test failed on the missing alternate-language control, and the mobile composer test caught the faded Send button. All 92 tests passed with Redis, followed by typecheck, lint and the Node 24 production build. At 375 × 812 Playwright exercised both languages, whole-day swaps across two meals, and the badge after reload. Browser speech stubs covered both API names, unsupported browsers, final transcripts, errors and late results. No pilot sign-up was submitted.
+
+## 28 Nov 2026 — Judge README and mobile pitch (T10)
+
+**Prompt** — Refresh the 60-second walkthrough and three-minute pitch for the released bilingual diary, logging streak, swap feedback and pilot invitation.
+
+**Result** — Both walkthroughs now follow the confirmed lunch from chat to the inline swap preview. They distinguish the illustrative ฿40 tea from the dated Karun price listing, explain what the badge records and credit sankygit’s design and the integration handoff.
+
+**Verification** — A document check identified the old Ask/Add meal/Swaps navigation and the pitch’s daily sign-up claim before editing. It passed for both updated files, and their local links resolved. The integrator’s 375 px production rehearsal exercised English and Thai. A read-only pilot count request returned successfully. The task branch passed 92/92 tests with Redis, typecheck, lint and the production build.

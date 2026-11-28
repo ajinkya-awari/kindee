@@ -2,7 +2,7 @@
 
 **Swap, don't switch.** KinDee lets a Thai office worker log lunch in Thai or English, see a daily Sodium & Sugar Score, and get a familiar Thai swap that costs **no more than 10% extra** — with the score change shown before she decides.
 
-**Brief:** a gamified, agentic nutrition app for Thai people — log meals, get nutrition scores, get healthier swaps. KinDee's score works like a step counter for food (today vs yesterday, week, month); the agent reads Thai/English meals and is callable from any AI assistant via MCP.
+**Brief:** a gamified, agentic nutrition app for Thai people — log meals, get nutrition scores, get healthier swaps. KinDee's score works like a step counter for food (today vs yesterday, week, month); a local interpreter matches Thai and English meal descriptions to the catalogue. MCP-compatible assistants can use the same scoring and swap rules.
 
 TSIN × OpenAI Codex Hackathon, London · 28 Nov 2026 · Health & Wellness track (Molecule: food, nutrition and lifestyle).
 
@@ -14,23 +14,24 @@ TSIN × OpenAI Codex Hackathon, London · 28 Nov 2026 · Health & Wellness track
 
 ## Try it in 60 seconds
 
-1. Open the live app on a phone (or a narrow window) in a private tab.
-2. **Ask** → type `ขอชาไทยหวานน้อยหนึ่งแก้ว` ("one less-sweet Thai tea, please") → it finds *Less-sweet Thai tea ×1*.
-3. **Add meal** → `pad kra pao and thai tea` → **Review** → **Confirm** → Home shows **75/100**.
-4. **Swaps** → *Less-sweet Thai tea, ฿40, +0%* → **Swap it** → projected **100/100**, 18 g less sugar. Your logged meal is not changed.
+1. Open Home in a fresh private browsing session on your phone. Use **Meals**. The header shows **ภาษาไทย** in English and **English** in Thai. Tap it to switch.
+2. In **Chat with KinDee**, type `pad kra pao and thai tea` or `ผัดกะเพราไก่กับชาไทย`. Tap **Send** → **Review entry**, check one serving of each, then **Confirm meal**. Tap **Wellness score** to see **75/100**, an estimated 1,180 mg sodium and 35 g sugar.
+3. Under **Today’s entries**, open **Swap ideas**. The less-sweet Thai tea costs **฿40 (+0%)** and adds **25 points**. Tap **Swap it** to preview **100/100** and **18 g less sugar**. The diary keeps the original lunch at 75/100 and awards **First swap · Preview opened**.
+4. Compare the less-sauce pad kra pao. The card shows **฿63 (+5%)** and **−450 mg sodium**. This lunch already falls below the sodium reference, so that swap keeps the projected score at 75/100.
 
 ## What it does
 
-| Feature | Details |
+| Feature | What you can do |
 |---|---|
-| Thai + English logging | Free text (polite forms, Thai number words, units like แก้ว/จาน) or pick from the list; editable draft; unknown dishes are listed, never invented |
-| Daily Sodium & Sugar Score | (sodium points + sugar points) × 5; 2,000 mg and 24 g references; minus 1 point per started 200 mg / 2.4 g above; today vs yesterday, last week, last month |
-| Price-checked swaps | Same food family, equal servings, must cut sodium or sugar without raising the other, ≤ 10% price increase (integer satang check), ranked by score gain per baht; top 2 shown; preview only |
-| Diary | Stays in the user's browser (local storage), Asia/Bangkok dates, no duplicate saves |
-| Works in any AI agent | Read-only MCP server with `interpret_meal`, `score_meal`, `suggest_swaps`, `list_foods` |
-| Pilot sign-up | Consent-based; only a public **count** is exposed |
+| Bilingual diary | Use one language at a time. The first visit follows the browser language, and the header remembers your choice. Both interfaces accept Thai and English food descriptions. |
+| Chat and catalogue | Type a meal, ask about its score or swaps, or browse the catalogue. The local interpreter flags unmatched dishes. Review the food and servings before saving. On browsers with Web Speech recognition, tap **Dictate** to put editable text in the composer, then tap **Send**. |
+| Daily Sodium & Sugar Score | Expand **Wellness score** for estimates, yesterday’s score and weekly/monthly averages. The provisional score uses 2,000 mg sodium and 24 g sugar as daily references. Sample history is labelled. |
+| Price-checked swaps | Compare up to two swaps at equivalent servings. Each cuts sodium or sugar without raising the other. The price cap is 10% above the logged item. See the projected daily score or the nutrient saving even when the score stays level. |
+| Streak and badge | Consecutive Bangkok dates with confirmed meals count toward the streak. Groceries and sample entries are excluded. Opening a swap preview for a confirmed meal earns the First swap badge. It records a preview only. |
+| Storage and pilot | Meals and groceries stay in browser storage. A compact **Join the KinDee pilot** link on Home opens the separate consent form at `/pilot`. Only the cumulative sign-up count is public. |
+| MCP | Compatible assistants can call the read-only tools `interpret_meal`, `score_meal`, `suggest_swaps` and `list_foods`. |
 
-### Use KinDee from any agent
+### Use KinDee from an MCP-compatible agent
 
 ```bash
 codex mcp add kindee --url https://kindee-gamma.vercel.app/api/mcp
@@ -39,24 +40,24 @@ Then ask: *"I had pad kra pao and Thai tea for lunch. Use KinDee to score it and
 
 ## Evidence and data
 
-- **Real same-price swap:** Karun Thai Tea frappé, 16 oz, ฿110 at 100% sweet and ฿110 at 40% sweet (price listing dated 7 Sep 2026). Sugar reduction (≈ 24 g) is an estimate. → [`docs/kindee/EVIDENCE.md`](docs/kindee/EVIDENCE.md)
-- **Policy context:** Thailand's Ministry of Public Health made "normal sweetness" mean 50% from 11 Feb 2026; 11 companies / 30,000+ branches had joined by May 2026. → [`EVIDENCE.md`](docs/kindee/EVIDENCE.md)
-- **Food catalogue:** 31 items in the app, drawn from the team's 286-item catalogue ([`foods.csv`](foods.csv), [`products.csv`](products.csv)) plus labelled demo variants. Values are **estimates** or **illustrative samples** (each record keeps its `source`). Reference values: [`thai_rdi.csv`](thai_rdi.csv) (Thai FDA).
+- **Dated price evidence.** A third-party listing dated 7 Sep 2026 priced both 16 oz Karun Thai Tea frappés at ฿110 for 100% and 40% sweetness. The estimated 24 g difference comes from scaling a reference drink. Karun-specific sugar measurements and current branch prices are unverified. → [`docs/kindee/EVIDENCE.md`](docs/kindee/EVIDENCE.md)
+- **Policy context:** Thailand’s “normal sweetness = 50%” campaign gives participating vendors a way to offer less-sweet drinks. → [`EVIDENCE.md`](docs/kindee/EVIDENCE.md)
+- **Food catalogue:** 31 items in the app, with eligible swaps in five families. The catalogue is drawn from the team's 286-item catalogue ([`foods.csv`](foods.csv), [`products.csv`](products.csv)) plus labelled demo variants. Values are **estimates** or **illustrative samples** (each record keeps its `source`). Reference values: [`thai_rdi.csv`](thai_rdi.csv) (Thai FDA).
 - **What is still an estimate:** all catalogue nutrition values, the less-sauce kra pao variant, and gram values for sweetness levels.
 
 ## How it's built
 
 - **Next.js (App Router) + TypeScript**, deployed on **Vercel**. Mobile-first, design from [`docs/kindee/design/`](docs/kindee/design/).
-- **AI handles language; deterministic code handles every number.** Scoring, price cap and swap rules are pure functions in [`lib/`](lib/) shared by the UI, the MCP server and the tests.
+- **Local catalogue matching and deterministic calculations.** Scoring, price cap and swap rules are pure functions in [`lib/`](lib/) shared by the UI, the MCP server and the tests.
 - **Storage:** diary in the browser; pilot sign-ups in Upstash Redis (Vercel Marketplace, free tier) — contacts never logged or returned, IPs only as a short-lived salted hash.
 - **Security:** input validation (zod) on every API and tool, size limits, rate limiting, `nosniff` + `Referrer-Policy` headers, no secrets in the repo. → [`docs/kindee/06-security-checklist.md`](docs/kindee/06-security-checklist.md)
 
 ## How we used Codex
 
-Codex wrote the scaffold, the end-to-end prototype, the Thai order parser fix, the MCP server, the pilot sign-up, the extra swap families, the top-2 swaps view and the security hardening — each **test-first** (failing test → implementation → passing checks). Claude Code acted as integrator: reviewed every pull request, re-ran all checks on a fresh checkout, merged, and verified the live deploy in a browser. The team set priorities and reviewed results.
+sankygit contributed the mobile diary and chat design. Codex ported it to the bilingual Next.js app and implemented the local interpreter, scoring and swaps, MCP tools, pilot form and diary feedback. Claude Code coordinated the early merges. Codex took over integration for the later releases, including the redesign. The team set the scope and supplied the design brief and data. [Mobile diary port](https://github.com/ajinkya-awari/kindee/pull/24) · [Home refinements](https://github.com/ajinkya-awari/kindee/pull/26)
 
-- Prompt-by-prompt log with real test output and commit links: [`PROMPTS.md`](PROMPTS.md)
-- Every change went through a pull request: [merged PRs](https://github.com/ajinkya-awari/kindee/pulls?q=is%3Apr+is%3Amerged)
+- Prompt-by-prompt log and verification notes: [`PROMPTS.md`](PROMPTS.md)
+- Implementation history: [merged PRs](https://github.com/ajinkya-awari/kindee/pulls?q=is%3Apr+is%3Amerged)
 - A sceptical-judge review written by Codex before building further: [`docs/kindee/JUDGE-REVIEW.md`](docs/kindee/JUDGE-REVIEW.md)
 
 ## Run it locally
@@ -65,7 +66,7 @@ Codex wrote the scaffold, the end-to-end prototype, the Thai order parser fix, t
 git clone https://github.com/ajinkya-awari/kindee.git && cd kindee
 npm ci
 npm run dev          # http://localhost:3000
-npm test             # 62 tests (one needs a local Redis and is skipped otherwise)
+npm test             # Redis integration test needs a configured local Redis
 npm run typecheck && npm run lint && npm run build
 ```
 The pilot form needs `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis via `vercel env pull .env.local`); everything else runs without keys.
