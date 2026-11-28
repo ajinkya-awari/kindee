@@ -10,6 +10,7 @@ import { todaysIntake, type DiaryMode } from "../lib/diary-chat";
 import { foodById } from "../lib/catalogue";
 import { foodName, servingLabel } from "../lib/i18n";
 import type { DiaryEntry, MealItem } from "../lib/types";
+import { MsgBadge } from "./msg-badge";
 
 export function FoodDiary({ entries, today, onPreview, onReview }: {
   entries: DiaryEntry[]; today: string;
@@ -31,7 +32,7 @@ export function FoodDiary({ entries, today, onPreview, onReview }: {
     <section className="card entries"><h2>{labels.todayEntries}</h2>
       {visibleEntries.length ? <ul>{visibleEntries.toReversed().flatMap((entry) => entry.items.map((item, index) => {
         const food = foodById.get(item.foodId)!;
-        return <li key={`${entry.id}-${index}`}><strong>{foodName(food, language)}</strong>
+        return <li key={`${entry.id}-${index}`}><strong>{foodName(food, language)}</strong><MsgBadge food={food} />
           <small>{item.servings} × {servingLabel(food.serving, labels)}</small></li>;
       }))}</ul> : <p>{labels.confirmedHere}</p>}
       {mode === "meal" && todayMeals.length > 0 && <details className="entry-swaps">

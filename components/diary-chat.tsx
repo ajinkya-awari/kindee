@@ -14,7 +14,7 @@ import { DictationButton } from "./dictation-button";
 import { SwapCard } from "./swap-card";
 
 export type Review = { id: string; match: DraftMatch; mode: DiaryMode };
-type Turn = { id: string; message: string; reply: ChatReply };
+type Turn = { id: string; message: string; reply: ChatReply; text?: string; pending?: boolean; ai?: boolean };
 type ChatProps = {
   mode: DiaryMode;
   today: ReturnType<typeof mealTotals> | null;
@@ -26,19 +26,22 @@ type ChatProps = {
 function Answer({ turn, mode, confirmed, onReview, onPreview }: Omit<ChatProps, "today"> & { turn: Turn }) {
   const { language, labels } = useLanguage();
   const reply = replyForTurn(turn.id, turn.reply, confirmed);
-  if (reply.kind === "help") return <p>{mode === "grocery" ? labels.groceryHelp : labels.chatHelp}</p>;
+  const said = turn.text ? <p className="ai-text">{turn.text}</p> : null;
+  if (turn.pending && reply.kind === "help") return <p>{labels.thinking}</p>;
+  if (reply.kind === "help") return said ?? <p>{mode === "grocery" ? labels.groceryHelp : labels.chatHelp}</p>;
   if (reply.kind === "swaps") {
     const { sourceId } = reply;
-    return <SwapCard items={reply.items} scope="items" onPreview={sourceId && confirmed.has(sourceId)
-      ? (source) => onPreview(sourceId, source) : undefined} />;
+    return <>{said}<SwapCard items={reply.items} scope="items" onPreview={sourceId && confirmed.has(sourceId)
+      ? (source) => onPreview(sourceId, source) : undefined} /></>;
   }
   if (reply.kind === "score" || reply.kind === "today") {
     const totals = reply.kind === "today" ? reply.totals : mealTotals(reply.items);
-    if (!totals) return <p>{labels.emptyDiary}</p>;
-    return <><p>{reply.kind === "today" ? labels.scoreTitle : labels.scoreForItems} · <strong>{score(totals)}/100</strong></p>
+    if (!totals) return <>{said}<p>{labels.emptyDiary}</p></>;
+    return <>{said}<p>{reply.kind === "today" ? labels.scoreTitle : labels.scoreForItems} · <strong>{score(totals)}/100</strong></p>
       <p>{labels.nutritionEstimates} · {mealAmounts(labels, totals)}</p></>;
   }
   return <>
+    {said}
     {reply.items.length > 0 && <ul>{reply.items.map(({ foodId, servings }, i) =>
       <li key={i}>{foodName(foodById.get(foodId)!, language)} × {servings}</li>)}</ul>}
     {reply.unknown.length > 0 && <p>{labels.unmatched.replace("{items}", () => reply.unknown.join(", "))}</p>}
@@ -70,9 +73,35 @@ export function DiaryChat({ mode, today, confirmed, onReview, onPreview }: ChatP
     const context = previous && "items" in previous ? previous.items : undefined;
     const sourceId = previous?.kind === "draft" ? last?.id : previous && "sourceId" in previous ? previous.sourceId : undefined;
     const reply = chatReply(message, mode, language, today, context, sourceId);
-    const turn = { id: createDraftId(), message, reply };
+    const turn: Turn = { id: createDraftId(), message, reply, pending: true };
+    const turnMode = mode;
     setTexts((old) => ({ ...old, [mode]: "" }));
     setThreads((old) => ({ ...old, [mode]: [...old[mode].slice(-11), turn] }));
+    const history = turns.slice(-3).flatMap((t) => [
+      { role: "user" as const, content: t.message },
+      ...(t.text ? [{ role: "assistant" as const, content: t.text }] : []),
+    ]);
+    const update = (patch: Partial<Turn>) => setThreads((old) => ({
+      ...old, [turnMode]: old[turnMode].map((t) => t.id === turn.id ? { ...t, ...patch } : t),
+    }));
+    // Agentic path (OpenAI tool calling on the server); the local reply above stays if it fails.
+    fetch("/api/agent", {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({ message, mode, language, history, today, context: context ?? [] }),
+    }).then(async (res) => {
+      if (!res.ok) return update({ pending: false });
+      const data = await res.json() as { text?: string; reply?: ChatReply };
+      const agentReply = data.reply && (data.reply.kind !== "draft" || data.reply.items.length || data.reply.unknown.length) ? data.reply : undefined;
+      // Safety rule: a clean local draft for a plain (non-question) message always wins, so logging can't be derailed.
+      const cleanLocalDraft = reply.kind === "draft" && reply.items.length > 0 && !reply.unknown.length && !reply.ambiguous.length
+        && !/[?？]|ไหม|อย่างไร/u.test(message);
+      if (cleanLocalDraft) return update({ pending: false });
+      if (agentReply?.kind === "swaps" || agentReply?.kind === "score") {
+        update({ pending: false, ai: true, text: data.text, reply: { ...agentReply, ...(sourceId && mode === "meal" ? { sourceId } : {}) } });
+      } else {
+        update({ pending: false, ai: Boolean(data.text || agentReply), text: data.text, ...(agentReply ? { reply: agentReply } : {}) });
+      }
+    }).catch(() => update({ pending: false }));
   }
 
   return <section className="card chat" aria-labelledby="chat-title">
@@ -83,7 +112,7 @@ export function DiaryChat({ mode, today, confirmed, onReview, onPreview }: ChatP
       </div></article>}
       {turns.map((turn) => <Fragment key={turn.id}>
         <article className="turn user-turn"><small>{labels.you}</small><div className="bubble">{turn.message}</div></article>
-        <article className="turn"><small>KinDee</small><div className="bubble">
+        <article className="turn"><small>KinDee{turn.ai && <span className="ai-tag">{labels.aiAgent}</span>}</small><div className="bubble">
           <Answer turn={turn} mode={mode} confirmed={confirmed} onReview={onReview} onPreview={onPreview} />
         </div></article>
       </Fragment>)}

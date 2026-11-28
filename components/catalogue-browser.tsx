@@ -6,6 +6,7 @@ import { findFoods, type DiaryMode } from "../lib/diary-chat";
 import { foodName, servingLabel } from "../lib/i18n";
 import { useLanguage } from "./language";
 import type { Review } from "./diary-chat";
+import { MsgBadge } from "./msg-badge";
 
 export function CatalogueBrowser({ mode, onReview }: { mode: DiaryMode; onReview: (review: Review) => void }) {
   const { labels, language } = useLanguage();
@@ -18,7 +19,7 @@ export function CatalogueBrowser({ mode, onReview }: { mode: DiaryMode; onReview
     <div className="catalogue-list">{matches.map((food) => <button type="button" key={food.id} onClick={() => onReview({
       id: createDraftId(), mode, match: { items: [{ foodId: food.id, servings: 1 }], unknown: [], ambiguous: [] },
     })}>
-      <span><strong>{foodName(food, language)}</strong><small>{servingLabel(food.serving, labels)} · {labels.estimatedPrice}</small></span>
+      <span><strong>{foodName(food, language)}</strong><MsgBadge food={food} /><small>{servingLabel(food.serving, labels)} · {labels.estimatedPrice}</small></span>
       <span className="price">฿{food.priceSatang / 100} ＋</span>
     </button>)}
     {!matches.length && <p>{labels.noMatches}</p>}</div>

@@ -1,6 +1,7 @@
 export type Nutrients = { sodiumMg: number; sugarG: number };
 
 export type Food = Nutrients & {
+  msg?: boolean; // MSG listed on the label (Sankalpa's catalogue flag) — informational only
   id: string;
   nameTh: string;
   nameEn: string;

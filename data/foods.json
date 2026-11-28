@@ -327,7 +327,8 @@
     "sodiumMg": 1100.0,
     "sugarG": 2.0,
     "kcal": 250.0,
-    "source": "products.csv SP001 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+    "source": "products.csv SP001 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
   },
   {
     "id": "SP002",
@@ -342,7 +343,8 @@
     "sodiumMg": 1250.0,
     "sugarG": 3.0,
     "kcal": 260.0,
-    "source": "products.csv SP002 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+    "source": "products.csv SP002 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
   },
   {
     "id": "SP003",
@@ -357,7 +359,8 @@
     "sodiumMg": 1200.0,
     "sugarG": 4.0,
     "kcal": 270.0,
-    "source": "products.csv SP003 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+    "source": "products.csv SP003 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
   },
   {
     "id": "SP004",
@@ -372,7 +375,8 @@
     "sodiumMg": 1300.0,
     "sugarG": 3.0,
     "kcal": 270.0,
-    "source": "products.csv SP004 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+    "source": "products.csv SP004 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
   },
   {
     "id": "SP005",
@@ -387,7 +391,8 @@
     "sodiumMg": 1150.0,
     "sugarG": 4.0,
     "kcal": 290.0,
-    "source": "products.csv SP005 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record"
+    "source": "products.csv SP005 · Estimate · Typical label values per serving; replace with photographed back label / Open Food Facts barcode record",
+    "msg": true
   },
   {
     "id": "TH001-variant",
