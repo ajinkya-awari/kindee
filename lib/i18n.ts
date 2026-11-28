@@ -285,6 +285,13 @@ export function nutrientAmounts(labels: Labels, sodiumMg: number, sugarG: number
   ].join(" · ");
 }
 
+export function nutrientReductionLabel(labels: Labels, sodiumMg: number, sugarG: number) {
+  const reductions = [];
+  if (sodiumMg > 0) reductions.push(labels.sodiumMg.replace("{amount}", `−${sodiumMg}`));
+  if (sugarG > 0) reductions.push(labels.sugarG.replace("{amount}", `−${sugarG}`));
+  return reductions.join(" · ");
+}
+
 export function mealAmounts(labels: Labels, totals: Nutrients & { kcal: number }) {
   const nutrients = nutrientAmounts(labels, Math.round(totals.sodiumMg), Number(totals.sugarG.toFixed(2)));
   const energy = labels.energyKcal.replace("{amount}", String(Math.round(totals.kcal)));

@@ -172,3 +172,9 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Redesign verification** — After rebasing onto the chat-first Home, grocery records stayed separate from consumed meals and only contextual meal follow-ups carried a source ID. All 83 tests passed with Redis, together with typecheck, lint and build. At 375 × 812, English earned the badge from a confirmed chat follow-up and Thai from the Swaps screen. Each flow checked a preview before confirmation, storage failure and retry, persistence, and the original 75/100 lunch.
 
 **Review regression** — A chat swap question asked before confirmation kept the original quantities after both servings changed from one to two in review. The new test failed on the one-serving reply. Contextual score and swap answers now read their confirmed source meal. All 84 tests passed with Redis, plus typecheck, lint and build. The English 375 × 812 flow retained the edited 40/100 lunch and awarded the badge on its 65/100 preview. The Thai flow retained its single-serving 75/100 lunch.
+
+## T3b · Nutrient feedback for zero-gain swaps
+
+**Prompt** — When the swap leaves the score unchanged, show the sodium or sugar saved for the logged portion in the selected language. Keep the positive score chip and the existing preview.
+
+**Result** — The demo lunch shows “−450 mg sodium” for less-sauce pad kra pao in English and “โซเดียม −450 มก.” in Thai. The tea still shows a 25-point gain. Five focused tests first failed on the zero-point chip. All 89 tests then passed, including Redis, followed by typecheck, lint and the Node 24 production build. At 375 × 812, Playwright checked both languages, the 75/100 confirmed lunch, the tea preview of 100/100 and the badge after reload.
