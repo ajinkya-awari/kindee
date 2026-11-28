@@ -5,13 +5,22 @@ import { createDraftId } from "../lib/draft-id";
 import {
   chatReply, replyForTurn, type ChatReply, type DiaryMode, type DraftMatch,
 } from "../lib/diary-chat";
-import { foodById, mealTotals } from "../lib/catalogue";
+import { foodById, foods, mealTotals } from "../lib/catalogue";
+import { eligible } from "../lib/swaps";
 import { foodName, mealAmounts } from "../lib/i18n";
 import type { MealItem } from "../lib/types";
 import { score } from "../lib/scoring";
 import { useLanguage } from "./language";
 import { DictationButton } from "./dictation-button";
 import { SwapCard } from "./swap-card";
+
+// Proactive: does any logged item have a healthier swap within the price cap?
+function hasSwap(items: MealItem[]) {
+  return items.some(({ foodId }) => {
+    const original = foodById.get(foodId);
+    return original ? foods.some((alternative) => eligible(original, alternative)) : false;
+  });
+}
 
 export type Review = { id: string; match: DraftMatch; mode: DiaryMode };
 type Turn = { id: string; message: string; reply: ChatReply; text?: string; pending?: boolean; ai?: boolean };
@@ -51,6 +60,11 @@ function Answer({ turn, mode, confirmed, onReview, onPreview }: Omit<ChatProps, 
         {labels.reviewEntry} <span aria-hidden="true">→</span>
       </button>}
     </> : <p>{mode === "grocery" ? labels.groceryHelp : labels.chatHelp}</p>}
+    {reply.items.length > 0 && !reply.ambiguous.length && hasSwap(reply.items) && <div className="proactive-swap">
+      <p className="note"><strong>{labels.proactiveSwap}</strong></p>
+      <SwapCard items={reply.items} scope="items" showHeading={false}
+        onPreview={confirmed.has(turn.id) ? (source) => onPreview(turn.id, source) : undefined} />
+    </div>}
   </>;
 }
 
