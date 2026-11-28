@@ -36,6 +36,12 @@ Presenter notes for the KinDee dashboard and food diary on 28 Nov 2026. [Live ap
 
 Show the compact **Join the KinDee pilot** link on Home. It opens the separate `/pilot` consent form. If quoting the public count, read it live and say how many sign-ups it shows in total. A zero count can be reported as zero. [Public count](https://kindee-gamma.vercel.app/api/pilot) · [Karun price evidence](EVIDENCE.md)
 
+
+**Live additions after the first freeze (use if time allows):**
+- **AI agent:** in the chat, ask *"I had kra pao and two Thai teas, what should I change?"* → a "KinDee AI" answer plus swap cards. Every number still comes from tested code; logging a plain meal saves exactly what was typed.
+- **Two people:** open https://kindee-gamma.vercel.app/?demo=new (private window, empty diary) and https://kindee-gamma.vercel.app/?demo=healthy (Mali, 30 days, 21-day streak, history 95/84/86). Keep them in separate windows.
+- **MSG notice:** search "MAMA" in Browse catalogue → "MSG listed" badge, informational only (Sankalpa's rule, no score change).
+
 ## 3. Likely judge questions
 
 | Question | Answer or demonstration |

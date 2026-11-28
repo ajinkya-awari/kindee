@@ -236,3 +236,11 @@ Ajinkya requested sankygit’s mobile diary design from `origin/sanky-prototype`
 **Request.** Add a fresh browser demo and a deterministic, labelled 30-day sample diary for Mali. Keep the two stage links local to the browser and consume the query parameter after setup.
 
 **Result.** Open `/?demo=new` or `/?demo=healthy`. Mali has 29 meal-logging days in a 30-day period. A day without confirmed meals makes the current streak exactly 21 days. All generated meals retain their sample flags in storage. The demo switch replaces this browser’s KinDee data. It makes no pilot submission.
+
+## Claude Code (not Codex) · Agentic chat and MSG notice (#34)
+
+**Who built it** — Claude Code, after the Codex session reached its usage limit. Recorded here for transparency; this entry is not Codex work.
+**Request** — Port teammate Sankalpa's tool-calling agent (`api/interpret.js` on `sanky-prototype`) and his MSG rule into the Next.js app.
+**Change** — `/api/agent` with OpenAI tool calling whose tools call `lib/` (search, prepare_draft, compare_swaps, score_items, daily_intake); chat upgrades the instant local reply to the agent reply; a clean local draft always wins for plain logging; informational MSG badge on SP001–SP005.
+**Verification** — New `tests/agent.test.ts` with a mocked OpenAI (tool validation, real score 75, tea swap +0%, MSG flag, tool loop, error path). 123 tests, typecheck, lint, build passed. Real-key test at 375 px: natural question → agent answer + swap cards; Thai logging → confirm → 75/100. A first version let the agent overwrite a plain logging draft (saved two teas, score 50); fixed before merge.
+

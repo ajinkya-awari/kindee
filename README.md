@@ -19,6 +19,12 @@ TSIN × OpenAI Codex Hackathon, London · 28 Nov 2026 · Health & Wellness track
 3. Return to **Food**. Under **Today’s entries**, open **Swap ideas**. The less-sweet Thai tea costs **฿40 (+0%)** and adds **25 points**. Tap **Swap it** to preview **100/100** and **18 g less sugar**. The diary keeps the original lunch at 75/100 and awards **First swap · Preview opened**.
 4. Compare the less-sauce pad kra pao. The card shows **฿63 (+5%)** and **−450 mg sodium**. This lunch already falls below the sodium reference, so that swap keeps the projected score at 75/100.
 
+
+**Stage demo profiles** (stored only in your browser, labelled "Demo profile"):
+- New user, empty diary: https://kindee-gamma.vercel.app/?demo=new
+- Mali, healthy user with 30 days of history: https://kindee-gamma.vercel.app/?demo=healthy
+Open each in its own browser window (e.g. normal + private) so they don't overwrite each other.
+
 ## What it does
 
 | Feature | What you can do |
