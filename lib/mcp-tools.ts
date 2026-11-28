@@ -10,8 +10,8 @@ export const interpretInput = z.object({ text: text.trim().min(1) });
 export const listInput = z.object({ query: text.optional() });
 
 const mealItem = z.object({
-  foodId: z.string().refine((id) => foodById.has(id), {
-    error: (issue) => `Unknown foodId: ${issue.input}. Use list_foods to find a catalogue ID.`,
+  foodId: z.string().max(64).refine((id) => foodById.has(id), {
+    error: "Unknown foodId. Use list_foods to find a catalogue ID.",
   }),
   servings: z.number().min(0.25).max(10),
 });

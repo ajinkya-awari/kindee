@@ -18,3 +18,16 @@ test("uses Bangkok midnight", () => {
   expect(bangkokDate(new Date("2026-11-28T16:59:59Z"))).toBe("2026-11-28");
   expect(bangkokDate(new Date("2026-11-28T17:00:00Z"))).toBe("2026-11-29");
 });
+
+test("keeps valid saved meals when another stored entry is unreadable", () => {
+  const entry = {
+    id: "saved", date: "2026-11-28", items: [{ foodId: "TH001", servings: 0.5 }],
+  };
+  const records = [
+    null, { ...entry, date: "2026-02-31" }, { ...entry, items: [] },
+    { ...entry, items: [{ foodId: "retired", servings: 1 }] },
+    { ...entry, items: [{ foodId: "TH001", servings: -1 }] }, entry,
+  ];
+  const storage = { getItem: () => JSON.stringify(records), setItem: () => {} };
+  expect(readDiary(storage)).toEqual([entry]);
+});

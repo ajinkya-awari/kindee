@@ -1,3 +1,4 @@
+import * as z from "zod/mini";
 import { foodById } from "./catalogue";
 import type { DiaryEntry, MealDraft } from "./types";
 
@@ -15,12 +16,28 @@ export function dateOffset(date: string, days: number) {
   return utc.toISOString().slice(0, 10);
 }
 
+const mealItems = z.array(z.object({
+  foodId: z.string().check(z.refine((id) => foodById.has(id))),
+  servings: z.number().check(z.positive()),
+})).check(z.minLength(1));
+
+const diaryEntry = z.object({
+  id: z.string().check(z.minLength(1)),
+  date: z.iso.date(),
+  items: mealItems,
+  sample: z.optional(z.literal(true)),
+});
+
 export function readDiary(storage: DiaryStorage): DiaryEntry[] {
   const serialized = storage.getItem(key);
   if (!serialized) return [];
   try {
-    const entries = JSON.parse(serialized);
-    return Array.isArray(entries) ? entries : [];
+    const entries: unknown = JSON.parse(serialized);
+    if (!Array.isArray(entries)) return [];
+    return entries.flatMap((entry: unknown) => {
+      const parsed = diaryEntry.safeParse(entry);
+      return parsed.success ? [parsed.data] : [];
+    });
   } catch {
     return [];
   }
@@ -28,8 +45,7 @@ export function readDiary(storage: DiaryStorage): DiaryEntry[] {
 
 export function confirmDraft(storage: DiaryStorage, draft: MealDraft, now = new Date()) {
   const entries = readDiary(storage);
-  if (!draft.id || !draft.items.length || draft.items.some(({ foodId, servings }) =>
-    !foodById.has(foodId) || !Number.isFinite(servings) || servings <= 0)) {
+  if (!draft.id || !mealItems.safeParse(draft.items).success) {
     throw new Error("Choose a supported dish and enter a positive serving amount.");
   }
   if (entries.some((entry) => entry.id === draft.id)) return entries;
