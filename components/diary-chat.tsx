@@ -11,6 +11,7 @@ import { foodName, mealAmounts } from "../lib/i18n";
 import type { MealItem } from "../lib/types";
 import { score } from "../lib/scoring";
 import { useLanguage } from "./language";
+import { useProfile } from "../lib/profiles";
 import { DictationButton } from "./dictation-button";
 import { SwapCard } from "./swap-card";
 
@@ -70,6 +71,7 @@ function Answer({ turn, mode, confirmed, onReview, onPreview }: Omit<ChatProps, 
 
 export function DiaryChat({ mode, today, confirmed, onReview, onPreview }: ChatProps) {
   const { language, labels } = useLanguage();
+  const profile = useProfile();
   const [threads, setThreads] = useState<Record<DiaryMode, Turn[]>>({ meal: [], grocery: [] });
   const [texts, setTexts] = useState({ meal: "", grocery: "" });
   const threadRef = useRef<HTMLDivElement>(null);
@@ -101,7 +103,8 @@ export function DiaryChat({ mode, today, confirmed, onReview, onPreview }: ChatP
     // Agentic path (OpenAI tool calling on the server); the local reply above stays if it fails.
     fetch("/api/agent", {
       method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(15000),
-      body: JSON.stringify({ message, mode, language, history, today, context: context ?? [] }),
+      body: JSON.stringify({ message, mode, language, history, today, context: context ?? [],
+        profile: profile ? { conditions: profile.conditions, ...(profile.dailyBudgetThb ? { dailyBudgetThb: profile.dailyBudgetThb } : {}) } : null }),
     }).then(async (res) => {
       if (!res.ok) return update({ pending: false });
       const data = await res.json() as { text?: string; reply?: ChatReply };
@@ -109,7 +112,12 @@ export function DiaryChat({ mode, today, confirmed, onReview, onPreview }: ChatP
       // Safety rule: a clean local draft for a plain (non-question) message always wins, so logging can't be derailed.
       const cleanLocalDraft = reply.kind === "draft" && reply.items.length > 0 && !reply.unknown.length && !reply.ambiguous.length
         && !/[?？]|ไหม|อย่างไร/u.test(message);
-      if (cleanLocalDraft) return update({ pending: false });
+      if (cleanLocalDraft) {
+        // Keep the exact local draft; show the agent's words only if its draft matches what was typed.
+        const key = (items: MealItem[]) => items.map((i) => `${i.foodId}:${i.servings}`).sort().join(",");
+        const same = data.reply?.kind === "draft" && key(data.reply.items) === key(reply.items);
+        return update({ pending: false, ...(same && data.text ? { ai: true, text: data.text } : {}) });
+      }
       if (agentReply?.kind === "swaps" || agentReply?.kind === "score") {
         update({ pending: false, ai: true, text: data.text, reply: { ...agentReply, ...(sourceId && mode === "meal" ? { sourceId } : {}) } });
       } else {

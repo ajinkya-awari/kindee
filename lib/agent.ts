@@ -15,6 +15,7 @@ export type AgentInput = {
   history: { role: "user" | "assistant"; content: string }[];
   today: (Nutrients & { kcal: number }) | null;
   context: MealItem[];
+  profile?: { conditions: ("diabetes" | "hypertension" | "high_cholesterol")[]; dailyBudgetThb?: number } | null;
 };
 export type AgentResult = { text: string; reply?: ChatReply };
 
@@ -31,6 +32,7 @@ const tools = [
   ["compare_swaps", "Find healthier same-family swaps within the price cap for catalogue items and show swap cards.", { items: itemsSchema }],
   ["score_items", "Calculate the Sodium & Sugar Score (0-100) for catalogue items and show it.", { items: itemsSchema }],
   ["daily_intake", "Read today's confirmed totals and score.", {}],
+  ["recommend_foods", "Recommend catalogue foods for an open request (e.g. a low-sugar lunch under 60 baht). Returns items within the budget ranked by their own Sodium & Sugar Score. focus: sugar, sodium or both. maxPriceThb 0 means no limit.", { maxPriceThb: { type: "number" }, focus: { type: "string", enum: ["sugar", "sodium", "both"] } }],
 ].map(([name, description, properties]) => ({
   type: "function",
   function: { name, description, parameters: { type: "object", properties, required: Object.keys(properties as object), additionalProperties: false } },
@@ -62,6 +64,16 @@ export function runTool(name: string, args: Record<string, unknown>, input: Agen
     set({ kind: "today", totals: input.today });
     return input.today ? { ...input.today, ...scoreBreakdown(input.today) } : { empty: true };
   }
+  if (name === "recommend_foods") {
+    const max = Number(args.maxPriceThb) > 0 ? Number(args.maxPriceThb) * 100 : Infinity;
+    const focus = args.focus === "sugar" || args.focus === "sodium" ? args.focus : "both";
+    const ranked = foods.filter((f) => (input.mode === "grocery" ? f.id.startsWith("SP") : !f.id.startsWith("SP")) && f.priceSatang > 0 && f.priceSatang <= max)
+      .map((f) => ({ f, score: scoreBreakdown(mealTotals([{ foodId: f.id, servings: 1 }])).score }))
+      .sort((a, b) => b.score - a.score || (focus === "sodium" ? a.f.sodiumMg - b.f.sodiumMg : focus === "sugar" ? a.f.sugarG - b.f.sugarG
+        : a.f.sodiumMg / 2000 + a.f.sugarG / 24 - (b.f.sodiumMg / 2000 + b.f.sugarG / 24)) || a.f.priceSatang - b.f.priceSatang)
+      .slice(0, 6);
+    return { focus, maxPriceThb: Number.isFinite(max) ? max / 100 : null, results: ranked.map(({ f, score }) => ({ ...describe(f.id), itemScore: score })) };
+  }
   const items = toItems(name === "prepare_draft" ? args.entries : args.items, input.mode);
   if (name === "prepare_draft") {
     const unknown = Array.isArray(args.unknown) ? args.unknown.filter((u): u is string => typeof u === "string").slice(0, 10).map((u) => u.slice(0, 80)) : [];
@@ -90,7 +102,8 @@ const system = (language: Language, mode: DiaryMode) => [
   "You are KinDee (กินดี), a friendly Thai/English food diary assistant for Thai office workers.",
   `Reply in ${language === "th" ? "Thai" : "English"}, in 1-3 short sentences.`,
   "Always use tools for catalogue facts, scores, prices and swaps; never invent foods, numbers or prices. Values are estimates.",
-  "Judge ONLY the latest message: if it names foods without asking a question (e.g. \"pad kra pao and thai tea\", \"กินผัดกะเพราไก่กับชาไทย\"), it is logging — search each dish, then call prepare_draft once with all matched foods (default qty 1). Do not suggest swaps for a logging message.",
+  "Judge ONLY the latest message: if it names foods without asking a question (e.g. \"pad kra pao and thai tea\", \"กินผัดกะเพราไก่กับชาไทย\"), it is logging — search each dish, call prepare_draft once with all matched foods (default qty 1), then call compare_swaps on exactly those items and, in one sentence, proactively recommend the single best swap (mention the price change). Never add foods from earlier messages to a logging draft.",
+  "For open requests (what to eat, a budget, low sugar/salt), call recommend_foods and suggest 2-3 named items with price and why.",
   "When they ask for a swap or what to change, call compare_swaps on the relevant items (the previous meal is in context).",
   "Never claim an entry was saved — the user confirms in the app. Wellness guidance only: no diagnosis, treatment or medical claims.",
   "If an item is msgListed, you may mention MSG is listed on its label (informational only, it does not change the score).",
@@ -102,8 +115,13 @@ export async function runAgent(input: AgentInput, apiKey: string, fetchImpl: typ
   const set = (r: ChatReply) => { reply = r; };
   const contextNote = input.context.length
     ? `Previous meal in context: ${JSON.stringify(input.context.map((i) => ({ id: i.foodId, qty: i.servings })))}` : "No previous meal in context.";
+  const conditions = input.profile?.conditions ?? [];
+  const profileNote = [
+    conditions.length ? `User health conditions: ${conditions.join(", ")}. Prioritise lower sugar for diabetes, lower sodium for hypertension, lower fat for high_cholesterol; wellness guidance only.` : "No health conditions on file.",
+    input.profile?.dailyBudgetThb ? `Daily food budget: ${input.profile.dailyBudgetThb} baht; respect it when recommending.` : "",
+  ].join(" ");
   const messages: Message[] = [
-    { role: "system", content: system(input.language, input.mode) + " " + contextNote },
+    { role: "system", content: system(input.language, input.mode) + " " + contextNote + " " + profileNote },
     ...input.history.slice(-6).map((m) => ({ role: m.role, content: m.content.slice(0, 500) })),
     { role: "user", content: input.message },
   ];
