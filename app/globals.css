@@ -1,0 +1,47 @@
+:root {
+  --ink: #142923;
+  --cream: #fbf4e7;
+  --card: #f0e5d4;
+  --accent: #a74121;
+  --good: #d1e5ca;
+  font-family: system-ui, "Noto Sans Thai", "Thonburi", sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100%, 36rem); margin: auto; padding: 1rem 1rem 2rem; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h2 { margin-bottom: .65rem; font-size: 1.3rem; }
+h3 { font-size: 1.1rem; }
+p { line-height: 1.45; }
+.brand, .hero { background: var(--ink); color: var(--cream); }
+.brand { border-radius: 1.25rem; padding: 1.1rem 1.25rem; }
+.brand h1 { font-size: 2.15rem; line-height: 1.05; }
+.brand p { margin-top: .4rem; }
+nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin: .8rem 0 1rem; }
+button, select, textarea, input { font: inherit; }
+button { min-height: 44px; padding: .45rem .65rem; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+button[aria-current="page"] { background: var(--ink); color: var(--cream); }
+button:disabled { opacity: .55; cursor: default; }
+.primary { background: var(--accent); color: #fff; border-color: transparent; font-weight: 700; }
+.card { background: var(--card); border-radius: 1.1rem; margin-bottom: .75rem; padding: 1rem; }
+.card.hero { background: var(--ink); }
+.hero p { margin: .55rem 0; }
+.score { font-size: 4.3rem; font-weight: 800; line-height: 1; margin: .3rem 0 .8rem; }
+.score span { font-size: 1.45rem; }
+.chip { display: inline-block; color: var(--ink); background: var(--good); border-radius: 999px; padding: .3rem .6rem; font-size: .875rem; font-weight: 650; }
+.history { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; text-align: center; }
+.history dt { font-size: .85rem; }
+.history dd { font-size: 1.5rem; font-weight: 750; }
+.note { margin-bottom: .75rem; font-size: .88rem; }
+.stack { display: grid; gap: .65rem; }
+textarea, select, input { min-width: 0; width: 100%; min-height: 44px; color: var(--ink); background: var(--cream); border: 1px solid var(--ink); border-radius: .6rem; padding: .5rem; }
+textarea { resize: vertical; }
+label { font-weight: 650; }
+.draft-row { display: grid; gap: .4rem; border-top: 1px solid #aa9d89; padding: .6rem 0 0; }
+.draft-row input { display: block; max-width: 7rem; }
+.draft-row button { justify-self: start; }
+.preview { background: var(--good); padding: .8rem; border-radius: .75rem; }
+:focus-visible { outline: 3px solid #317555; outline-offset: 3px; }
