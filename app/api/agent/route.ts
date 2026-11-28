@@ -15,14 +15,14 @@ const body = z.object({
   context: z.array(item).max(20).default([]),
 });
 
-// Simple per-instance limiter (Sankalpa's approach): 20 requests per IP per minute.
+// Simple per-instance limiter (Sankalpa's approach): 60 requests per IP per minute (one shared venue IP).
 const hits = new Map<string, { count: number; until: number }>();
 function limited(ip: string) {
   const now = Date.now();
   for (const [key, value] of hits) if (value.until <= now) hits.delete(key);
   const bucket = hits.get(ip) ?? { count: 0, until: now + 60_000 };
   hits.set(ip, bucket);
-  return ++bucket.count > 20;
+  return ++bucket.count > 60;
 }
 
 export async function POST(request: Request) {
