@@ -16,6 +16,18 @@ This is a proposal for the **Health & Wellness / Molecule** track at TSIN × Ope
 
 A mobile web app gives us one build that the whole team can open on a phone, Mac, or Windows laptop. A LINE bot could give us a familiar Thai entry point, and a native app could give us more camera and audio control. Both add setup time during the hackathon. The web version lets us demonstrate the diary and the swap together first.
 
+## Use KinDee from any agent
+
+After deployment, connect a Streamable HTTP MCP client such as Codex, ChatGPT or Claude to `https://kindee-gamma.vercel.app/api/mcp`. For Codex, run
+
+```sh
+codex mcp add kindee --url https://kindee-gamma.vercel.app/api/mcp
+```
+
+Try asking “I had pad kra pao and Thai tea. What’s my Sodium & Sugar Score for that meal, and how would less-sweet tea change the score and price?”
+
+The four read-only tools interpret meals, score the supplied servings, preview swaps and search the catalogue. The diary stays in the browser. Nutrition values and prices are estimates for wellness guidance only.
+
 ## Architecture
 
 Use **Next.js App Router, TypeScript, Node 24 and npm** in one repository. Store the prototype’s catalogue as versioned JSON and the diary in the current browser. Use a server-side OpenAI route to interpret meal descriptions. Put nutrition arithmetic and price checks in pure functions the app and tests both call. This keeps the manual path usable on localhost during an API or venue Wi-Fi failure. [Next.js installation](https://nextjs.org/docs/app/getting-started/installation) · [Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers) · [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)

@@ -8,6 +8,12 @@ function points(value: number, reference: number, step: number) {
   return remaining;
 }
 
-export function score({ sodiumMg, sugarG }: Nutrients) {
-  return 5 * (points(sodiumMg, 2000, 200) + points(sugarG, 24, 2.4));
+export function scoreBreakdown({ sodiumMg, sugarG }: Nutrients) {
+  const sodiumPoints = points(sodiumMg, 2000, 200);
+  const sugarPoints = points(sugarG, 24, 2.4);
+  return { sodiumPoints, sugarPoints, score: 5 * (sodiumPoints + sugarPoints) };
+}
+
+export function score(nutrients: Nutrients) {
+  return scoreBreakdown(nutrients).score;
 }

@@ -45,3 +45,27 @@ Playwright confirmed one two-dish meal, a 75/100 daily score, and an equal-price
 ฿40.00 swap preview at 100/100 with the original diary preserved on reload.
 
 [Prototype commit](https://github.com/ajinkya-awari/kindee/commit/c3cb2df6981f6cc04c34e68bc33df177d846ca9e)
+
+## 2026-11-28 · Role A · Read-only MCP server
+
+**Prompt**
+
+> Serve KinDee at /api/mcp over Streamable HTTP with interpret_meal, score_meal,
+> suggest_swaps and list_foods. Reuse the existing meal functions, validate tool
+> inputs, write failing tests first and verify the local endpoint with curl.
+
+**Changes**
+
+Added four stateless tools over the shared catalogue, interpreter, scorer and
+swap rules. Each tool describes the estimates and wellness scope. The README
+includes the Codex connection command and a meal question.
+
+**Verification**
+
+The handler suite first failed on the missing module, then 12 assertions failed
+against empty handlers. All 30 tests passed after implementation, including a
+฿66.00 swap at the cap and rejection at ฿66.01. Typecheck, lint and production
+build passed on Node 24.22.3. Local curl requests initialized KinDee, listed
+all four tools and scored TH001 and TH005 at 75/100 (1,180 mg sodium, 35 g
+sugar, 800 kcal). The dev check used webpack polling after the Turbopack
+file watcher failed to start.
