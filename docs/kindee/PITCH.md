@@ -22,7 +22,7 @@ Presenter notes for the KinDee dashboard and food diary on 28 Nov 2026. [Live ap
 
 1. Start in a fresh private browsing session. Home opens on Prateek’s elephant dashboard. Tap **Log a meal** (**บันทึกมื้ออาหาร**) to open **Food**, then use **Meals**. The single header switch reads **ภาษาไทย** on English Home and **English** on Thai Home. Either language accepts the same food descriptions.
 2. In **Chat with KinDee**, type `pad kra pao and thai tea` or `ผัดกะเพราไก่กับชาไทย`. Tap **Send** → **Review entry** → **Confirm meal**, leaving one serving of each. In Thai the buttons read **ส่ง** → **ตรวจสอบรายการ** → **ยืนยันมื้ออาหาร**.
-3. Open **Home** and point to the score ring and **Nutrition focus**. “For the food Nok logged today, the estimate is 1,180 mg sodium and 35 g sugar. That puts her at **75/100**.”
+3. Open **Home** and point to the bouquet, numeric score and **Nutrition focus**. “For the food Nok logged today, the estimate is 1,180 mg sodium and 35 g sugar. That puts her at **75/100**.”
 4. Return to **Food**. Under **Today’s entries**, open **Swap ideas** (Thai: **รายการวันนี้** → **ไอเดียเปลี่ยนเมนู**). “The less-sweet tea keeps the glass at **฿40 (+0%)** and adds **25 points**.” Tap **Swap it** (**ลองเปลี่ยน**). “The preview shows **100/100** and **18 g less sugar**. Nok’s original lunch stays in her diary at 75/100.”
 5. Point to the **First swap · Preview opened** badge. It records that she opened a preview for a confirmed meal. The separate less-sauce pad kra pao card shows **฿63 (+5%)** and **−450 mg sodium**. Its projected score stays at 75/100 because this lunch was already below the sodium reference.
 
