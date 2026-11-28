@@ -1,0 +1,16 @@
+.card {
+  position: relative;
+  padding: 1rem;
+  margin-bottom: .75rem;
+  border-radius: 1.1rem;
+  color: #1c2a21;
+  background: #fff;
+}
+.card h2 span, .consent span[lang] { display: block; }
+.card h2 span, .note { font-size: .875rem; }
+.card select, .card input:not([type="checkbox"]) { background: #f7f3ec; }
+.consent { display: flex; align-items: flex-start; gap: .65rem; font-size: .9rem; }
+.consent input { width: 1.25rem; height: 1.25rem; min-height: 0; flex-shrink: 0; accent-color: #1c2a21; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.success { padding: .8rem; border-radius: .75rem; background: #e5f0e8; }
+.card .join { background: #9c4522; }

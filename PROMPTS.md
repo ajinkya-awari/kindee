@@ -87,3 +87,26 @@ build exited 0. In Ask at 375 px, Playwright found Less-sweet Thai tea with
 one serving and an empty diary before confirmation.
 
 [Implementation commit](https://github.com/ajinkya-awari/kindee/commit/c3e98924822553a8145a40e588cafbc6bc90551a) · [Ask screenshot](docs/kindee/screenshots/ask-thai-order-375.png)
+
+## Role A · Pilot sign-up
+
+**Prompt** — Add a small Thai and English pilot form to Home and /pilot, require
+contact consent, store registrations in Redis, and expose a public count.
+Test validation, the hourly limit and the full mobile sign-up before handoff.
+
+**Result** — The API counts distinct consented contacts and tags each record
+with its source. On isolated Redis, all 56 tests passed, including the rolling
+quota boundary. Typecheck, lint and production build passed. A 375 px Playwright
+session submitted test@example.com, saw the bilingual acknowledgement, and
+observed the count rise from zero to one. Removing only the synthetic record
+restored zero. Hosted storage provisioning was pending at verification time.
+
+[Implementation commit](https://github.com/ajinkya-awari/kindee/commit/de946d9fc40df3342d25e90ef650c2e55f550869)
+
+**Venue follow-up** — Raised the rolling limit to 40 unique registrations per
+IP per hour. The updated boundary test failed against the previous limit and
+passed with 40 accepted, the 41st blocked and capacity restored after one hour.
+All 56 tests, typecheck, lint and build passed. Using the real Upstash preview
+namespace with npm run dev, Playwright at 375 px submitted test@example.com on
+/pilot (HTTP 200). The count went from 0 to 1. Removing only the synthetic
+record and its limiter member restored the GET response to `{"count":0}`.

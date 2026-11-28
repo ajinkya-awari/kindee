@@ -1,3 +1,4 @@
+import { PilotSignup } from "./pilot-signup";
 import { mealTotals, foodById } from "../lib/catalogue";
 import { dateOffset } from "../lib/diary";
 import { score } from "../lib/scoring";
@@ -36,6 +37,7 @@ export function ScoreHome({ entries, today, onAdd }: { entries: DiaryEntry[]; to
       <div><dt>Last month</dt><dd>{average(30)}</dd></div>
     </dl>
     <p className="note">History averages use logged days only.{entries.some((entry) => entry.sample) && " Includes sample data."}</p>
+    <PilotSignup source="app" />
     {meals.length > 0 && <div className="card">
       <h3>Today’s meals</h3>
       <p>Nutrition estimates · {Math.round(totals.sodiumMg)} mg sodium · {Number(totals.sugarG.toFixed(2))} g sugar · {Math.round(totals.kcal)} kcal</p>
