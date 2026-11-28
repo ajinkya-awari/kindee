@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { BrandHeader, useLanguage } from "./language";
 import styles from "./pilot-signup.module.css";
 
 export function PilotSignup({ source }: { source: "app" | "qr" }) {
+  const { labels } = useLanguage();
   const [method, setMethod] = useState<"email" | "line">("email");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
-  const [error, setError] = useState("");
+  const [error, setError] = useState<"pilotLimit" | "pilotInvalid" | "pilotError" | "pilotConnection">();
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -14,7 +16,7 @@ export function PilotSignup({ source }: { source: "app" | "qr" }) {
     const form = event.currentTarget;
     const data = new FormData(form);
     const contact = String(data.get("contact") ?? "").trim();
-    setError("");
+    setError(undefined);
     setStatus("sending");
     try {
       const response = await fetch("/api/pilot", {
@@ -31,61 +33,63 @@ export function PilotSignup({ source }: { source: "app" | "qr" }) {
         return;
       }
       setError(response.status === 429
-        ? "ลองใหม่อีกครั้งในหนึ่งชั่วโมง · Too many sign-ups from this network. Try again in an hour."
-        : response.status === 400 ? "กรุณาตรวจสอบข้อมูล · Check your details and try again."
-        : "ส่งไม่สำเร็จ กรุณาลองอีกครั้ง · Couldn’t submit. Please try again.");
+        ? "pilotLimit"
+        : response.status === 400 ? "pilotInvalid"
+        : "pilotError");
     } catch {
-      setError("กรุณาตรวจสอบการเชื่อมต่อ · Check your connection and try again.");
+      setError("pilotConnection");
     }
     setStatus("idle");
   }
 
-  return <section className={styles.card} aria-labelledby="pilot-heading">
-    <h2 id="pilot-heading">Join the KinDee pilot <span lang="th">ร่วมทดลองใช้ KinDee</span></h2>
-    {status === "done" ? <p role="status" className={styles.success}>
-      ขอบคุณที่ลงชื่อร่วมทดลองใช้ · Thanks for joining the pilot.
-    </p> : <form className="stack" onSubmit={submit}>
-      <label>ชื่อเล่น (ไม่บังคับ) · First name (optional)
-        <input name="firstName" autoComplete="given-name" maxLength={80} />
-      </label>
-      <label>ช่องทางติดต่อ · Contact method
-        <select value={method} onChange={(event) => setMethod(event.target.value === "line" ? "line" : "email")}>
-          <option value="email">อีเมล · Email</option><option value="line">ไลน์ · LINE ID</option>
-        </select>
-      </label>
-      <label>{method === "email" ? "อีเมล · Email address" : "ไลน์ไอดี · LINE ID"}
-        <input key={method} name="contact" type={method === "email" ? "email" : "text"}
-          autoComplete={method === "email" ? "email" : "off"} autoCapitalize="none"
-          pattern={method === "line" ? "[a-zA-Z0-9._\\-]{1,20}" : undefined}
-          maxLength={method === "email" ? 254 : 20} required />
-      </label>
-      <label>ปกติฉันซื้ออาหารกลางวันใกล้ที่ทำงาน · I usually buy lunch near work
-        <select name="nearWork" defaultValue="" required>
-          <option value="" disabled>เลือก · Select</option>
-          <option value="yes">ใช่ · Yes</option><option value="no">ไม่ใช่ · No</option>
-        </select>
-      </label>
-      <label>เมือง · City
-        <select name="city" defaultValue="" required>
-          <option value="" disabled>เลือก · Select</option>
-          <option value="bangkok">กรุงเทพฯ · Bangkok</option>
-          <option value="other-thai-city">เมืองอื่นในไทย · Other Thai city</option>
-          <option value="outside-thailand">นอกประเทศไทย · Outside Thailand</option>
-        </select>
-      </label>
-      <div className={styles.trap} aria-hidden="true">
-        <label>Website<input name="website" autoComplete="off" tabIndex={-1} /></label>
-      </div>
-      <label className={styles.consent}>
-        <input name="consent" type="checkbox" required />
-        <span><span lang="th">ฉันยินยอมให้ KinDee ติดต่อเกี่ยวกับการทดลองใช้ระยะสั้น และขอให้ลบข้อมูลได้ทุกเมื่อ</span>
-          KinDee may contact me about a short pilot. I can ask to be deleted anytime.</span>
-      </label>
-      <p className={styles.note}>ขอลบข้อมูลได้ที่ทีม KinDee ในงาน หรือตอบกลับข้อความเชิญ · Ask the KinDee team at the venue or reply to your pilot invitation to request deletion.</p>
-      {error && <p role="alert">{error}</p>}
-      <button className={"primary " + styles.join} disabled={status === "sending"}>
-        {status === "sending" ? "กำลังส่ง · Sending…" : "ลงชื่อร่วมทดลองใช้ · Join the pilot"}
-      </button>
-    </form>}
-  </section>;
+  return <>
+    {source === "qr" && <BrandHeader />}
+    <section className={styles.card} aria-labelledby="pilot-heading">
+      <h2 id="pilot-heading">{labels.pilotHeading}</h2>
+      {status === "done" ? <p role="status" className={styles.success}>
+        {labels.pilotThanks}
+      </p> : <form className="stack" onSubmit={submit}>
+        <label>{labels.firstName}
+          <input name="firstName" autoComplete="given-name" maxLength={80} />
+        </label>
+        <label>{labels.contactMethod}
+          <select value={method} onChange={(event) => setMethod(event.target.value === "line" ? "line" : "email")}>
+            <option value="email">{labels.email}</option><option value="line">{labels.line}</option>
+          </select>
+        </label>
+        <label>{method === "email" ? labels.emailAddress : labels.lineId}
+          <input key={method} name="contact" type={method === "email" ? "email" : "text"}
+            autoComplete={method === "email" ? "email" : "off"} autoCapitalize="none"
+            pattern={method === "line" ? "[a-zA-Z0-9._\\-]{1,20}" : undefined}
+            maxLength={method === "email" ? 254 : 20} required />
+        </label>
+        <label>{labels.nearWork}
+          <select name="nearWork" defaultValue="" required>
+            <option value="" disabled>{labels.select}</option>
+            <option value="yes">{labels.yes}</option><option value="no">{labels.no}</option>
+          </select>
+        </label>
+        <label>{labels.city}
+          <select name="city" defaultValue="" required>
+            <option value="" disabled>{labels.select}</option>
+            <option value="bangkok">{labels.bangkok}</option>
+            <option value="other-thai-city">{labels.otherThaiCity}</option>
+            <option value="outside-thailand">{labels.outsideThailand}</option>
+          </select>
+        </label>
+        <div className={styles.trap} aria-hidden="true">
+          <label>{labels.website}<input name="website" autoComplete="off" tabIndex={-1} /></label>
+        </div>
+        <label className={styles.consent}>
+          <input name="consent" type="checkbox" required />
+          <span>{labels.consent}</span>
+        </label>
+        <p className={styles.note}>{labels.deletion}</p>
+        {error && <p role="alert">{labels[error]}</p>}
+        <button className={"primary " + styles.join} disabled={status === "sending"}>
+          {status === "sending" ? labels.sending : labels.joinPilot}
+        </button>
+      </form>}
+    </section>
+  </>;
 }
