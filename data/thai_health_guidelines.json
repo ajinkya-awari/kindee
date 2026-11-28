@@ -1,0 +1,72 @@
+{
+  "registry_version": "0.2.0-draft",
+  "status": "pending_team_verification",
+  "notes": [
+    "Condition rules layered on the kindee_scoring engine. References come from thai_rdi.csv.",
+    "sensitivity and max_deduction are product scoring parameters, NOT medical thresholds.",
+    "sensitivity k: a limit nutrient starts losing points at intake/reference = 1/k (engine: 1.0) and still reaches 0 points at 2.0. The extra deduction runs from 1/k to 3.0 x reference so large reductions still earn credit. k = 1 is exactly the engine's limit function."
+  ],
+  "display_scale": {
+    "floor": 25,
+    "ceiling": 100,
+    "description": "display_score = 25 + 0.75 * raw_score. Linear, so ranking and relative gaps are preserved; the worst possible result shows 25."
+  },
+  "max_total_deduction": 40,
+  "conditions": {
+    "hypertension": {
+      "label_en": "High blood pressure",
+      "label_th": "ความดันโลหิตสูง",
+      "restricted_nutrients": {
+        "sodium": {
+          "sensitivity": 2.0,
+          "max_deduction": 30
+        }
+      },
+      "highlight_nutrients": [
+        "sodium"
+      ],
+      "source": "Thai Department of Health 6:6:1: salt no more than 1 tsp/day, sodium under 2,000 mg/day (same as thai_rdi.csv, so no override)"
+    },
+    "diabetes": {
+      "label_en": "Diabetes",
+      "label_th": "เบาหวาน",
+      "restricted_nutrients": {
+        "total_sugar": {
+          "sensitivity": 2.0,
+          "max_deduction": 25
+        }
+      },
+      "highlight_nutrients": [
+        "carbohydrate",
+        "total_sugar",
+        "dietary_fibre"
+      ],
+      "source": "Thai Department of Health: sugar no more than 6 tsp/day (~24 g). Team applies 24 g to total sugar for all profiles via thai_rdi.csv"
+    },
+    "high_cholesterol": {
+      "label_en": "High cholesterol",
+      "label_th": "ไขมันในเลือดสูง",
+      "restricted_nutrients": {
+        "saturated_fat": {
+          "sensitivity": 2.0,
+          "max_deduction": 15
+        },
+        "cholesterol": {
+          "sensitivity": 2.0,
+          "max_deduction": 10
+        },
+        "total_fat": {
+          "sensitivity": 1.5,
+          "max_deduction": 5
+        }
+      },
+      "highlight_nutrients": [
+        "saturated_fat",
+        "cholesterol",
+        "total_fat",
+        "dietary_fibre"
+      ],
+      "source": "Thai FDA RDI: saturated fat 20 g, cholesterol 300 mg, total fat 65 g (about 30% of 2,000 kcal). Stricter weighting only, no new thresholds"
+    }
+  }
+}
